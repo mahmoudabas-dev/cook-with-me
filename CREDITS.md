@@ -112,38 +112,54 @@ Same rule: Wikimedia Commons, licence recorded, credit rendered on the ingredien
 | Ingredient | Licence | Credit | File page |
 | --- | --- | --- | --- |
 | All Purpose Flour | CC BY-SA 2.0 | Veganbaking.net from USA, CC BY-SA 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:All-Purpose_Flour_(4107895947).jpg |
-| Almond milk | CC BY 2.0 | Amazing Almonds, CC BY 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Home-made_almond_milk,_November_2012.jpg |
+| Allspice | CC BY 2.5 | , CC BY 2.5, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:AllspiceSeeds.jpg |
+| Almond Milk | CC BY 2.0 | Amazing Almonds, CC BY 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Home-made_almond_milk,_November_2012.jpg |
 | Almonds | CC BY-SA 4.0 | Ivar Leidus, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg |
-| Baking powder | Public domain | Miansari66, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Baking_Powder.JPG |
+| Applesauce | CC BY-SA 3.0 | David Benbennick, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Applesauce.jpg |
+| Baking Powder | Public domain | Miansari66, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Baking_Powder.JPG |
 | Baking Soda | Public domain | Thavox, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Sodium_bicarbonate.jpg |
+| Banana | CC BY-SA 3.0 | TimothyPilgrim, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Bananavarieties.jpg |
+| Basil | CC BY-SA 4.0 | Photo by David J. Stang, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_8zz.jpg |
 | Beans | CC BY-SA 3.0 | Jamain, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:French_beans_J1.JPG |
 | Brown Sugar | Public domain | Romain Behar, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Sucre_blanc_cassonade_complet_rapadura.jpg |
 | Butter | CC BY 2.0 | David Masters, CC BY 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Butter_curls.jpg |
 | Buttermilk | CC BY-SA 3.0 | Ukko-wc, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Buttermilk-(right)-and-Milk-(left).jpg |
 | Chicken | CC BY 2.0 | Shixart1985, CC BY 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Close-up_of_the_chicken_breast_on_a_cutting_board.jpg |
-| Coconut milk | CC BY-SA 3.0 | S Sepp, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Cononut_milk.JPG |
+| Cilantro | Public domain | GeoTrinity, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Cilantro-alsterdrache.jpg |
+| Cinnamon | CC BY-SA 3.0 | Simon A. Eugster, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Cinnamomum_verum_spices.jpg |
+| Coconut Milk | CC BY-SA 3.0 | S Sepp, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Cononut_milk.JPG |
+| Coconut oil | CC BY-SA 2.0 | Phu Thinh Co, CC BY-SA 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Coconut_and_oil.jpg |
 | Cornstarch | CC BY-SA 3.0 | Picasa author kalaya, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Cornstarch_mixed_with_water.jpg |
 | Egg Whites | CC BY-SA 3.0 | Douglas P Perkins, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Bowl_of_egg_whites_no_bg.png |
 | Egg Yolks | Public domain | by jefras a.k.a Joăo Estęvăo A. de Freitas. "There, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Raw_egg.jpg |
 | Eggs | CC BY-SA 4.0 | Krzysztof Golik, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Egg_cartons_with_chicken_eggs_02.jpg |
-| Heavy Cream | CC BY-SA 3.0 | Aleksey Pogrebnoj-Alexandroff, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Milk_heavy_cream.jpg |
+| Flaxseed | CC BY-SA 4.0 | Gaurav Dhwaj Khadka, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Flaxseed.jpg |
+| Garlic | CC BY-SA 4.0 | Ivar Leidus, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg |
 | Honey | Public domain | Scott Bauer, USDA ARS, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg |
+| Ketchup | CC BY 4.0 | Kim Holger Kelting, CC BY 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Ketchup_20160918_181342_(cropped).jpg |
+| Lemon juice | CC BY-SA 4.0 | Erwin Bauwens, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Citroensap.jpg |
 | Lentils | CC BY-SA 2.0 | User:Justinc, CC BY-SA 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:3_types_of_lentil.jpg |
-| Maple syrup | Public domain | User:Miguel Andrade, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Maple_syrup.jpg |
+| Maple Syrup | Public domain | User:Miguel Andrade, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Maple_syrup.jpg |
+| Mayonnaise | CC BY 2.0 | jules, CC BY 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Mayonnaise_(1).jpg |
 | Milk | CC BY 2.0 | NIAID, CC BY 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg |
 | Molasses | CC BY 3.0 | Badagnani, CC BY 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Blackstrapmolasses.JPG |
-| Oat milk | CC BY 4.0 | Shisma, CC BY 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Oat_milk_glass_and_bottles.jpg |
-| Olive oil | CC BY-SA 4.0 | Poyraz 72, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Oliven_V1.jpg |
+| Oat Milk | CC BY 4.0 | Shisma, CC BY 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Oat_milk_glass_and_bottles.jpg |
+| Olive Oil | CC BY-SA 4.0 | Poyraz 72, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Oliven_V1.jpg |
+| Onion | CC BY-SA 3.0 | Colin, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg |
+| Parsley | CC BY-SA 4.0 | Y33T 0321, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Sprigs_of_Parsley.jpg |
 | Pasta | CC BY-SA 4.0 | David Adam Kess, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:(Pasta)_by_David_Adam_Kess_(pic.2).jpg |
 | Powdered Sugar | CC BY-SA 4.0 | Atm100, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Powdered_Sugar_-_Macro.jpg |
 | Rice | CC BY-SA 4.0 | Takeaway, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:2014_uncooked_Thai_jasmine_rice.jpg |
-| Sesame seeds | Public domain | No machine-readable author provided. Ies assu, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Sesame-Seeds.jpg |
+| Sesame Seeds | Public domain | No machine-readable author provided. Ies assu, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Sesame-Seeds.jpg |
 | Shortening | CC BY-SA 2.0 | Veganbaking.net from USA, CC BY-SA 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Vegan_Shortening_(6943028707).jpg |
-| Sour cream | CC BY-SA 4.0 | Dobromila, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Smietana.JPG |
-| Soy milk | CC BY-SA 2.0 | Kjokkenutstyr, CC BY-SA 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:004-soymilk.jpg |
+| Sour Cream | CC BY-SA 4.0 | Dobromila, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Smietana.JPG |
+| Soy Milk | CC BY-SA 2.0 | Kjokkenutstyr, CC BY-SA 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:004-soymilk.jpg |
+| Soy sauce | CC BY-SA 2.0 kr | 국립국어원, CC BY-SA 2.0 kr, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Soy_sauce_2.jpg |
+| Spinach | CC BY 3.0 | Nillerdk, CC BY 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Spinach_leaves.jpg |
 | Tofu | CC BY-SA 3.0 | DryPot, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG |
-| Vegetable oil | Public domain | Bill Branson (photographer), Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Butter_and_Oil_-_NCI_Visuals_Online.jpg |
+| Vegetable Oil | Public domain | Bill Branson (photographer), Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Butter_and_Oil_-_NCI_Visuals_Online.jpg |
 | Walnuts | CC BY-SA 4.0 | Ivar Leidus, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Walnuts_-_whole_and_open_with_halved_kernel.jpg |
 | White Sugar | CC BY-SA 4.0 | Tobias Erbsland, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Granulated_White_Sugar_with_Large_Crystals,_Bright_Front_Light.jpg |
 | Yeast | CC BY 2.0 | Your Best Digs, CC BY 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Spoon_with_active_dry_yeast_for_baking_bread.jpg |
 | Yogurt | CC BY-SA 3.0 | No machine-readable author provided. Rainer Zenz a, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Joghurt.jpg |
+| Zucchini | Public domain | Evan-Amos, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg |

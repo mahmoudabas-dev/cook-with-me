@@ -9,7 +9,16 @@
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/All-Purpose_Flour_%284107895947%29.jpg/1280px-All-Purpose_Flour_%284107895947%29.jpg"
 	},
 	{
-		"item": "Almond milk",
+		"item": "Allspice",
+		"slug": "allspice",
+		"image": "https://commons.wikimedia.org/wiki/File:AllspiceSeeds.jpg",
+		"license": "CC BY 2.5",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+		"credit": ", CC BY 2.5, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/4/4d/AllspiceSeeds.jpg"
+	},
+	{
+		"item": "Almond Milk",
 		"slug": "almond-milk",
 		"image": "https://commons.wikimedia.org/wiki/File:Home-made_almond_milk,_November_2012.jpg",
 		"license": "CC BY 2.0",
@@ -27,7 +36,16 @@
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Almonds_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_blanched.jpg/1280px-Almonds_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_blanched.jpg"
 	},
 	{
-		"item": "Baking powder",
+		"item": "Applesauce",
+		"slug": "applesauce",
+		"image": "https://commons.wikimedia.org/wiki/File:Applesauce.jpg",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+		"credit": "David Benbennick, CC BY-SA 3.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Applesauce.jpg"
+	},
+	{
+		"item": "Baking Powder",
 		"slug": "baking-powder",
 		"image": "https://commons.wikimedia.org/wiki/File:Baking_Powder.JPG",
 		"license": "Public domain",
@@ -43,6 +61,24 @@
 		"licenseUrl": "",
 		"credit": "Thavox, Public domain, via Wikimedia Commons",
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Sodium_bicarbonate.jpg/1280px-Sodium_bicarbonate.jpg"
+	},
+	{
+		"item": "Banana",
+		"slug": "banana",
+		"image": "https://commons.wikimedia.org/wiki/File:Bananavarieties.jpg",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+		"credit": "TimothyPilgrim, CC BY-SA 3.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/d/de/Bananavarieties.jpg"
+	},
+	{
+		"item": "Basil",
+		"slug": "basil",
+		"image": "https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_8zz.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+		"credit": "Photo by David J. Stang, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Ocimum_basilicum_8zz.jpg/1280px-Ocimum_basilicum_8zz.jpg"
 	},
 	{
 		"item": "Beans",
@@ -90,13 +126,40 @@
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Close-up_of_the_chicken_breast_on_a_cutting_board.jpg/1280px-Close-up_of_the_chicken_breast_on_a_cutting_board.jpg"
 	},
 	{
-		"item": "Coconut milk",
+		"item": "Cilantro",
+		"slug": "cilantro",
+		"image": "https://commons.wikimedia.org/wiki/File:Cilantro-alsterdrache.jpg",
+		"license": "Public domain",
+		"licenseUrl": "",
+		"credit": "GeoTrinity, Public domain, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Cilantro-alsterdrache.jpg"
+	},
+	{
+		"item": "Cinnamon",
+		"slug": "cinnamon",
+		"image": "https://commons.wikimedia.org/wiki/File:Cinnamomum_verum_spices.jpg",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+		"credit": "Simon A. Eugster, CC BY-SA 3.0, via Wikimedia Commons",
+		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Cinnamomum_verum_spices.jpg/1280px-Cinnamomum_verum_spices.jpg"
+	},
+	{
+		"item": "Coconut Milk",
 		"slug": "coconut-milk",
 		"image": "https://commons.wikimedia.org/wiki/File:Cononut_milk.JPG",
 		"license": "CC BY-SA 3.0",
 		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
 		"credit": "S Sepp, CC BY-SA 3.0, via Wikimedia Commons",
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Cononut_milk.JPG/1280px-Cononut_milk.JPG"
+	},
+	{
+		"item": "Coconut oil",
+		"slug": "coconut-oil",
+		"image": "https://commons.wikimedia.org/wiki/File:Coconut_and_oil.jpg",
+		"license": "CC BY-SA 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+		"credit": "Phu Thinh Co, CC BY-SA 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Coconut_and_oil.jpg"
 	},
 	{
 		"item": "Cornstarch",
@@ -135,13 +198,22 @@
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Egg_cartons_with_chicken_eggs_02.jpg/1280px-Egg_cartons_with_chicken_eggs_02.jpg"
 	},
 	{
-		"item": "Heavy Cream",
-		"slug": "heavy-cream",
-		"image": "https://commons.wikimedia.org/wiki/File:Milk_heavy_cream.jpg",
-		"license": "CC BY-SA 3.0",
-		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-		"credit": "Aleksey Pogrebnoj-Alexandroff, CC BY-SA 3.0, via Wikimedia Commons",
-		"used": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Milk_heavy_cream.jpg"
+		"item": "Flaxseed",
+		"slug": "flaxseed",
+		"image": "https://commons.wikimedia.org/wiki/File:Flaxseed.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+		"credit": "Gaurav Dhwaj Khadka, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Flaxseed.jpg/1280px-Flaxseed.jpg"
+	},
+	{
+		"item": "Garlic",
+		"slug": "garlic",
+		"image": "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+		"credit": "Ivar Leidus, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Garlic_bulbs_and_cloves.jpg/1280px-Garlic_bulbs_and_cloves.jpg"
 	},
 	{
 		"item": "Honey",
@@ -153,6 +225,24 @@
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Runny_hunny.jpg/1280px-Runny_hunny.jpg"
 	},
 	{
+		"item": "Ketchup",
+		"slug": "ketchup",
+		"image": "https://commons.wikimedia.org/wiki/File:Ketchup_20160918_181342_(cropped).jpg",
+		"license": "CC BY 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+		"credit": "Kim Holger Kelting, CC BY 4.0, via Wikimedia Commons",
+		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Ketchup_20160918_181342_%28cropped%29.jpg/1280px-Ketchup_20160918_181342_%28cropped%29.jpg"
+	},
+	{
+		"item": "Lemon juice",
+		"slug": "lemon-juice",
+		"image": "https://commons.wikimedia.org/wiki/File:Citroensap.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+		"credit": "Erwin Bauwens, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Citroensap.jpg/1280px-Citroensap.jpg"
+	},
+	{
 		"item": "Lentils",
 		"slug": "lentils",
 		"image": "https://commons.wikimedia.org/wiki/File:3_types_of_lentil.jpg",
@@ -162,13 +252,22 @@
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/3_types_of_lentil.jpg/1280px-3_types_of_lentil.jpg"
 	},
 	{
-		"item": "Maple syrup",
+		"item": "Maple Syrup",
 		"slug": "maple-syrup",
 		"image": "https://commons.wikimedia.org/wiki/File:Maple_syrup.jpg",
 		"license": "Public domain",
 		"licenseUrl": "",
 		"credit": "User:Miguel Andrade, Public domain, via Wikimedia Commons",
 		"used": "https://upload.wikimedia.org/wikipedia/commons/1/18/Maple_syrup.jpg"
+	},
+	{
+		"item": "Mayonnaise",
+		"slug": "mayonnaise",
+		"image": "https://commons.wikimedia.org/wiki/File:Mayonnaise_(1).jpg",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+		"credit": "jules, CC BY 2.0, via Wikimedia Commons",
+		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Mayonnaise_%281%29.jpg/1280px-Mayonnaise_%281%29.jpg"
 	},
 	{
 		"item": "Milk",
@@ -189,7 +288,7 @@
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Blackstrapmolasses.JPG/1280px-Blackstrapmolasses.JPG"
 	},
 	{
-		"item": "Oat milk",
+		"item": "Oat Milk",
 		"slug": "oat-milk",
 		"image": "https://commons.wikimedia.org/wiki/File:Oat_milk_glass_and_bottles.jpg",
 		"license": "CC BY 4.0",
@@ -198,13 +297,31 @@
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Oat_milk_glass_and_bottles.jpg/1280px-Oat_milk_glass_and_bottles.jpg"
 	},
 	{
-		"item": "Olive oil",
+		"item": "Olive Oil",
 		"slug": "olive-oil",
 		"image": "https://commons.wikimedia.org/wiki/File:Oliven_V1.jpg",
 		"license": "CC BY-SA 4.0",
 		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
 		"credit": "Poyraz 72, CC BY-SA 4.0, via Wikimedia Commons",
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Oliven_V1.jpg/1280px-Oliven_V1.jpg"
+	},
+	{
+		"item": "Onion",
+		"slug": "onion",
+		"image": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+		"credit": "Colin, CC BY-SA 3.0, via Wikimedia Commons",
+		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/1280px-Mixed_onions.jpg"
+	},
+	{
+		"item": "Parsley",
+		"slug": "parsley",
+		"image": "https://commons.wikimedia.org/wiki/File:Sprigs_of_Parsley.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+		"credit": "Y33T 0321, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Sprigs_of_Parsley.jpg/1280px-Sprigs_of_Parsley.jpg"
 	},
 	{
 		"item": "Pasta",
@@ -234,7 +351,7 @@
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/2014_uncooked_Thai_jasmine_rice.jpg/1280px-2014_uncooked_Thai_jasmine_rice.jpg"
 	},
 	{
-		"item": "Sesame seeds",
+		"item": "Sesame Seeds",
 		"slug": "sesame-seeds",
 		"image": "https://commons.wikimedia.org/wiki/File:Sesame-Seeds.jpg",
 		"license": "Public domain",
@@ -252,7 +369,7 @@
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Vegan_Shortening_%286943028707%29.jpg/1280px-Vegan_Shortening_%286943028707%29.jpg"
 	},
 	{
-		"item": "Sour cream",
+		"item": "Sour Cream",
 		"slug": "sour-cream",
 		"image": "https://commons.wikimedia.org/wiki/File:Smietana.JPG",
 		"license": "CC BY-SA 4.0",
@@ -261,13 +378,31 @@
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Smietana.JPG/1280px-Smietana.JPG"
 	},
 	{
-		"item": "Soy milk",
+		"item": "Soy Milk",
 		"slug": "soy-milk",
 		"image": "https://commons.wikimedia.org/wiki/File:004-soymilk.jpg",
 		"license": "CC BY-SA 2.0",
 		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
 		"credit": "Kjokkenutstyr, CC BY-SA 2.0, via Wikimedia Commons",
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/004-soymilk.jpg/1280px-004-soymilk.jpg"
+	},
+	{
+		"item": "Soy sauce",
+		"slug": "soy-sauce",
+		"image": "https://commons.wikimedia.org/wiki/File:Soy_sauce_2.jpg",
+		"license": "CC BY-SA 2.0 kr",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+		"credit": "국립국어원, CC BY-SA 2.0 kr, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/6/63/Soy_sauce_2.jpg"
+	},
+	{
+		"item": "Spinach",
+		"slug": "spinach",
+		"image": "https://commons.wikimedia.org/wiki/File:Spinach_leaves.jpg",
+		"license": "CC BY 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+		"credit": "Nillerdk, CC BY 3.0, via Wikimedia Commons",
+		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Spinach_leaves.jpg/1280px-Spinach_leaves.jpg"
 	},
 	{
 		"item": "Tofu",
@@ -279,7 +414,7 @@
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG/1280px-Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG"
 	},
 	{
-		"item": "Vegetable oil",
+		"item": "Vegetable Oil",
 		"slug": "vegetable-oil",
 		"image": "https://commons.wikimedia.org/wiki/File:Butter_and_Oil_-_NCI_Visuals_Online.jpg",
 		"license": "Public domain",
@@ -322,5 +457,14 @@
 		"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
 		"credit": "No machine-readable author provided. Rainer Zenz a, CC BY-SA 3.0, via Wikimedia Commons",
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Joghurt.jpg/1280px-Joghurt.jpg"
+	},
+	{
+		"item": "Zucchini",
+		"slug": "zucchini",
+		"image": "https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg",
+		"license": "Public domain",
+		"licenseUrl": "",
+		"credit": "Evan-Amos, Public domain, via Wikimedia Commons",
+		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/CSA-Striped-Zucchini.jpg/1280px-CSA-Striped-Zucchini.jpg"
 	}
 ]
