@@ -6,7 +6,7 @@ import { GuidedCook } from '@/components/cook/guided-cook';
 export function meta({ matches, location }: Route.MetaArgs) {
 	return seo({ matches, location }, {
 		title: 'Guided Cooking: Find Swaps for Any Dish | Cook With Me',
-		description: 'Tell us what you want to cook, what you’re missing, and what’s in your pantry. Get recipe-aware ingredient substitutions tailored to your exact situation.',
+		description: 'Say what you are cooking, what you are missing and what you already have. We match the swap to the job the ingredient does in that dish.',
 		image: mealImages.poutine,
 		jsonLd: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Cook With Me Guided Cooking', applicationCategory: 'FoodApplication', operatingSystem: 'Web' },
 	});

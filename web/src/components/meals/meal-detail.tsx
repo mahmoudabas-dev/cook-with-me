@@ -165,13 +165,13 @@ export function MealDetail({ meal }: { meal: Meal }) {
 					))}
 				</div>
 				{linkedIngredients.length > 0 && (
-					<p className="quiet-note">Explore full substitution guides for linked ingredients — each opens a dedicated ingredient page with verified ratios and limitations.</p>
+					<p className="quiet-note">Each linked ingredient opens its own page, with the ratios and the limits spelled out.</p>
 				)}
 			</section>
 
 			<section className="meal-swaps">
 				<div className="results-title"><h2>Role-tailored substitutions</h2><span>{meal.swaps.length} options</span></div>
-				<p className="quiet-note">Swaps are matched to the ingredient’s job in this meal — binding, moisture, acidity, fat, leavening or savory umami. Read when each works and where it can fail.</p>
+				<p className="quiet-note">Each swap is matched to the job the ingredient does in this dish. Read when it works and when it fails before you use it.</p>
 				<p className="quiet-note">{measureNote(region)}</p>
 				<div className="meal-swap-grid">
 					{meal.swaps.map((s, i) => <SwapRow swap={s} index={i} key={s.ingredient + i} />)}

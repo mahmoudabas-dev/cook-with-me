@@ -7,12 +7,15 @@ import {
 	Outlet,
 	Scripts,
 	ScrollRestoration,
+	useRouteLoaderData,
 } from 'react-router';
 import type { Route } from './+types/root';
 import stylesheet from '@/index.css?url';
 import { siteOrigin } from '@/lib/site-origin.server';
 import { HorizonsPreviewScripts } from './horizons-preview-scripts';
 import { RegionProvider, SiteHeader } from '@/components/site-header';
+import { CookieBanner } from '@/components/cookie-banner';
+import { googleTagScript } from '@/lib/analytics';
 import { SiteFooter } from '@/components/site-footer';
 
 export const links: Route.LinksFunction = () => [
@@ -40,9 +43,12 @@ export const links: Route.LinksFunction = () => [
  */
 export function loader({ request }: Route.LoaderArgs) {
 	const origin = siteOrigin(request);
+	// Present only when the deployment has a measurement ID, so the tag is dark
+	// until the ID arrives and nothing changes on the live site before then.
+	const gaId = process.env.GA_MEASUREMENT_ID?.trim() ?? '';
 
 	return data(
-		{ origin },
+		{ origin, gaId },
 		{ headers: { Link: `<${origin}/sitemap.xml>; rel="sitemap"; type="application/xml", <${origin}/llms.txt>; rel="describedby"; type="text/plain"` } },
 	);
 }
@@ -56,6 +62,8 @@ export function headers({ loaderHeaders }: Route.HeadersArgs) {
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
+	const gaId = (useRouteLoaderData('root') as { gaId?: string } | undefined)?.gaId ?? '';
+
 	return (
 		// suppressHydrationWarning absorbs attributes injected by browser extensions
 		// and theme scripts before hydration; attribute-only, one element deep. Keep both.
@@ -65,6 +73,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 				<Meta />
 				<Links />
+				{gaId && (
+					<>
+						<script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+						<script dangerouslySetInnerHTML={{ __html: googleTagScript(gaId) }} />
+					</>
+				)}
 				<HorizonsPreviewScripts />
 			</head>
 			<body suppressHydrationWarning>
@@ -77,7 +91,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-	return <RegionProvider><a href="#main-content" className="skip-link">Skip to content</a><SiteHeader /><div id="main-content"><Outlet /></div><SiteFooter /></RegionProvider>;
+	return <RegionProvider><a href="#main-content" className="skip-link">Skip to content</a><SiteHeader /><div id="main-content"><Outlet /></div><SiteFooter /><CookieBanner /></RegionProvider>;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
