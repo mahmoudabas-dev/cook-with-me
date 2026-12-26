@@ -558,13 +558,13 @@
 		"used": "https://upload.wikimedia.org/wikipedia/commons/6/69/Quail_07_bg_041506.jpg"
 	},
 	{
-		"dish": "Southern Cornbread",
+		"dish": "Sweet Cornbread",
 		"slug": "cornbread",
-		"image": "https://commons.wikimedia.org/wiki/File:Skillet_cornbread_(cropped).jpg",
-		"license": "CC BY-SA 3.0",
-		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-		"credit": "Zankopedia, CC BY-SA 3.0, via Wikimedia Commons",
-		"used": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Skillet_cornbread_%28cropped%29.jpg"
+		"image": "https://commons.wikimedia.org/wiki/File:Coop's_West_Texas_BBQ_cornbread.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+		"credit": "RightCowLeftCoast, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Coop%27s_West_Texas_BBQ_cornbread.jpg/1280px-Coop%27s_West_Texas_BBQ_cornbread.jpg"
 	},
 	{
 		"dish": "Corn Dogs",
@@ -632,11 +632,11 @@
 	{
 		"dish": "Rice Pudding",
 		"slug": "rice-pudding",
-		"image": "https://commons.wikimedia.org/wiki/File:Kheer_with_condensed_milk..JPG",
-		"license": "CC BY-SA 4.0",
-		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-		"credit": "Shivangisj, CC BY-SA 4.0, via Wikimedia Commons",
-		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Kheer_with_condensed_milk..JPG/1280px-Kheer_with_condensed_milk..JPG"
+		"image": "https://commons.wikimedia.org/wiki/File:Teurgoule.jpg",
+		"license": "CC BY-SA 2.0 fr",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/",
+		"credit": "Denis Battail, CC BY-SA 2.0 fr, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Teurgoule.jpg"
 	},
 	{
 		"dish": "Breakfast Burrito",

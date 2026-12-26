@@ -67,7 +67,7 @@ The credit line is rendered under the photo on the dish page; this file is the r
 | Chocolate Mousse | CC BY 2.0 | Lu, CC BY 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Chocolate_coffee_mousse.jpg |
 | Biscuits and Gravy | Public domain | unknown author, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Biscuits-and-gravy.jpg |
 | New England Clam Chowder | Public domain | Jon Sullivan, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Quail_07_bg_041506.jpg |
-| Southern Cornbread | CC BY-SA 3.0 | Zankopedia, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Skillet_cornbread_(cropped).jpg |
+| Sweet Cornbread | CC BY-SA 4.0 | RightCowLeftCoast, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Coop's_West_Texas_BBQ_cornbread.jpg |
 | Corn Dogs | CC0 | Ocdp, CC0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Corn_dog_001.jpg |
 | Key Lime Pie | CC BY-SA 4.0 | Louiemantia, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Slice_of_Key_Lime_Pie.jpg |
 | Deviled Eggs | CC BY-SA 3.0 | Silar, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:0.2014_Ostereier_zum_Fr%C3%BChst%C3%BCck,_Beskiden,_Nowotaniec.jpg |
@@ -75,7 +75,7 @@ The credit line is rendered under the photo on the dish page; this file is the r
 | Snickerdoodles | CC BY 2.0 | Jim Winstead, CC BY 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Pile_of_snickerdoodles.jpg |
 | Shrimp and Grits | CC BY 2.0 | Jason Riedy, CC BY 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Shrimp_and_grits_at_the_Green_Goddess.jpg |
 | Blueberry Muffins | Public domain | National Cancer Institute, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:NCI_Visuals_Food_Muffins.jpg |
-| Rice Pudding | CC BY-SA 4.0 | Shivangisj, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Kheer_with_condensed_milk..JPG |
+| Rice Pudding | CC BY-SA 2.0 fr | Denis Battail, CC BY-SA 2.0 fr, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Teurgoule.jpg |
 | Breakfast Burrito | CC BY 2.0 | jeffreyw, CC BY 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Breakfast_burritos.jpg |
 | Stuffed Peppers | CC BY 2.0 | Mark Bonica, CC BY 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Quinoa_stuffed_peppers.jpg |
 | Chicken Fried Steak | CC BY-SA 4.0 | LeeMNichols, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Chicken_Fried_Steak.jpg |
