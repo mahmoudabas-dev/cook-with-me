@@ -9,15 +9,6 @@
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Egg_cartons_with_chicken_eggs_02.jpg/1280px-Egg_cartons_with_chicken_eggs_02.jpg"
 	},
 	{
-		"item": "Butter",
-		"slug": "butter",
-		"image": "https://commons.wikimedia.org/wiki/File:Svenskt_Sm%C3%B6r_Normalsaltat_80-25_500g.jpg",
-		"license": "CC BY 3.0",
-		"licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-		"credit": "Arla Foods., CC BY 3.0, via Wikimedia Commons",
-		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Svenskt_Sm%C3%B6r_Normalsaltat_80-25_500g.jpg/1280px-Svenskt_Sm%C3%B6r_Normalsaltat_80-25_500g.jpg"
-	},
-	{
 		"item": "Milk",
 		"slug": "milk",
 		"image": "https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg",
@@ -97,33 +88,6 @@
 		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
 		"credit": "Veganbaking.net from USA, CC BY-SA 2.0, via Wikimedia Commons",
 		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/All-Purpose_Flour_%284107895947%29.jpg/1280px-All-Purpose_Flour_%284107895947%29.jpg"
-	},
-	{
-		"item": "Bread flour",
-		"slug": "bread-flour",
-		"image": "https://commons.wikimedia.org/wiki/File:A_nice_bag_of_wheat_flour!.jpg",
-		"license": "CC BY-SA 4.0",
-		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-		"credit": "Ph scale 56, CC BY-SA 4.0, via Wikimedia Commons",
-		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/A_nice_bag_of_wheat_flour%21.jpg/1280px-A_nice_bag_of_wheat_flour%21.jpg"
-	},
-	{
-		"item": "Cake flour",
-		"slug": "cake-flour",
-		"image": "https://commons.wikimedia.org/wiki/File:Anjeunbaengi_wheat_flour_2.jpg",
-		"license": "CC BY-SA 4.0",
-		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-		"credit": "Malgalmang, CC BY-SA 4.0, via Wikimedia Commons",
-		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Anjeunbaengi_wheat_flour_2.jpg/1280px-Anjeunbaengi_wheat_flour_2.jpg"
-	},
-	{
-		"item": "Self-rising flour",
-		"slug": "self-rising-flour",
-		"image": "https://commons.wikimedia.org/wiki/File:HK_TKO_Tseung_Kwan_O_Malibu_logistics_paper_box_White_Wings_%E8%87%AA%E7%99%BC%E9%BA%B5%E7%B2%89_Self_Raising_Flour_June_2021_SS2_04.jpg",
-		"license": "CC BY-SA 4.0",
-		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-		"credit": "Fgutopingw Gcgffetoo, CC BY-SA 4.0, via Wikimedia Commons",
-		"used": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/HK_TKO_Tseung_Kwan_O_Malibu_logistics_paper_box_White_Wings_%E8%87%AA%E7%99%BC%E9%BA%B5%E7%B2%89_Self_Raising_Flour_June_2021_SS2_04.jpg/1280px-HK_TKO_Tseung_Kwan_O_Malibu_logistics_paper_box_White_Wings_%E8%87%AA%E7%99%BC%E9%BA%B5%E7%B2%89_Self_Raising_Flour_June_2021_SS2_04.jpg"
 	},
 	{
 		"item": "Cornstarch",

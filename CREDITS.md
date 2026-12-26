@@ -105,7 +105,6 @@ The credit line is rendered under the photo on the dish page; this file is the r
 | Apple Crumble | CC BY 4.0 | Jonathan Harker, CC BY 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:British_apple_crumble_01.jpg |
 | Chicken Parmesan | CC BY-SA 4.0 | Oknazevad, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Chicken_parm_at_a_diner.jpg |
 
-
 ## Ingredient photos
 
 Same rule: Wikimedia Commons, licence recorded, credit rendered on the ingredient page.
@@ -113,7 +112,6 @@ Same rule: Wikimedia Commons, licence recorded, credit rendered on the ingredien
 | Ingredient | Licence | Credit | File page |
 | --- | --- | --- | --- |
 | Eggs | CC BY-SA 4.0 | Krzysztof Golik, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Egg_cartons_with_chicken_eggs_02.jpg |
-| Butter | CC BY 3.0 | Arla Foods., CC BY 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Svenskt_Sm%C3%B6r_Normalsaltat_80-25_500g.jpg |
 | Milk | CC BY 2.0 | NIAID, CC BY 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg |
 | Heavy cream | CC BY-SA 3.0 | Aleksey Pogrebnoj-Alexandroff, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Milk_heavy_cream.jpg |
 | Sour cream | CC BY-SA 4.0 | Dencey, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Magyar_tejf%C3%B6l.jpg |
@@ -123,9 +121,6 @@ Same rule: Wikimedia Commons, licence recorded, credit rendered on the ingredien
 | Egg whites | CC BY-SA 3.0 | Douglas P Perkins, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Bowl_of_egg_whites_no_bg.png |
 | Egg yolks | Public domain | by jefras a.k.a Joăo Estęvăo A. de Freitas. "There, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Raw_egg.jpg |
 | All-purpose flour | CC BY-SA 2.0 | Veganbaking.net from USA, CC BY-SA 2.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:All-Purpose_Flour_(4107895947).jpg |
-| Bread flour | CC BY-SA 4.0 | Ph scale 56, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:A_nice_bag_of_wheat_flour!.jpg |
-| Cake flour | CC BY-SA 4.0 | Malgalmang, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Anjeunbaengi_wheat_flour_2.jpg |
-| Self-rising flour | CC BY-SA 4.0 | Fgutopingw Gcgffetoo, CC BY-SA 4.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:HK_TKO_Tseung_Kwan_O_Malibu_logistics_paper_box_White_Wings_%E8%87%AA%E7%99%BC%E9%BA%B5%E7%B2%89_Self_Raising_Flour_June_2021_SS2_04.jpg |
 | Cornstarch | CC BY-SA 3.0 | Picasa author kalaya, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Cornstarch_mixed_with_water.jpg |
 | Baking powder | CC BY-SA 3.0 | Lou Sander, CC BY-SA 3.0, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:BakingPowder.jpg |
 | Baking soda | Public domain | Thavox, Public domain, via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Sodium_bicarbonate.jpg |
