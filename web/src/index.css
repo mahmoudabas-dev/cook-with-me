@@ -210,3 +210,9 @@
 @media(max-width:767px){.nutrition-list{grid-template-columns:1fr;}}
 
 .nutrition-caveat{font-size:11px;line-height:1.7;color:var(--ink);background:#fff8e6;border-left:3px solid #d9a441;border-radius:0 6px 6px 0;padding:9px 12px;margin:14px 0 10px;}
+
+.pagination{display:flex;align-items:center;justify-content:center;gap:16px;margin:34px 0 0;flex-wrap:wrap;}
+.pagination-status{font-size:11px;color:var(--quiet);letter-spacing:.2px;}
+.pagination .button.ghost{background:#fff;border:1px solid var(--line);color:var(--ink);}
+.pagination .button.ghost:disabled{opacity:.4;cursor:not-allowed;}
+@media(max-width:430px){.pagination{gap:10px;}.pagination .button.ghost{font-size:11px;padding:9px 12px;}}
