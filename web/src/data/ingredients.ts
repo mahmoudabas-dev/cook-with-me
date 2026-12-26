@@ -1,4 +1,6 @@
 export type Region = 'US' | 'UK' | 'AU';
+import { batchIngredients } from './ingredients-batch';
+import { swapAdditions } from './ingredients-additions';
 export const images = {
  hero: 'https://images.hostinger.com/e60e798c-7d07-45e3-8bae-7f8eabab9a69/4c86abf3-6725-432b-b28c-6a352ea59ebb.png',
  eggs: 'https://images.hostinger.com/e60e798c-7d07-45e3-8bae-7f8eabab9a69/e174fb1e-7da4-40a0-b890-5ebfe356c6d7.png',
@@ -8,10 +10,10 @@ export const images = {
  guide: 'https://images.hostinger.com/e60e798c-7d07-45e3-8bae-7f8eabab9a69/a71ffbe5-020e-43e9-a244-bb1d6184684a.png',
 };
 export const categories = ['Dairy & Milk', 'Eggs', 'Flour & Baking', 'Oils & Fats', 'Sugar & Sweeteners', 'Fruits', 'Vegetables', 'Meat & Protein', 'Grains & Pasta', 'Herbs & Spices', 'Sauces & Condiments', 'Nuts & Seeds'];
-export const contexts = ['General cooking', 'Cake', 'Cookies', 'Bread', 'Pancakes', 'Pasta', 'Soup', 'Sauce', 'Salad', 'Frying', 'Drinks', 'Soufflé'];
+export const contexts = ['General cooking', 'Cake', 'Cookies', 'Bread', 'Baking', 'Breakfast', 'Pancakes', 'Pasta', 'Soup', 'Sauce', 'Salad', 'Salad dressing', 'Marinade', 'Stuffing', 'Frying', 'Drinks', 'Soufflé'];
 export const diets = ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free', 'Low-sugar'];
 export const source = { name: 'University of Nebraska–Lincoln Extension', url: 'https://food.unl.edu/article/ingredient-substitutions/' };
-export type Swap = { name: string; status: 'VERIFIED' | 'EXPERIMENTAL' | 'CONDITIONAL'; ratio?: string; portion?: string; contexts: string[]; flavor: string; texture: string; instructions: string; limitation: string; diets: string[]; source?: typeof source; amounts?: {name: string; value: number; unit: string}[] };
+export type Swap = { name: string; status: 'VERIFIED' | 'EXPERIMENTAL' | 'CONDITIONAL'; ratio?: string; portion?: string; replaces?: string[]; contexts: string[]; flavor: string; texture: string; instructions: string; limitation: string; diets: string[]; source?: typeof source; amounts?: {name: string; value: number; unit: string}[] };
 export type IngredientPhoto = { url: string; page: string; license: string; licenseUrl: string; credit: string; alt: string };
 
 export type Ingredient = { slug: string; name: string; aliases: string[]; regional?: Partial<Record<Region, string>>; category: string; description: string; functions: string[]; uses: string[]; image?: string; swaps: Swap[]; photo?: IngredientPhoto };
@@ -100,9 +102,135 @@ export const ingredients: Ingredient[] = [
  base('Ketchup','Sauces & Condiments','A sweet, acidic tomato condiment used for seasoning.', ['Flavor','Sweetness','Acidity'], ['Sauce'], [checked('Tomato sauce + sugar + vinegar','1 US cup tomato sauce + ½ US cup sugar + 2 US tablespoons vinegar','1 US cup ketchup',['Sauce'],'Less seasoned than commercial ketchup.','Consistency may differ.','Mix the ingredients and use in cooked dishes.','Source supports cooking, not an identical bottled condiment or preservation recipe.', ['Vegetarian','Dairy-free','Egg-free'],[{name:'Tomato sauce',value:240,unit:'ml'},{name:'Sugar',value:120,unit:'ml'},{name:'Vinegar',value:30,unit:'ml'}])]),
 ];
 export function ingredientName(i: Ingredient, region: Region) { return i.regional?.[region] || i.name; }
+/** Letters and digits only, lower case, so accents and punctuation stop mattering. */
+const fold = (value: string): string =>
+	value
+		.toLowerCase()
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.replaceAll('-', ' ')
+		.replace(/[^a-z0-9 ]/g, ' ')
+		.replace(/\s+/g, ' ')
+		.trim();
+
+/** Crude singular form: potatoes -> potato, berries -> berry, tomatoes -> tomato. */
+const singular = (word: string): string => {
+	if (word.length <= 3) return word;
+	if (word.endsWith('ies')) return `${word.slice(0, -3)}y`;
+	if (word.endsWith('oes')) return word.slice(0, -2);
+	if (word.endsWith('es')) return word.slice(0, -2);
+	if (word.endsWith('s') && !word.endsWith('ss')) return word.slice(0, -1);
+	return word;
+};
+
+const names = (i: Ingredient): string[] => [i.name, ...i.aliases, ...Object.values(i.regional || {})];
+
+/**
+ * Word-level matching, tolerant of plurals and near misses: "potatoes" finds
+ * "potato", "tomatoe" finds "tomatoes", and a prefix of four letters or more
+ * counts, so a search never fails on a typo of the last letter.
+ */
+const matchesQuery = (i: Ingredient, query: string): boolean => {
+	const q = fold(query);
+
+	if (!q) return true;
+
+	if (names(i).some(n => fold(n).includes(q))) return true;
+
+	const queryWords = q.split(' ').filter(Boolean).map(singular);
+
+	return names(i).some(n => {
+		const words = fold(n).split(' ').filter(Boolean).map(singular);
+
+		return queryWords.every(word => words.some(candidate => {
+			if (candidate === word) return true;
+			if (candidate.startsWith(word) || word.startsWith(candidate)) return true;
+			// one edit apart on words of five letters or more, for typos
+			if (word.length >= 5 && candidate.length >= 5) {
+				let diff = 0;
+
+				for (let k = 0; k < Math.min(word.length, candidate.length); k++) {
+					if (word[k] !== candidate[k]) diff++;
+					if (diff > 1) return false;
+				}
+
+				return diff <= 1;
+			}
+
+			return false;
+		}));
+	});
+};
+
+// Research batches merge by slug: a later batch that carries the same slug
+// replaces the record, so re-running a batch never duplicates an ingredient.
+for (const item of batchIngredients) {
+	const existing = ingredients.findIndex(i => i.slug === item.slug);
+
+	if (existing >= 0) ingredients[existing] = item;
+	else ingredients.push(item);
+}
+
+// Batches 0 and 3 add swaps to pages that were already live. An entry that
+// names the swaps it supersedes replaces them, so a page carries one version of
+// the advice rather than two versions of the same advice.
+for (const addition of swapAdditions) {
+	const target = ingredients.find(i => i.slug === addition.slug);
+
+	if (!target) continue;
+
+	for (const swap of addition.swaps) {
+		const superseded = new Set([swap.name, ...(swap.replaces ?? [])].map(n => n.toLowerCase().trim()));
+
+		target.swaps = target.swaps.filter(existing => !superseded.has(existing.name.toLowerCase().trim()));
+		// The instruction has been carried out; it does not belong in the payload.
+		delete swap.replaces;
+		target.swaps.push(swap);
+	}
+}
+
+// Published amounts first: someone scanning the page should meet the swaps a
+// source backs before the rules of thumb. Stable sort, so the researcher's own
+// order holds inside each status.
+const statusRank = { VERIFIED: 0, CONDITIONAL: 1, EXPERIMENTAL: 2 } as const;
+
+for (const ingredient of ingredients) {
+	ingredient.swaps = [...ingredient.swaps].sort((a, b) => statusRank[a.status] - statusRank[b.status]);
+}
+
 export function searchIngredients(query: string, category = 'all') {
- const q = query.trim().toLowerCase().replaceAll('-', ' ');
- return ingredients.filter(i => (category === 'all' || i.category === category) && [i.name, ...i.aliases, ...Object.values(i.regional || {})].some(n => n.toLowerCase().replaceAll('-', ' ').includes(q)));
+	return ingredients.filter(i => (category === 'all' || i.category === category) && matchesQuery(i, query));
+}
+
+/**
+ * When a search finds nothing, offer the nearest things we do cover rather than
+ * a dead end. Sorted by how much of the query the name shares.
+ */
+export function suggestIngredients(query: string, limit = 6): Ingredient[] {
+	const q = fold(query);
+
+	if (!q) return [];
+
+	const scored = ingredients.map(i => {
+		const target = fold(names(i).join(' '));
+		let score = 0;
+
+		for (const word of q.split(' ').filter(Boolean)) {
+			const stem = singular(word).slice(0, 4);
+
+			if (stem.length >= 3 && target.includes(stem)) score += stem.length;
+		}
+
+		if (i.category.toLowerCase().includes(q)) score += 3;
+
+		return { i, score };
+	});
+
+	return scored
+		.filter(x => x.score > 0)
+		.sort((a, b) => b.score - a.score)
+		.slice(0, limit)
+		.map(x => x.i);
 }
 export const popular = ['eggs','butter','milk','all-purpose-flour'];
 

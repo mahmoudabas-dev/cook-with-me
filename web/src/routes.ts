@@ -10,10 +10,12 @@ export default [
  route('sweets', 'routes/sweets.tsx'),
  route('guides', 'routes/guides.tsx'),
  route('guides/:slug', 'routes/guide.tsx'),
+ route('setup', 'routes/setup.tsx'),
  route(':page', 'routes/information.tsx'),
 	route('sitemap.xml', 'routes/sitemap.xml.ts'),
  route('llms.txt', 'routes/llms.txt.ts'),
 	route('robots.txt', 'routes/robots.txt.ts'),
 	route('api/health', 'routes/api.health.ts'),
+	route('api/contact', 'routes/api.contact.ts'),
 	route('api/*', 'routes/api.$.ts'),
 ] satisfies RouteConfig;

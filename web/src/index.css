@@ -243,3 +243,21 @@
 /* Ingredient pages without a licensed photo: one column, no empty cell. */
 .detail-intro.no-photo{grid-template-columns:1fr;gap:0;}
 .detail-intro.no-photo h1{margin-bottom:16px;}
+
+/* Search dead ends offer the nearest ingredients instead of nothing. */
+.empty-suggestions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 18px;}
+.tag-link{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;font-weight:700;color:var(--forest);}
+.tag-link:hover{border-color:#9bac84;}
+
+/* Swap confidence must be readable at a glance, not decoded from small text:
+   verified is a solid green tick, conditional an amber rule of thumb, and
+   experimental a dashed grey chip that claims no amount. */
+.status{font-size:10px;padding:6px 10px;border-radius:6px;border:1px solid transparent;}
+.status.verified{color:#1f4a2c;background:#d9ead3;border-color:#bcd7b1;}
+.status.conditional{color:#7a5312;background:#fdf1d6;border-color:#ecd49a;}
+.status.experimental{color:#4b5563;background:#f1f3f5;border-color:#d8dde2;border-style:dashed;}
+.swap-legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;font-size:11px;color:var(--quiet);}
+.swap-legend span{display:inline-flex;align-items:center;gap:6px;}
+.swap-legend .status{font-size:9px;}
+.swap-legend p{flex-basis:100%;margin:2px 0 0;line-height:1.7;}
+@media(max-width:767px){.swap-legend{gap:6px;}.swap-legend p{font-size:10px;}}

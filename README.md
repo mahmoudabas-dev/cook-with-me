@@ -40,6 +40,27 @@ Copy `web/.env.example` to `web/.env`. Both values are optional:
 On the host, set the same variables in the Node app's environment before the
 build and start: the value is read at request time by the root loader.
 
+## The contact form
+
+The form on `/contact` posts to [FormSubmit](https://formsubmit.co), which
+forwards the message to `hello.tedweb@gmail.com` with no server of ours in the
+middle. The first real submission sends a one-time confirmation email to that
+address: until the link in it is clicked, FormSubmit holds messages. The page
+says this next to the form and keeps the email address visible.
+
+If FormSubmit refuses, the form tries Web3Forms when `VITE_WEB3FORMS_ACCESS_KEY`
+is set (a free key, 250 messages a month, from the same address). With neither
+working the page says the message did not send and keeps the visitor's text.
+
+### On PHP hosting (Hostinger)
+
+`web/public/contact.php` sends the message through the domain mailbox instead,
+so the site does not depend on a third party. Publish it with the site, set the
+recipient (the `CONTACT_TO` environment variable, or `DEFAULT_TO` in the file),
+and point the form at `/contact.php`. It answers JSON and only reports success
+after `mail()` accepted the message. The visitor's address goes in `Reply-To`,
+never in `From`, so SPF and DMARC do not reject it.
+
 ## Project layout
 
 ```
