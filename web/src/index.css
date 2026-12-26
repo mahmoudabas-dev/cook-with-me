@@ -216,3 +216,20 @@
 .pagination .button.ghost{background:#fff;border:1px solid var(--line);color:var(--ink);}
 .pagination .button.ghost:disabled{opacity:.4;cursor:not-allowed;}
 @media(max-width:430px){.pagination{gap:10px;}.pagination .button.ghost{font-size:11px;padding:9px 12px;}}
+
+/* Consent banner: three equal, thumb-sized choices. */
+.cookie-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.cookie-actions .button.small{min-height:44px;display:inline-flex;align-items:center;justify-content:center;}
+.cookie-actions .text-link{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:12px;letter-spacing:.2px;color:var(--ink);}
+@media(max-width:767px){
+  .cookie-actions{gap:8px;justify-content:stretch;}
+  .cookie-actions>*{flex:1 1 0;min-width:0;min-height:44px;justify-content:center;text-align:center;white-space:nowrap;}
+}
+
+/* Cook stepper: even 2x2 cells on phones instead of ragged flex rows. */
+@media(max-width:767px){
+  .cook-stepper{display:grid;grid-template-columns:1fr 1fr;}
+  .cook-stepper li{min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 14px;align-items:flex-start;}
+  .cook-stepper li:nth-child(2n){border-right:0;}
+  .cook-stepper li:nth-child(n+3){border-bottom:0;}
+}

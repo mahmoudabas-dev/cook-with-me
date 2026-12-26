@@ -56,7 +56,6 @@ export function MealsIndex({ items, query: initialQuery, country: initialCountry
 						{mealCategories.map(c => <option key={c} value={c}>{c}</option>)}
 					</select>
 				)}
-				<button className="button small" type="submit">Filter</button>
 			</form>
 
 			<div className="results-title">
