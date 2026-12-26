@@ -60,6 +60,13 @@ app.use((request, response, next) => {
 		return;
 	}
 
+	// The beef recipe is a cottage pie; the old URL still lands on the page.
+	if (pathname === '/meals/shepherds-pie') {
+		response.redirect(301, `/meals/cottage-pie${search}`);
+
+		return;
+	}
+
 	if (pathname.length > 1 && pathname.endsWith('/')) {
 		response.redirect(301, `${pathname.replace(/\/+$/, '')}${search}`);
 

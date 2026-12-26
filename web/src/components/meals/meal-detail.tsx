@@ -218,6 +218,12 @@ export function MealDetail({ meal }: { meal: Meal }) {
 							<div><dt>Sodium</dt><dd>{Math.round(meal.nutrition.sodium)} mg</dd></div>
 						)}
 					</dl>
+					{meal.nutrition.caveat && <p className="nutrition-caveat">{meal.nutrition.caveat}</p>}
+					{meal.nutrition.notCounted && meal.nutrition.notCounted.length > 0 && (
+						<p className="quiet-note">
+							Not counted: {meal.nutrition.notCounted.join(', ')}.
+						</p>
+					)}
 					<p className="quiet-note">{meal.nutrition.method}</p>
 				</section>
 			)}

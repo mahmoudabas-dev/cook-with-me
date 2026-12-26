@@ -208,3 +208,5 @@
 .nutrition-list dd{font-size:13px;color:var(--ink);margin:3px 0 0;}
 .nutrition-list dd small{display:block;font-size:10px;color:var(--quiet);}
 @media(max-width:767px){.nutrition-list{grid-template-columns:1fr;}}
+
+.nutrition-caveat{font-size:11px;line-height:1.7;color:var(--ink);background:#fff8e6;border-left:3px solid #d9a441;border-radius:0 6px 6px 0;padding:9px 12px;margin:14px 0 10px;}

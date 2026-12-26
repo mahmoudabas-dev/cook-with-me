@@ -25,8 +25,17 @@ export const updateGoogleConsent = ({ analytics, marketing }: ConsentChoice): vo
 	});
 };
 
-/** The inline tag body. Exported so the root document can render it verbatim. */
+/**
+ * The inline tag body. Exported so the root document can render it verbatim.
+ *
+ * The defaults read the visitor's stored choice, so a returning visitor who
+ * accepted keeps storage granted from the first hit of the page rather than
+ * falling back to denied until the banner is answered again. No stored choice
+ * means denied.
+ */
 export const googleTagScript = (measurementId: string): string =>
 	`window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}` +
-	`gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});` +
+	`var cc=null;try{var m=document.cookie.match(/(?:^|; )cc_cookie=([^;]*)/);if(m){cc=JSON.parse(decodeURIComponent(m[1])).categories||null;}}catch(e){}` +
+	`function ok(c){return !!cc&&cc.indexOf(c)>-1;}` +
+	`gtag('consent','default',{ad_storage:ok('marketing')?'granted':'denied',ad_user_data:ok('marketing')?'granted':'denied',ad_personalization:ok('marketing')?'granted':'denied',analytics_storage:ok('analytics')?'granted':'denied',wait_for_update:500});` +
 	`gtag('js',new Date());gtag('config',${JSON.stringify(measurementId)},{anonymize_ip:true});`;

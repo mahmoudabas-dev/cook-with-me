@@ -25,6 +25,21 @@ npm run dev
 
 Then open the local URL it prints.
 
+### Environment
+
+Copy `web/.env.example` to `web/.env`. Both values are optional:
+
+- `GA_MEASUREMENT_ID` - the GA4 measurement ID. Left empty, the analytics tag
+  is not loaded at all, so nothing is sent and the consent banner only gates
+  the cookie record. Set it and every page load reports a pageview, so do not
+  point a local dev server at the production property unless you mean to.
+- `CONTACT_WEBHOOK_URL`, or `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` - where
+  the contact form delivers. With neither set the form answers with the
+  contact email rather than claiming a send.
+
+On the host, set the same variables in the Node app's environment before the
+build and start: the value is read at request time by the root loader.
+
 ## Project layout
 
 ```

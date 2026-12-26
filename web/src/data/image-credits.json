@@ -178,5 +178,185 @@
 		"licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
 		"credit": "Geoff Peters, CC BY 2.0, via Wikimedia Commons",
 		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Caesar_salad_%282%29.jpg/1280px-Caesar_salad_%282%29.jpg"
+	},
+	{
+		"dish": "Chocolate Cake",
+		"slug": "chocolate-cake",
+		"image": "https://commons.wikimedia.org/wiki/File:00_Chocolate_Cake.jpg",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+		"credit": "Ralph Daily, CC BY 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/00_Chocolate_Cake.jpg/1280px-00_Chocolate_Cake.jpg"
+	},
+	{
+		"dish": "Carrot Cake",
+		"slug": "carrot-cake",
+		"image": "https://commons.wikimedia.org/wiki/File:Carrot_cake_at_America_Graffiti_(cropped).jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+		"credit": "Elitre, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Carrot_cake_at_America_Graffiti_%28cropped%29.jpg/1280px-Carrot_cake_at_America_Graffiti_%28cropped%29.jpg"
+	},
+	{
+		"dish": "Chicken Pot Pie",
+		"slug": "chicken-pot-pie",
+		"image": "https://commons.wikimedia.org/wiki/File:ChickenpotpieswholeFeb09.jpg",
+		"license": "CC BY-SA 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+		"credit": "avlxyz, CC BY-SA 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/ChickenpotpieswholeFeb09.jpg/1280px-ChickenpotpieswholeFeb09.jpg"
+	},
+	{
+		"dish": "Cottage Pie",
+		"slug": "cottage-pie",
+		"image": "https://commons.wikimedia.org/wiki/File:Homerton_College_-_Shepherd's_pie_(cropped).jpg",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+		"credit": "Oxfordian Kissuth, CC BY-SA 3.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Homerton_College_-_Shepherd%27s_pie_%28cropped%29.jpg/1280px-Homerton_College_-_Shepherd%27s_pie_%28cropped%29.jpg"
+	},
+	{
+		"dish": "Pot Roast",
+		"slug": "pot-roast",
+		"image": "https://commons.wikimedia.org/wiki/File:American_pot_roast.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+		"credit": "Mark Miller, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/American_pot_roast.jpg/1280px-American_pot_roast.jpg"
+	},
+	{
+		"dish": "Eggs Benedict",
+		"slug": "eggs-benedict",
+		"image": "https://commons.wikimedia.org/wiki/File:Traditional_Eggs_Benedict.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+		"credit": "Mark Miller, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Traditional_Eggs_Benedict.jpg/1280px-Traditional_Eggs_Benedict.jpg"
+	},
+	{
+		"dish": "BBQ Pork Ribs",
+		"slug": "bbq-ribs",
+		"image": "https://commons.wikimedia.org/wiki/File:Baby_back_ribs_-_hickory_smoked.jpg",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+		"credit": "Foodista, CC BY 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/7/78/Baby_back_ribs_-_hickory_smoked.jpg"
+	},
+	{
+		"dish": "Pecan Pie",
+		"slug": "pecan-pie",
+		"image": "https://commons.wikimedia.org/wiki/File:My_first_pecan_pie!.jpg",
+		"license": "CC BY 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+		"credit": "Librarygroover, CC BY 4.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/My_first_pecan_pie%21.jpg/1280px-My_first_pecan_pie%21.jpg"
+	},
+	{
+		"dish": "Pumpkin Pie",
+		"slug": "pumpkin-pie",
+		"image": "https://commons.wikimedia.org/wiki/File:Pumpkin-Pie-Whole-Slice.jpg",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+		"credit": "Evan-Amos, CC BY-SA 3.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Pumpkin-Pie-Whole-Slice.jpg/1280px-Pumpkin-Pie-Whole-Slice.jpg"
+	},
+	{
+		"dish": "Crème Brûlée",
+		"slug": "creme-brulee",
+		"image": "https://commons.wikimedia.org/wiki/File:2014_0531_Crème_brûlée_Doi_Mae_Salong_(cropped).jpg",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+		"credit": "Takeaway, CC BY-SA 3.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/2014_0531_Cr%C3%A8me_br%C3%BBl%C3%A9e_Doi_Mae_Salong_%28cropped%29.jpg/1280px-2014_0531_Cr%C3%A8me_br%C3%BBl%C3%A9e_Doi_Mae_Salong_%28cropped%29.jpg"
+	},
+	{
+		"dish": "Sticky Toffee Pudding",
+		"slug": "sticky-toffee-pudding",
+		"image": "https://commons.wikimedia.org/wiki/File:Sticky_toffee_pudding_at_the_Black_Swan_-_Stierch.jpg",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+		"credit": "Sarah Stierch, CC BY 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Sticky_toffee_pudding_at_the_Black_Swan_-_Stierch.jpg/1280px-Sticky_toffee_pudding_at_the_Black_Swan_-_Stierch.jpg"
+	},
+	{
+		"dish": "Scones",
+		"slug": "scones",
+		"image": "https://commons.wikimedia.org/wiki/File:Scone_varieties.jpg",
+		"license": "CC BY-SA 2.5",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+		"credit": "Dave souza, CC BY-SA 2.5, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Scone_varieties.jpg/1280px-Scone_varieties.jpg"
+	},
+	{
+		"dish": "Fish and Chips",
+		"slug": "fish-and-chips",
+		"image": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_blackpool.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+		"credit": "Matthias Meckel, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Fish_and_chips_blackpool.jpg/1280px-Fish_and_chips_blackpool.jpg"
+	},
+	{
+		"dish": "Chicken and Sausage Gumbo",
+		"slug": "gumbo",
+		"image": "https://commons.wikimedia.org/wiki/File:Gumbo.JPG",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+		"credit": "Amadscientist, CC BY-SA 3.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Gumbo.JPG/1280px-Gumbo.JPG"
+	},
+	{
+		"dish": "Baked Ziti",
+		"slug": "baked-ziti",
+		"image": "https://commons.wikimedia.org/wiki/File:Baked_Ziti_(cropped).jpg",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+		"credit": "Lili, CC BY 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Baked_Ziti_%28cropped%29.jpg"
+	},
+	{
+		"dish": "Chicken Alfredo",
+		"slug": "chicken-alfredo",
+		"image": "https://commons.wikimedia.org/wiki/File:Chicken_Alfredo_Pasta.jpg",
+		"license": "CC0 1.0",
+		"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+		"credit": "Audrey Freemy, CC0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Chicken_Alfredo_Pasta.jpg/1280px-Chicken_Alfredo_Pasta.jpg"
+	},
+	{
+		"dish": "Beef Stir-Fry",
+		"slug": "beef-stir-fry",
+		"image": "https://commons.wikimedia.org/wiki/File:Beef_and_broccoli_stir_fry.jpg",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+		"credit": "Joy, CC BY 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Beef_and_broccoli_stir_fry.jpg/1280px-Beef_and_broccoli_stir_fry.jpg"
+	},
+	{
+		"dish": "Chicken Fajitas",
+		"slug": "chicken-fajitas",
+		"image": "https://commons.wikimedia.org/wiki/File:Chicken_fajita_platter,_Lone_Star_Texas_Grill,_Windsor,_Ontario,_2025-06-14_03.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+		"credit": "Crisco 1492, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Chicken_fajita_platter%2C_Lone_Star_Texas_Grill%2C_Windsor%2C_Ontario%2C_2025-06-14_03.jpg/1280px-Chicken_fajita_platter%2C_Lone_Star_Texas_Grill%2C_Windsor%2C_Ontario%2C_2025-06-14_03.jpg"
+	},
+	{
+		"dish": "Quiche Lorraine",
+		"slug": "quiche-lorraine",
+		"image": "https://commons.wikimedia.org/wiki/File:Bacon-Lauch-Quiche_(5352061773).jpg",
+		"license": "CC BY-SA 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+		"credit": "Katrin Gilger, CC BY-SA 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Bacon-Lauch-Quiche_%285352061773%29.jpg/1280px-Bacon-Lauch-Quiche_%285352061773%29.jpg"
+	},
+	{
+		"dish": "Creamy Tomato Soup",
+		"slug": "tomato-soup",
+		"image": "https://commons.wikimedia.org/wiki/File:Tomato_soup,_plant-based_(44040252791).jpg",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+		"credit": "Ella Olsson, CC BY 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Tomato_soup%2C_plant-based_%2844040252791%29.jpg/1280px-Tomato_soup%2C_plant-based_%2844040252791%29.jpg"
 	}
 ]
