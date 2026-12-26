@@ -239,3 +239,7 @@
   .detail-intro small{display:block;margin:0 0 14px;}
   .detail-intro .save-btn{width:100%;justify-content:center;}
 }
+
+/* Ingredient pages without a licensed photo: one column, no empty cell. */
+.detail-intro.no-photo{grid-template-columns:1fr;gap:0;}
+.detail-intro.no-photo h1{margin-bottom:16px;}
