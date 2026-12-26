@@ -18,5 +18,7 @@ const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '0.0.0.0', '[::1]']);
 export const siteOrigin = (request: Request): string => {
 	const { host, hostname } = new URL(request.url);
 
-	return `${LOCAL_HOSTNAMES.has(hostname) ? 'http' : 'https'}://${host}`;
+	// `www.` is the same site: the server redirects it, and a request that still
+	// arrives with it must not publish a second canonical host.
+	return `${LOCAL_HOSTNAMES.has(hostname) ? 'http' : 'https'}://${host.replace(/^www\./i, '')}`;
 };

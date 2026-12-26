@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, Bookmark, CheckCircle2, AlertTriangle, Clock, Users, UtensilsCrossed, ChefHat, ExternalLink, Info } from 'lucide-react';
+import { ingredients } from '@/data/ingredients';
 import { meals, countryLabels, type Meal, type MealSwap, type Role, type RecipeIngredient, type RecipeNotes } from '@/data/meals';
 import { mealSteps } from '@/data/meal-steps';
 import { useSavedItems } from '@/hooks/use-saved-items';
 import { useRegion } from '@/components/site-header';
 import { localText, measureNote } from '@/lib/regional';
+import { img } from '@/lib/images';
 
 const roleColors: Record<Role, string> = {
 	Binding: '#5b7a4a',
@@ -104,6 +106,12 @@ export function MealDetail({ meal }: { meal: Meal }) {
 					<span className="eyebrow">{meal.category} · {countryLabels[meal.country]}</span>
 					<h1>{meal.name}</h1>
 					<p>{meal.description}</p>
+					{meal.origin && (
+						<p className="meal-origin">
+							Origin: {meal.origin}{meal.originNote ? ` — ${meal.originNote}` : ''}
+							{meal.originSources?.[0] ? <> <a href={meal.originSources[0]} target="_blank" rel="noopener noreferrer">Source</a></> : null}
+						</p>
+					)}
 					<div className="meal-meta meal-meta-lg">
 						{meal.prepTime && <span><Clock size={15} /> Prep {meal.prepTime}</span>}
 						{meal.cookTime && <span><UtensilsCrossed size={15} /> Cook {meal.cookTime}</span>}
@@ -116,7 +124,7 @@ export function MealDetail({ meal }: { meal: Meal }) {
 						<Bookmark size={15} /> {saved ? 'Saved' : 'Save for later'}
 					</button>
 				</div>
-				<img src={`${meal.image}?width=768`} width={608} height={456} alt={meal.name} />
+				<img src={img(meal.image, 768)} width={608} height={456} alt={meal.name} />
 			</div>
 
 			{hasRecipe && (
@@ -132,7 +140,7 @@ export function MealDetail({ meal }: { meal: Meal }) {
 			{steps && steps.length > 0 && (
 				<section className="meal-steps">
 					<h2>How to make it</h2>
-					<p>Follow the steps in order; each one matches the ingredient quantities above.</p>
+					<p>{hasRecipe ? 'Follow the steps in order; each one matches the ingredient quantities above.' : 'Follow the steps in order, and take the amounts from your own recipe.'}</p>
 					<ol className="steps-list">
 						{steps.map((s, i) => (
 							<li key={i}>
@@ -195,7 +203,7 @@ export function MealDetail({ meal }: { meal: Meal }) {
 			<div className="final-cta" style={{ marginTop: 50 }}>
 				<span className="eyebrow">EXPLORE THE FULL COLLECTION</span>
 				<h2>Find swaps for any ingredient.</h2>
-				<p>Search 50+ everyday ingredients with source-backed ratios.</p>
+				<p>Search {ingredients.length} everyday ingredients with source-backed ratios.</p>
 				<Link className="button" to="/ingredients">Open the ingredient finder <ArrowRight size={16} /></Link>
 			</div>
 		</main>

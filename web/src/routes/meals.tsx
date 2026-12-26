@@ -1,14 +1,14 @@
 import type { Route } from './+types/meals';
 import { seo } from '@/lib/seo';
-import { mealImages, searchMeals } from '@/data/meals';
+import { mealImages, meals, searchMeals } from '@/data/meals';
 import { MealsIndex } from '@/components/meals/meals-index';
 
 export function meta({ matches, location }: Route.MetaArgs) {
 	return seo({ matches, location }, {
-		title: 'Top 95+ Meals (US, Canada & Australia) | Cook With Me',
-		description: 'Browse 95+ iconic dishes across the United States, Canada and Australia — each with core ingredients and role-tailored ingredient substitutions, ratios and swap guidance.',
+		title: `Top ${meals.length} Meals (US, Canada & Australia) | Cook With Me`,
+		description: `Browse ${meals.length} iconic dishes across the United States, Canada and Australia — each with core ingredients and role-tailored ingredient substitutions, ratios and swap guidance.`,
 		image: mealImages.poutine,
-		jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Top 95+ Meals across US, Canada and Australia' },
+		jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Top ${meals.length} Meals across US, Canada and Australia` },
 	});
 }
 

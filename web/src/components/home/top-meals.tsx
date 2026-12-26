@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { meals, countryLabels } from '@/data/meals';
+import { img } from '@/lib/images';
 
 export function TopMeals() {
 	const featured = ['poutine', 'pavlova', 'chicken-parmesan', 'meat-pie', 'lasagna', 'chocolate-cake']
@@ -11,7 +12,7 @@ export function TopMeals() {
 			<section className="section top-meals-section">
 				<div className="section-heading">
 					<div>
-						<span className="eyebrow">TOP 95+ MEALS · US, CANADA & AUSTRALIA</span>
+						<span className="eyebrow">TOP {meals.length} MEALS · US, CANADA & AUSTRALIA</span>
 						<h2>Beloved dishes. Smarter swaps.</h2>
 						<p>Nearly a hundred iconic meals across three countries — each with its core ingredients and role-tailored substitutions.</p>
 					</div>
@@ -21,7 +22,7 @@ export function TopMeals() {
 					{featured.map(m => (
 						<Link to={`/meals/${m.slug}`} key={m.slug} className="meal-card">
 							<div className="meal-image">
-								<img src={`${m.image}?width=600`} width={600} height={400} loading="lazy" alt={m.name} />
+								<img src={img(m.image, 600)} width={600} height={400} loading="lazy" alt={m.name} />
 								<span className="meal-country">{m.country}</span>
 							</div>
 							<div className="meal-copy">

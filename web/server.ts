@@ -47,6 +47,27 @@ const httpServer = createServer(app);
 
 app.disable('x-powered-by');
 app.use(compression());
+// One URL per page: `www.` and a trailing slash both serve the same content, so
+// they redirect to the canonical form rather than letting a search engine index
+// a second copy of every page.
+app.use((request, response, next) => {
+	const { pathname, search } = new URL(request.url, REQUEST_URL_BASE);
+	const host = request.headers.host ?? '';
+
+	if (host.startsWith('www.')) {
+		response.redirect(301, `https://${host.slice(4)}${pathname}${search}`);
+
+		return;
+	}
+
+	if (pathname.length > 1 && pathname.endsWith('/')) {
+		response.redirect(301, `${pathname.replace(/\/+$/, '')}${search}`);
+
+		return;
+	}
+
+	next();
+});
 app.use((request, response, next) => {
 	if (URL.canParse(request.url, REQUEST_URL_BASE)) {
 		next();

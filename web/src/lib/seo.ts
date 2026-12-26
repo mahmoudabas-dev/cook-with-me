@@ -43,6 +43,22 @@ export type SeoInput = {
 
 const ROOT_ROUTE_ID = 'root';
 
+/**
+ * Turns the durations this site writes for people ("45 min", "1 hr 30 min") into
+ * the ISO 8601 form schema.org expects ("PT45M", "PT1H30M"). Google ignores a
+ * duration it cannot parse, so Recipe markup depends on this.
+ */
+export const isoDuration = (text: string): string | undefined => {
+	const hours = Number(/ (\d+)\s*hr/.exec(` ${text}`)?.[1] ?? 0);
+	const minutes = Number(/(\d+)\s*min/.exec(text)?.[1] ?? 0);
+
+	if (!hours && !minutes) {
+		return undefined;
+	}
+
+	return `PT${hours ? `${hours}H` : ''}${minutes ? `${minutes}M` : ''}`;
+};
+
 /** The site's public origin, as published by the root loader. */
 export const siteOriginFrom = (matches: readonly RouteMatchLike[]): string => {
 	const root = matches.find(match => match?.id === ROOT_ROUTE_ID);

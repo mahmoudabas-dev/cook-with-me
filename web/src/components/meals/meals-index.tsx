@@ -1,20 +1,21 @@
 import { Link } from 'react-router';
 import { Fragment } from 'react';
 import { ArrowRight, SearchX, UtensilsCrossed, Clock, Users } from 'lucide-react';
-import { searchMeals, countryLabels, mealCategories, type Meal } from '@/data/meals';
+import { meals, searchMeals, countryLabels, mealCategories, type Meal } from '@/data/meals';
+import { img } from '@/lib/images';
 
 export function MealsIndex({ items, query, country, category, variant = 'meals' }: { items: Meal[]; query: string; country: string; category: string; variant?: 'meals' | 'sweets' }) {
 	const isSweets = variant === 'sweets';
 	return (
 		<main className="section finder-page">
-			<span className="eyebrow">{isSweets ? 'SWEETS & DESSERTS · US, CANADA & AUSTRALIA' : 'TOP 95+ MEALS · US, CANADA & AUSTRALIA'}</span>
+			<span className="eyebrow">{isSweets ? 'SWEETS & DESSERTS · US, CANADA & AUSTRALIA' : `TOP ${meals.length} MEALS · US, CANADA & AUSTRALIA`}</span>
 			<h1>{isSweets ? 'Sweets & desserts. Smarter swaps.' : 'Iconic meals. Smarter swaps.'}</h1>
-			<p>{isSweets ? 'Cakes, cookies, pies, puddings and pastries across three countries — each with core ingredients and role-tailored substitutions.' : 'Browse 95+ beloved dishes across three countries. Each meal lists its core ingredients and role-tailored substitutions — binding, moisture, acidity, fat, leavening and savory umami.'}</p>
+			<p>{isSweets ? 'Cakes, cookies, pies, puddings and pastries across three countries — each with core ingredients and role-tailored substitutions.' : `Browse ${meals.length} beloved dishes across three countries. Each meal lists its core ingredients and role-tailored substitutions — binding, moisture, acidity, fat, leavening and savory umami.`}</p>
 
 			<form className="meals-filters" method="get" action={isSweets ? '/sweets' : '/meals'}>
 				<input type="search" name="q" defaultValue={query} placeholder={isSweets ? 'Search sweets or ingredients…' : 'Search meals or ingredients…'} aria-label="Search meals" />
-				<select name="country" defaultValue={country} aria-label="Filter by country">
-					<option value="all">All countries</option>
+				<select name="country" defaultValue={country} aria-label="Filter by collection">
+					<option value="all">All collections</option>
 					{(['US', 'CA', 'AU'] as const).map(c => <option key={c} value={c}>{countryLabels[c]}</option>)}
 				</select>
 				{!isSweets && (
@@ -43,7 +44,7 @@ export function MealsIndex({ items, query, country, category, variant = 'meals' 
 					{items.map((m) => (
 						<Link to={`/meals/${m.slug}`} key={m.slug} className="meal-card">
 								<div className="meal-image">
-									<img src={`${m.image}?width=600`} width={600} height={400} loading="lazy" alt={m.name} />
+									<img src={img(m.image, 600)} width={600} height={400} loading="lazy" alt={m.name} />
 									<span className="meal-country">{m.country}</span>
 								</div>
 								<div className="meal-copy">

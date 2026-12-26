@@ -20,6 +20,7 @@ import { PantrySelector, type PantryItem } from '@/components/cook/pantry-select
 import { normalize, swapUsesPantry, swapUsesMissing } from '@/lib/pantry-match';
 import { useRegion } from '@/components/site-header';
 import { localText, measureNote } from '@/lib/regional';
+import { img } from '@/lib/images';
 
 const roleColors: Record<Role, string> = {
 	Binding: '#5b7a4a',
@@ -138,7 +139,7 @@ export function GuidedCook() {
 					<div className="cook-meal-grid">
 						{suggestions.map(m => (
 							<button key={m.slug} className="cook-meal-pick" onClick={() => pickMeal(m)}>
-								<img src={`${m.image}?width=300`} width={300} height={200} loading="lazy" alt={m.name} />
+								<img src={img(m.image, 300)} width={300} height={200} loading="lazy" alt={m.name} />
 								<div className="cook-meal-pick-copy">
 									<span className="meal-country">{m.country}</span>
 									<strong>{m.name}</strong>
@@ -165,7 +166,7 @@ export function GuidedCook() {
 			{step === 2 && meal && (
 				<section className="cook-step">
 					<div className="cook-meal-banner">
-						<img src={`${meal.image}?width=400`} width={400} height={267} alt={meal.name} />
+						<img src={img(meal.image, 400)} width={400} height={267} alt={meal.name} />
 						<div>
 							<span className="eyebrow">{meal.category} · {countryLabels[meal.country]}</span>
 							<h2>{meal.name}</h2>

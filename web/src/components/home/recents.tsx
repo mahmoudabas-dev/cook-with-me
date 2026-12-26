@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { Bookmark, Clock } from 'lucide-react';
 import { useSavedItems } from '@/hooks/use-saved-items';
+import { img } from '@/lib/images';
 
 /**
  * "Pick up where you left off" — shows the visitor's saved items first, then
@@ -37,7 +38,7 @@ export function Recents() {
 					return (
 						<Link to={href} key={`${i.type}-${i.slug}`} className="recent-card">
 							{i.image ? (
-								<img src={`${i.image}?width=300`} width={300} height={200} alt={i.name} loading="lazy" />
+								<img src={img(i.image, 300)} width={300} height={200} alt={i.name} loading="lazy" />
 							) : (
 								<div className="recent-icon"><Bookmark size={22} /></div>
 							)}

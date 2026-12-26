@@ -1,0 +1,13 @@
+/**
+ * Image URLs from the Hostinger image CDN.
+ *
+ * The CDN resizes on the `width` query parameter and converts to WebP on
+ * `format`, which takes the same photo from ~540 KB as a PNG to ~34 KB. Every
+ * image on the site goes through here so no page can quietly ship a full-size
+ * PNG to a phone again.
+ */
+export const img = (url: string, width?: number): string => {
+	const params = [width ? `width=${width}` : '', 'format=webp'].filter(Boolean).join('&');
+
+	return `${url}?${params}`;
+};
