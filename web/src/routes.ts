@@ -10,7 +10,9 @@ export default [
  route('sweets', 'routes/sweets.tsx'),
  route('guides', 'routes/guides.tsx'),
  route('guides/:slug', 'routes/guide.tsx'),
- route('setup', 'routes/setup.tsx'),
+ // The Telegram setup page is a preview-only tool: without the flag the route
+ // does not exist at all, so it cannot reach a static build or a deploy.
+ ...(process.env.ENABLE_SETUP === '1' ? [route('setup', 'routes/setup.tsx')] : []),
  route(':page', 'routes/information.tsx'),
 	route('sitemap.xml', 'routes/sitemap.xml.ts'),
  route('llms.txt', 'routes/llms.txt.ts'),

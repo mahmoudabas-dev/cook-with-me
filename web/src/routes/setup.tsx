@@ -1,7 +1,6 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { Form, useActionData, useLoaderData } from 'react-router';
-import type { Route } from './+types/setup';
 
 /**
  * One-time Telegram setup for the contact form, for the preview server only.
@@ -43,7 +42,7 @@ type TelegramUpdate = {
 	channel_post?: { chat?: { id?: number; title?: string } };
 };
 
-export async function loader({ request }: Route.LoaderArgs) {
+export async function loader({ request }: { request: Request }) {
 	if (!ENABLED()) throw new Response('Not found', { status: 404 });
 
 	const url = new URL(request.url);
@@ -56,7 +55,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 	};
 }
 
-export async function action({ request }: Route.ActionArgs) {
+export async function action({ request }: { request: Request }) {
 	if (!ENABLED()) throw new Response('Not found', { status: 404 });
 
 	const form = await request.formData();
