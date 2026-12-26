@@ -1,1 +1,0 @@
-var e=(e,t)=>e.includes(`images.hostinger.com`)?`${e}?${[t?`width=${t}`:``,`format=webp`].filter(Boolean).join(`&`)}`:e;export{e as t};
