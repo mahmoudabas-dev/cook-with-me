@@ -49,8 +49,11 @@ const ROOT_ROUTE_ID = 'root';
  * duration it cannot parse, so Recipe markup depends on this.
  */
 export const isoDuration = (text: string): string | undefined => {
-	const hours = Number(/ (\d+)\s*hr/.exec(` ${text}`)?.[1] ?? 0);
-	const minutes = Number(/(\d+)\s*min/.exec(text)?.[1] ?? 0);
+	// "20 min + 4 hr brine" is twenty minutes of work and four hours of waiting.
+	// Only the first segment is the duration Google should read.
+	const active = text.split('+')[0];
+	const hours = Number(/ (\d+)\s*hr/.exec(` ${active}`)?.[1] ?? 0);
+	const minutes = Number(/(\d+)\s*min/.exec(active)?.[1] ?? 0);
 
 	if (!hours && !minutes) {
 		return undefined;

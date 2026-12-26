@@ -189,3 +189,8 @@
 .footer-cookie-link{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--quiet);margin-bottom:8px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;}
 .footer-cookie-link:hover{color:var(--forest);}
 @media(max-width:767px){.cookie-banner{padding:14px 16px;padding-bottom:calc(14px + env(safe-area-inset-bottom));}.cookie-banner-inner{flex-direction:column;gap:10px;}.cookie-actions{width:100%;justify-content:space-between;}}
+
+/* The base rule above sets two columns and comes after the old mobile block, so
+   it was winning at every width and the right-hand column was clipped off-screen
+   at 390px. Declared last, this wins: one column on phones. */
+@media(max-width:767px){.recipe-ingredient-list{grid-template-columns:1fr;}}
