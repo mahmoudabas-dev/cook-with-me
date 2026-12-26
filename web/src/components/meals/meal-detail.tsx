@@ -103,7 +103,7 @@ export function MealDetail({ meal }: { meal: Meal }) {
 
 			<div className="detail-intro meal-intro">
 				<div>
-					<span className="eyebrow">{meal.category} · {countryLabels[meal.country]}</span>
+					<span className="eyebrow">{meal.category} · {meal.origin ?? countryLabels[meal.country]}</span>
 					<h1>{meal.name}</h1>
 					<p>{meal.description}</p>
 					{meal.origin && (

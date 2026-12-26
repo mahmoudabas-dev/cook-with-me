@@ -358,5 +358,185 @@
 		"licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
 		"credit": "Ella Olsson, CC BY 2.0, via Wikimedia Commons",
 		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Tomato_soup%2C_plant-based_%2844040252791%29.jpg/1280px-Tomato_soup%2C_plant-based_%2844040252791%29.jpg"
+	},
+	{
+		"dish": "Butter Tarts",
+		"slug": "butter-tarts",
+		"image": "https://commons.wikimedia.org/wiki/File:ButtertartS1360020.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+		"credit": "Alex Lozupone, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/ButtertartS1360020.jpg/1280px-ButtertartS1360020.jpg"
+	},
+	{
+		"dish": "Maple-Glazed Salmon",
+		"slug": "maple-glazed-salmon",
+		"image": "https://www.flickr.com/photos/28531775@N06/4834697741",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+		"credit": "snowpea&bokchoi, CC BY 2.0, via Flickr",
+		"used": "https://live.staticflickr.com/4151/4834697741_b40303a450_b.jpg"
+	},
+	{
+		"dish": "Tourtière",
+		"slug": "tourtiere",
+		"image": "https://commons.wikimedia.org/wiki/File:Tourtiere_cross_section_(cropped).jpg",
+		"license": "CC BY-SA 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+		"credit": "Mack Male, CC BY-SA 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Tourtiere_cross_section_%28cropped%29.jpg/1280px-Tourtiere_cross_section_%28cropped%29.jpg"
+	},
+	{
+		"dish": "Nanaimo Bars",
+		"slug": "nanaimo-bars",
+		"image": "https://commons.wikimedia.org/wiki/File:Nanaimo_bar.JPG",
+		"license": "CC BY 2.5",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+		"credit": "Stephanie Spencer, CC BY 2.5, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Nanaimo_bar.JPG/1280px-Nanaimo_bar.JPG"
+	},
+	{
+		"dish": "Peameal Bacon Sandwich",
+		"slug": "peameal-bacon-sandwich",
+		"image": "https://commons.wikimedia.org/wiki/File:Peameal_bacon_sandwich.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+		"credit": "Leventio, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Peameal_bacon_sandwich.jpg/1280px-Peameal_bacon_sandwich.jpg"
+	},
+	{
+		"dish": "Split Pea Soup",
+		"slug": "split-pea-soup",
+		"image": "https://commons.wikimedia.org/wiki/File:Yellow_Split_Pea_Soup.jpg",
+		"license": "CC BY-SA 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+		"credit": "Qfamily, CC BY-SA 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Yellow_Split_Pea_Soup.jpg/1280px-Yellow_Split_Pea_Soup.jpg"
+	},
+	{
+		"dish": "BeaverTails",
+		"slug": "cinnamon-pastry",
+		"image": "https://commons.wikimedia.org/wiki/File:Beaver_tail_pastry_in_Ottawa_(cropped).jpg",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+		"credit": "Dpbsmith, CC BY-SA 3.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Beaver_tail_pastry_in_Ottawa_%28cropped%29.jpg"
+	},
+	{
+		"dish": "Maple Fudge",
+		"slug": "maple-fudge",
+		"image": "https://commons.wikimedia.org/wiki/File:Maple_fudge_on_floral_plate(12456364985).jpg",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+		"credit": "Ann, CC BY 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Maple_fudge_on_floral_plate%2812456364985%29.jpg/1280px-Maple_fudge_on_floral_plate%2812456364985%29.jpg"
+	},
+	{
+		"dish": "Meat Pie",
+		"slug": "meat-pie",
+		"image": "https://commons.wikimedia.org/wiki/File:MeatPie.JPG",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+		"credit": "Jonathunder, CC BY-SA 3.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/MeatPie.JPG/1280px-MeatPie.JPG"
+	},
+	{
+		"dish": "Smashed Avo",
+		"slug": "smashed-avo",
+		"image": "https://commons.wikimedia.org/wiki/File:Avocado_toast_at_Voyager_Espresso_(33134505776).jpg",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+		"credit": "Bex Walton, CC BY 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Avocado_toast_at_Voyager_Espresso_%2833134505776%29.jpg/1280px-Avocado_toast_at_Voyager_Espresso_%2833134505776%29.jpg"
+	},
+	{
+		"dish": "Anzac Biscuits",
+		"slug": "anzac-biscuits",
+		"image": "https://commons.wikimedia.org/wiki/File:ANZAC_biscuits_(14_April_2006).jpg",
+		"license": "CC BY-SA 2.5",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+		"credit": "pfctdayelise, CC BY-SA 2.5, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/ANZAC_biscuits_%2814_April_2006%29.jpg/1280px-ANZAC_biscuits_%2814_April_2006%29.jpg"
+	},
+	{
+		"dish": "Sausage Rolls",
+		"slug": "sausage-roll",
+		"image": "https://commons.wikimedia.org/wiki/File:Sausage_roll_-_One_Market,_One_Garden_Brighton_(cropped).jpg",
+		"license": "CC0 1.0",
+		"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+		"credit": "Andy Li, CC0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Sausage_roll_-_One_Market%2C_One_Garden_Brighton_%28cropped%29.jpg/1280px-Sausage_roll_-_One_Market%2C_One_Garden_Brighton_%28cropped%29.jpg"
+	},
+	{
+		"dish": "Barramundi",
+		"slug": "barramundi",
+		"image": "https://commons.wikimedia.org/wiki/File:Barramundi_at_the_Dirran_Pub_Hotel,_Dirranbandi,_Queensland,_2021.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+		"credit": "Kgbo, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Barramundi_at_the_Dirran_Pub_Hotel%2C_Dirranbandi%2C_Queensland%2C_2021.jpg/1280px-Barramundi_at_the_Dirran_Pub_Hotel%2C_Dirranbandi%2C_Queensland%2C_2021.jpg"
+	},
+	{
+		"dish": "Damper",
+		"slug": "damper",
+		"image": "https://commons.wikimedia.org/wiki/File:Rosemary_beer_damper.jpg",
+		"license": "CC BY-SA 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+		"credit": "foam, CC BY-SA 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Rosemary_beer_damper.jpg/1280px-Rosemary_beer_damper.jpg"
+	},
+	{
+		"dish": "Montreal Bagels",
+		"slug": "montreal-bagels",
+		"image": "https://commons.wikimedia.org/wiki/File:Bagels-Montreal-REAL.jpg",
+		"license": "Public domain",
+		"licenseUrl": "",
+		"credit": "Garyperlman, public domain, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Bagels-Montreal-REAL.jpg"
+	},
+	{
+		"dish": "Vegemite Toast",
+		"slug": "vegemite-toast",
+		"image": "https://commons.wikimedia.org/wiki/File:Vegemite_on_toast_and_a_cup_of_coffee.jpg",
+		"license": "CC BY-SA 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+		"credit": "s2art, CC BY-SA 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Vegemite_on_toast_and_a_cup_of_coffee.jpg"
+	},
+	{
+		"dish": "Sugar Pie",
+		"slug": "sugar-pie",
+		"image": "https://commons.wikimedia.org/wiki/File:Tarte_au_sucre_Ain.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+		"credit": "Rémih, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Tarte_au_sucre_Ain.jpg/1280px-Tarte_au_sucre_Ain.jpg"
+	},
+	{
+		"dish": "Pumpkin Soup",
+		"slug": "pumpkin-soup",
+		"image": "https://commons.wikimedia.org/wiki/File:Kürbissuppe_mit_Kernöl.JPG",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+		"credit": "Wald1siedel, CC BY-SA 4.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/K%C3%BCrbissuppe_mit_Kern%C3%B6l.JPG/1280px-K%C3%BCrbissuppe_mit_Kern%C3%B6l.JPG"
+	},
+	{
+		"dish": "Crepes",
+		"slug": "crepes",
+		"image": "https://commons.wikimedia.org/wiki/File:Crepes_dsc07085.jpg",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+		"credit": "David Monniaux, CC BY-SA 3.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Crepes_dsc07085.jpg/1280px-Crepes_dsc07085.jpg"
+	},
+	{
+		"dish": "Chocolate Mousse",
+		"slug": "chocolate-mousse",
+		"image": "https://commons.wikimedia.org/wiki/File:Chocolate_coffee_mousse.jpg",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+		"credit": "Lu, CC BY 2.0, via Wikimedia Commons",
+		"used": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Chocolate_coffee_mousse.jpg/1280px-Chocolate_coffee_mousse.jpg"
 	}
 ]

@@ -168,7 +168,7 @@ export function GuidedCook() {
 					<div className="cook-meal-banner">
 						<img src={img(meal.image, 400)} width={400} height={267} alt={meal.name} />
 						<div>
-							<span className="eyebrow">{meal.category} · {countryLabels[meal.country]}</span>
+							<span className="eyebrow">{meal.category} · {meal.origin ?? countryLabels[meal.country]}</span>
 							<h2>{meal.name}</h2>
 							<p>{meal.description}</p>
 							<button className="text-link" onClick={() => setStep(1)}><ArrowLeft size={15} /> Choose a different dish</button>
