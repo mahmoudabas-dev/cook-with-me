@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { chmodSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { Form, useActionData, useLoaderData } from 'react-router';
 
@@ -35,6 +35,8 @@ const writeEnv = (values: Record<string, string>): void => {
 		.join('\n');
 
 	writeFileSync(ENV_FILE, `${body}\n`, { mode: 0o600 });
+	// The mode above only applies when the file is created, so set it every time.
+	chmodSync(ENV_FILE, 0o600);
 };
 
 type TelegramUpdate = {
@@ -74,6 +76,13 @@ export async function action({ request }: { request: Request }) {
 		const meResponse = await fetch(`https://api.telegram.org/bot${activeToken}/getMe`);
 		const me = (await meResponse.json()) as { ok?: boolean; result?: { username?: string } };
 
+		if (me.ok) {
+			// The token is good, so keep it now: waiting for a chat id would lose
+			// a token Ted has already pasted and made him paste it again.
+			writeEnv({ TELEGRAM_BOT_TOKEN: activeToken, TELEGRAM_CHAT_ID: process.env.TELEGRAM_CHAT_ID ?? readEnv().TELEGRAM_CHAT_ID ?? '' });
+			process.env.TELEGRAM_BOT_TOKEN = activeToken;
+		}
+
 		if (!me.ok) {
 			// Never echo the API response: it can contain the token in the URL.
 			return { ok: false, error: 'Telegram rejected that token. Check it and try again.', chatId: '' };
@@ -92,7 +101,7 @@ export async function action({ request }: { request: Request }) {
 		if (!chatId) {
 			return {
 				ok: false,
-				error: 'The token works, but Telegram has no message from you yet. Send the bot any message, then press "Find my chat id" again.',
+				error: `The token is saved and works${me.result?.username ? ` (bot @${me.result.username})` : ''}, but Telegram has ${chats.length} message${chats.length === 1 ? '' : 's'} from a chat it can see. Send that bot any message, then press "Find my chat id again".`,
 				chatId: '',
 				bot: me.result?.username ?? '',
 			};

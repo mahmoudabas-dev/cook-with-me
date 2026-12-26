@@ -13,6 +13,11 @@ import { realtime as realtimeDefinition } from '@/realtime/handler.server';
 export const app = express();
 
 app.disable('x-powered-by');
+// Behind a proxy or tunnel the request's own protocol and host arrive in the
+// forwarded headers. Without this, a POST through the tunnel reaches React
+// Router as http://localhost while the browser's Origin says https, and its
+// cross-site check aborts the action with a bare 400.
+app.set('trust proxy', true);
 app.use(
 	createRequestHandler({
 		build: () => import('virtual:react-router/server-build'),
