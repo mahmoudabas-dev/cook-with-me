@@ -1,6 +1,7 @@
 import {
 	data,
 	isRouteErrorResponse,
+	Link,
 	Links,
 	Meta,
 	Outlet,
@@ -90,14 +91,21 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 	let details = 'An unexpected error occurred.';
 
 	if (isRouteErrorResponse(error)) {
-		message = error.status === 404 ? '404' : 'Error';
-		details = error.status === 404 ? 'The requested page could not be found.' : error.statusText || details;
+		message = error.status === 404 ? 'Page not found' : 'Something went wrong';
+		details = error.status === 404
+			? 'The page you asked for is not here. It may have moved, or the link may be mistyped.'
+			: error.statusText || details;
 	}
 
 	return (
-		<main>
+		<main className="section information-page">
+			<span className="eyebrow">COOK WITH ME</span>
 			<h1>{message}</h1>
 			<p>{details}</p>
+			<div className="empty-state-actions" style={{ justifyContent: 'flex-start' }}>
+				<Link className="button" to="/ingredients">Find an ingredient swap</Link>
+				<Link className="text-link" to="/meals">Browse all meals</Link>
+			</div>
 		</main>
 	);
 }

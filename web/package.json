@@ -4,9 +4,9 @@
 	"version": "0.0.0",
 	"private": true,
 	"scripts": {
-		"dev": "NODE_ENV=development node --conditions=development --env-file-if-exists=.env server.ts",
+		"dev": "cross-env NODE_ENV=development node --conditions=development --env-file-if-exists=.env server.ts",
 		"build": "react-router build",
-		"start": "PORT=3000 node --env-file-if-exists=.env server.ts",
+		"start": "cross-env PORT=3000 node --env-file-if-exists=.env server.ts",
 		"lint": "oxlint -c .oxlintrc.json --threads=1 --format default",
 		"typecheck": "react-router typegen && tsc --noEmit --singleThreaded"
 	},
@@ -85,10 +85,14 @@
 		"@types/react-dom": "^19.2.3",
 		"@types/ws": "^8.18.1",
 		"autoprefixer": "^10.4.20",
+		"cross-env": "^10.1.0",
 		"oxlint": "1.87.0",
 		"postcss": "^8.4.49",
 		"tailwindcss": "^3.4.17",
 		"typescript": "7.0.2",
 		"vite": "^8.3.7"
+	},
+	"engines": {
+		"node": ">=20.0.0"
 	}
 }

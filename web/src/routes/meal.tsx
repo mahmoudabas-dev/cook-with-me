@@ -1,5 +1,5 @@
 import type { Route } from './+types/meal';
-import { isoDuration, seo } from '@/lib/seo';
+import { absoluteUrl, isoDuration, seo, siteOriginFrom } from '@/lib/seo';
 import { meals, countryLabels } from '@/data/meals';
 import { mealSteps } from '@/data/meal-steps';
 import { MealDetail } from '@/components/meals/meal-detail';
@@ -12,12 +12,13 @@ export function loader({ params }: Route.LoaderArgs) {
 
 export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 	const m = loaderData?.meal;
+	const origin = siteOriginFrom(matches);
 	return seo({ matches, location }, {
 		title: m ? `${m.name} Ingredient Substitutions | Cook With Me` : 'Meal not found',
 		description: m ? `Core ingredients and role-tailored substitutions for ${m.name}${m.origin ? `, a dish from ${m.origin}` : ''}, with conversion ratios and clear guidance on when each swap works or fails.` : 'This meal is not in our collection.',
 		image: m?.image,
 		type: 'article',
-		jsonLd: m ? {
+		jsonLd: m ? [{
 			'@context': 'https://schema.org',
 			'@type': 'Recipe',
 			name: m.name,
@@ -37,7 +38,14 @@ export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 				? m.recipeIngredients.map(i => [i.quantity, i.unit, i.name].filter(Boolean).join(' '))
 				: m.coreIngredients.map(c => c.name),
 			recipeInstructions: (mealSteps[m.slug] ?? []).map(text => ({ '@type': 'HowToStep', text })),
-		} : undefined,
+		}, {
+			'@context': 'https://schema.org',
+			'@type': 'BreadcrumbList',
+			itemListElement: [
+				{ '@type': 'ListItem', position: 1, name: 'Meals & recipes', item: absoluteUrl(origin, '/meals') },
+				{ '@type': 'ListItem', position: 2, name: m.name, item: absoluteUrl(origin, `/meals/${m.slug}`) },
+			],
+		}] : undefined,
 	});
 }
 

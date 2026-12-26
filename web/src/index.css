@@ -157,3 +157,7 @@
 .pantry-chip button:hover{background:rgba(42,89,62,.28);}
 .pantry-badge{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:800;letter-spacing:.4px;color:#386246;background:#e6efdf;border-radius:5px;padding:5px 8px;}
 @media(max-width:767px){.cook-meal-grid{grid-template-columns:repeat(2,1fr);}.cook-meal-banner{grid-template-columns:1fr;}.cook-check-grid{grid-template-columns:1fr;}.cook-swap-grid{grid-template-columns:1fr;}.cook-stepper li{min-width:50%;}.cook-stepper li:nth-child(2n){border-right:0;}.cook-stepper li:nth-child(-n+2){border-bottom:1px solid var(--line);}.cook-alt-search{grid-template-columns:1fr;gap:14px;padding:18px;}}
+
+/* Below ~430px the search button and the input cannot share a row without the
+   placeholder running underneath the button. Stack them instead. */
+@media(max-width:430px){.ingredient-search{flex-wrap:wrap;row-gap:8px;}.ingredient-search input{flex-basis:calc(100% - 40px);}.ingredient-search .button{width:100%;justify-content:center;}}
