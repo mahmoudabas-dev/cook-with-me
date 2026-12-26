@@ -124,7 +124,15 @@ export function MealDetail({ meal }: { meal: Meal }) {
 						<Bookmark size={15} /> {saved ? 'Saved' : 'Save for later'}
 					</button>
 				</div>
-				<img src={img(meal.image, 768)} width={608} height={456} alt={meal.name} />
+				<figure className="meal-photo">
+					<img src={img(meal.image, 768)} width={608} height={456} alt={meal.photo?.alt ?? meal.name} />
+					{meal.photo && (
+						<figcaption className="photo-credit">
+							Photo: {meal.photo.credit} ·{' '}
+							<a href={meal.photo.page} target="_blank" rel="noopener noreferrer">{meal.photo.license}</a>
+						</figcaption>
+					)}
+				</figure>
 			</div>
 
 			{hasRecipe && (
@@ -190,6 +198,27 @@ export function MealDetail({ meal }: { meal: Meal }) {
 							<li key={i}><a href={src} target="_blank" rel="noopener noreferrer">{src} <ExternalLink size={13} /></a></li>
 						))}
 					</ul>
+				</section>
+			)}
+
+			{meal.nutrition && (
+				<section className="nutrition-block">
+					<h2>Nutrition <span className="nutrition-tag">estimate</span></h2>
+					<p className="quiet-note">
+						Per serving, worked out from the ingredient amounts above with USDA FoodData Central values. It is an estimate, not a
+						measurement: brands, trimming and how much fat the food absorbs all move the number.
+					</p>
+					<dl className="nutrition-list">
+						<div><dt>Energy</dt><dd>{Math.round(meal.nutrition.kcal)} kcal</dd></div>
+						<div><dt>Protein</dt><dd>{meal.nutrition.protein.toFixed(1)} g</dd></div>
+						<div><dt>Fat</dt><dd>{meal.nutrition.fat.toFixed(1)} g <small>of which saturates {meal.nutrition.satfat.toFixed(1)} g</small></dd></div>
+						<div><dt>Carbohydrate</dt><dd>{meal.nutrition.carb.toFixed(1)} g <small>of which sugars {meal.nutrition.sugar.toFixed(1)} g</small></dd></div>
+						<div><dt>Fibre</dt><dd>{meal.nutrition.fiber.toFixed(1)} g</dd></div>
+						{meal.nutrition.sodium !== undefined && (
+							<div><dt>Sodium</dt><dd>{Math.round(meal.nutrition.sodium)} mg</dd></div>
+						)}
+					</dl>
+					<p className="quiet-note">{meal.nutrition.method}</p>
 				</section>
 			)}
 

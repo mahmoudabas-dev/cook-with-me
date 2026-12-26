@@ -194,3 +194,17 @@
    it was winning at every width and the right-hand column was clipped off-screen
    at 390px. Declared last, this wins: one column on phones. */
 @media(max-width:767px){.recipe-ingredient-list{grid-template-columns:1fr;}}
+
+.meal-photo{margin:0;}
+.meal-photo img{border-radius:14px;aspect-ratio:1.5;object-fit:cover;width:100%;}
+.photo-credit{font-size:10px;color:var(--quiet);margin-top:7px;line-height:1.6;}
+.photo-credit a{text-decoration:underline;}
+.nutrition-block{margin:40px 0;padding:24px;background:#f3f5ee;border-radius:12px;}
+.nutrition-block h2{display:flex;align-items:center;gap:10px;}
+.nutrition-tag{font-family:inherit;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--forest);background:#e6efdf;border-radius:5px;padding:4px 7px;font-weight:800;}
+.nutrition-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 24px;margin:18px 0 6px;}
+.nutrition-list div{border-bottom:1px solid var(--line);padding-bottom:8px;}
+.nutrition-list dt{font-size:11px;font-weight:800;}
+.nutrition-list dd{font-size:13px;color:var(--ink);margin:3px 0 0;}
+.nutrition-list dd small{display:block;font-size:10px;color:var(--quiet);}
+@media(max-width:767px){.nutrition-list{grid-template-columns:1fr;}}

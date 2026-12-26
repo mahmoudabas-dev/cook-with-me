@@ -3,6 +3,7 @@ import { absoluteUrl, isoDuration, seo, siteOriginFrom } from '@/lib/seo';
 import { meals, countryLabels } from '@/data/meals';
 import { mealSteps } from '@/data/meal-steps';
 import { MealDetail } from '@/components/meals/meal-detail';
+import { img } from '@/lib/images';
 
 export function loader({ params }: Route.LoaderArgs) {
 	const meal = meals.find(m => m.slug === params.slug);
@@ -25,7 +26,7 @@ export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 			description: m.description,
 			// `image` is one of the two properties Google requires for a recipe
 			// rich result, and the durations have to be ISO 8601 to be read at all.
-			image: [`${m.image}?width=1200&format=webp`],
+			image: [img(m.image, 1200)],
 			author: { '@type': 'Organization', name: 'Cook With Me' },
 			publisher: { '@type': 'Organization', name: 'Cook With Me' },
 			recipeCuisine: m.origin ?? countryLabels[m.country],
@@ -38,6 +39,16 @@ export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 				? m.recipeIngredients.map(i => [i.quantity, i.unit, i.name].filter(Boolean).join(' '))
 				: m.coreIngredients.map(c => c.name),
 			recipeInstructions: (mealSteps[m.slug] ?? []).map(text => ({ '@type': 'HowToStep', text })),
+			nutrition: m.nutrition
+				? {
+					'@type': 'NutritionInformation',
+					calories: `${Math.round(m.nutrition.kcal)} calories`,
+					proteinContent: `${m.nutrition.protein.toFixed(1)} g`,
+					fatContent: `${m.nutrition.fat.toFixed(1)} g`,
+					carbohydrateContent: `${m.nutrition.carb.toFixed(1)} g`,
+					fiberContent: `${m.nutrition.fiber.toFixed(1)} g`,
+				}
+				: undefined,
 		}, {
 			'@context': 'https://schema.org',
 			'@type': 'BreadcrumbList',
