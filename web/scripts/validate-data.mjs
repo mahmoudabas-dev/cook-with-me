@@ -28,6 +28,7 @@ const {
 } = await load('/src/data/ingredients.ts');
 const { meals, mealCategories } = await load('/src/data/meals.ts');
 const { mealSteps } = await load('/src/data/meal-steps.ts');
+const { ingredientSwapKinds, decidedSwapKinds } = await load('/src/data/ingredient-swap-kinds.ts');
 
 const findings = [];
 const report = (check, severity, hard, items) => {
@@ -111,6 +112,11 @@ report('swap: Gluten-free on a soy-sauce substitute', 'HIGH', true, glutenFreeWi
 report('swap: Nut-free on a sesame or tahini substitute', 'MEDIUM', false, nutFreeWithSesame);
 report('swap: no fit class', 'MEDIUM', true,
 	ingredients.flatMap(i => (i.swaps ?? []).filter(s => !s.kind).map(s => `${i.slug}: ${s.name}`)));
+// The classes the audit decided explicitly. A later generator run must not
+// quietly lose them, so they are asserted rather than trusted.
+report('swap: class the audit decided has drifted', 'HIGH', true,
+	Object.entries(decidedSwapKinds).filter(([key, kind]) => ingredientSwapKinds[key] !== kind)
+		.map(([key, kind]) => `${key} should be ${kind}, is ${ingredientSwapKinds[key] ?? 'unset'}`));
 // A page about a sesame ingredient that carries Nut-free advice has to say that
 // sesame itself is a declared major allergen, or the tag reads as safety advice.
 report('swap: Nut-free on a sesame ingredient without naming the allergen', 'HIGH', true,
@@ -139,18 +145,66 @@ report('meal: difficulty outside Easy/Medium/Hard', 'MEDIUM', false, meals.filte
 report('meal: no allergen note', 'HIGH', true, meals.filter(m => !m.recipeNotes?.allergens).map(m => m.slug));
 report('meal: no storage note', 'MEDIUM', false, meals.filter(m => !m.recipeNotes?.storage).map(m => m.slug));
 // The allergen lines were derived from the ingredient lists, and a derivation
-// that can say "a sandwich has no wheat" is a draft on every row. These two
-// checks catch the dangerous direction: an allergen in the list that the line
-// does not mention at all.
-const FISH_WORDS = /\b(fish|salmon|cod|tuna|prawn|shrimp|anchov|sardine|mackerel|trout|barramundi|snapper|haddock|halibut|oyster|mussel|clam|squid|fish sauce|worcestershire)\b/i;
-const WHEAT_WORDS = /\b(flour|bread|breadcrumb|panko|bun|roll|brioche|challah|pasta|noodle|spaghetti|macaroni|tortilla|pastry|pie crust|puff pastry|filo|phyllo|couscous|cracker|semolina|wheat|barley|rye)\b/i;
-const mentions = (note, pattern) => pattern.test(note ?? '');
-report('meal: allergen line omits a fish or shellfish ingredient', 'HIGH', true,
-	meals.filter(m => FISH_WORDS.test((m.recipeIngredients ?? []).map(r => r.name).join(' ')))
-		.filter(m => !mentions(m.recipeNotes?.allergens, /fish|shellfish/i)).map(m => m.slug));
-report('meal: allergen line omits a wheat ingredient', 'HIGH', true,
-	meals.filter(m => WHEAT_WORDS.test((m.recipeIngredients ?? []).map(r => r.name).join(' ')))
-		.filter(m => !mentions(m.recipeNotes?.allergens, /wheat|gluten/i)).map(m => m.slug));
+// that can say "a sandwich has no wheat" is a draft on every row. These checks
+// catch the dangerous direction only: an allergen in the ingredient list that
+// the line does not mention at all. Each family is its own check so that each
+// one can be proven to fire on its own.
+const plantFat = (text, word) => new RegExp(`(coconut|almond|soy|soya|oat|rice|cashew|hemp|pea|macadamia|peanut|cocoa|apple|shea)\\s+${word}`, 'i').test(text);
+const ALLERGEN_FAMILIES = [
+	{
+		name: 'wheat',
+		inList: (s) => /\b(flour|bread|breadcrumb|panko|bun|roll|brioche|challah|pasta|noodle|spaghetti|macaroni|tortilla|pastry|pie crust|puff pastry|filo|phyllo|couscous|cracker|semolina|wheat|barley|rye)\b/i.test(s),
+		inLine: (s) => /wheat|gluten/i.test(s),
+	},
+	{
+		name: 'dairy',
+		inList: (s) => /\b(milk|buttermilk|cheese|cheddar|mozzarella|parmesan|pecorino|gruy[eè]re|feta|ricotta|mascarpone|yogurt|yoghurt|ghee|half and half|sour cream)\b/i.test(s)
+			|| (/\bcream\b/i.test(s) && !/coconut cream|cream of tartar/i.test(s))
+			|| (/\bbutter\b/i.test(s) && !plantFat(s, 'butter')),
+		inLine: (s) => /dairy|milk|butter|cheese|cream|yog/i.test(s),
+	},
+	{
+		name: 'egg',
+		inList: (s) => /\beggs?\b|mayonnaise|meringue|aioli/i.test(s),
+		inLine: (s) => /egg/i.test(s),
+	},
+	{
+		name: 'fish',
+		inList: (s) => /\b(fish|salmon|cod|tuna|anchov\w*|sardine|mackerel|trout|barramundi|snapper|haddock|halibut|sea bass|monkfish|worcestershire|fish sauce|dashi)\b/i.test(s),
+		inLine: (s) => /fish|shellfish|salmon|cod|tuna|anchov|sardine|mackerel|trout|barramundi|snapper|haddock|halibut/i.test(s),
+	},
+	{
+		name: 'shellfish',
+		inList: (s) => /\b(prawn|shrimp|crab|lobster|oyster|mussel|clam|scallop|squid|langoustine|oyster sauce)\b/i.test(s),
+		inLine: (s) => /shellfish|prawn|shrimp|crab|lobster|oyster|mussel|clam|scallop|squid/i.test(s),
+	},
+	{
+		name: 'tree nuts',
+		inList: (s) => /\b(almond|cashew|walnut|pecan|pistachio|hazelnut|macadamia|brazil nut|pine nut|praline|marzipan)\b/i.test(s),
+		inLine: (s) => /tree nut|almond|cashew|walnut|pecan|pistachio|hazelnut|macadamia|brazil nut|pine nut/i.test(s),
+	},
+	{
+		name: 'peanut',
+		inList: (s) => /\bpeanut/i.test(s),
+		inLine: (s) => /peanut/i.test(s),
+	},
+	{
+		name: 'soy',
+		inList: (s) => /\b(soy|soya|tofu|tempeh|miso|edamame)\b/i.test(s),
+		inLine: (s) => /soy/i.test(s),
+	},
+	{
+		name: 'sesame',
+		inList: (s) => /\b(tahini|sesame)\b/i.test(s),
+		inLine: (s) => /sesame/i.test(s),
+	},
+];
+for (const family of ALLERGEN_FAMILIES) {
+	report(`meal: allergen line omits ${family.name}`, 'HIGH', true,
+		meals.filter(m => family.inList((m.recipeIngredients ?? []).map(r => r.name).join(' | ')))
+			.filter(m => !family.inLine(m.recipeNotes?.allergens ?? ''))
+			.map(m => m.slug));
+}
 report('meal: core ingredient slug does not resolve', 'HIGH', true,
 	meals.flatMap(m => (m.coreIngredients ?? []).filter(c => c.slug && !ingredientSlugs.has(c.slug)).map(c => `${m.slug}: ${c.name} → /ingredients/${c.slug}`)));
 report('meal: core ingredient role outside the Role type', 'MEDIUM', false,

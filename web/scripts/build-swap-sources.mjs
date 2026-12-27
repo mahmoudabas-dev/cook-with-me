@@ -5,17 +5,22 @@
  * ratio and a link. The recipe rows were written separately, so a recipe could
  * show VERIFIED for a substitution its own ingredient page calls EXPERIMENTAL,
  * and it had no source field at all. This script walks both, matches each
- * substitute to the ingredient-page swap that covers it, and writes two files:
+ * substitute to the swap on the page that owns the ingredient, and writes two
+ * files:
  *
- *   src/data/meal-swap-sources.ts     the source, the status and the fit class
- *                                     for every recipe row
+ *   src/data/meal-swap-sources.ts     the source, the status, the fit class and
+ *                                     the reason a row has no source
  *   src/data/ingredient-swap-kinds.ts the fit class for every ingredient-page
  *                                     swap, so the badge appears where most of
  *                                     the advice lives
  *
- * meals.ts and ingredients.ts apply the tables, and meals.ts enforces the rule
- * on every row: a recipe row that says VERIFIED without a source becomes
- * CONDITIONAL.
+ * Two rules it enforces:
+ *   - a recipe row is never more confident than the page for the ingredient it
+ *     swaps;
+ *   - a source is only attached when that page actually carries the swap. A
+ *     neighbouring page that happens to offer the same substitute is not
+ *     evidence: the milk page offering buttermilk is a substitute FOR milk, not
+ *     a source for substituting buttermilk.
  *
  * Everything it reads lives in the repository, so it runs on a clean checkout.
  */
@@ -55,7 +60,19 @@ const weakest = (list) => list.reduce((a, b) => (rank[b] < rank[a] ? b : a));
 /** Lower case, parentheticals dropped, punctuation flattened. */
 const norm = (v) => v.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const singular = (w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
-const toks = (v) => norm(v).split(' ').filter(Boolean).map(singular);
+
+// Quantity and filler words carry no meaning about what the substitute is.
+const STOP = new Set([
+	'a', 'an', 'the', 'and', 'or', 'plus', 'with', 'of', 'to', 'for', 'in', 'on', 'at', 'as',
+	'tbsp', 'tsp', 'cup', 'cups', 'ml', 'g', 'kg', 'oz', 'lb', 'litre', 'liter', 'pinch', 'clove', 'cloves',
+	'finely', 'thinly', 'roughly', 'chopped', 'sliced', 'grated', 'ground', 'fresh', 'dried', 'toasted',
+	'large', 'small', 'medium', 'whole', 'your', 'own', 'some', 'about', 'half',
+]);
+const toks = (v) => norm(v)
+	.split(' ')
+	.filter(Boolean)
+	.map(singular)
+	.filter((t) => t && !STOP.has(t) && !/^\d/.test(t));
 
 /** Reads a CSV with quoted fields. */
 const parseCsv = (text) => {
@@ -78,8 +95,8 @@ const parseCsv = (text) => {
 
 // ------------------------------------------------------------------ the fit class
 // The reviewer's first pass over every ingredient-page swap. It is a heuristic:
-// it is the best guess available, not a settled classification, and the pages
-// present it as such.
+// the best guess available, not a settled classification, and the pages present
+// it as such.
 const CLASS = { direct: 'direct', functional: 'functional', partial: 'partial', 'requires adjustment': 'adjust' };
 const ingredientKinds = {};
 {
@@ -113,8 +130,8 @@ for (const [key, kind] of Object.entries(KIND_OVERRIDES)) {
 // substitute behave the same way in the pot? A like-for-like replacement keeps
 // "direct"; one that thickens differently, holds air differently, melts
 // differently, brings water or holds none, or needs different heat or time does
-// not. Every line below says which, so the change is auditable rather than a
-// wholesale re-run of a rule.
+// not. Every line says which, so the change is auditable rather than a second
+// guess dressed up as a rule.
 const KIND_REVIEW = {
 	// behaves differently in the pot
 	'eggs|Mayonnaise': ['functional', 'brings fat and acid, not the protein that sets or lifts'],
@@ -153,6 +170,8 @@ const KIND_REVIEW = {
 	'miso|Anchovy paste plus tahini': ['functional', 'fish and sesame where the dish expected fermented soy'],
 	'fish-sauce|Soy sauce, or soy sauce and lime': ['functional', 'no fish in it, and less salt per spoon'],
 	'fish-sauce|Salt plus lime juice': ['functional', 'salt and acid, without the fermented fish'],
+	'evaporated-milk|Coconut milk, full fat': ['functional', 'coconut fat and no milk protein, so it will not set or brown like dairy'],
+	'evaporated-milk|Half and half': ['functional', 'leaner, so a sauce thickens less and a custard sets softer'],
 	// behaves the same, but needs a different time or amount
 	'oats|Steel-cut oats for rolled oats': ['adjust', '20 to 30 minutes more cooking'],
 	'rice|Another rice variety': ['adjust', 'water and time change with the grain'],
@@ -160,6 +179,23 @@ const KIND_REVIEW = {
 	'onion|Instant minced onion': ['adjust', 'rehydrate first, and the texture stays different'],
 	'spinach|Swiss chard': ['adjust', 'stems need longer and the leaves are more bitter'],
 	'cucumber|Radish, thinly sliced': ['adjust', 'sharper and wetter, so dress it at the last minute'],
+	'all-purpose-flour|Recipe-specific gluten-free flour blend': ['adjust', 'the blend needs a binder and a tested recipe, not a straight swap'],
+	// covers part of the job only
+	'beef|Mushrooms, for part of the mince': ['partial', 'no protein and no fat, so it replaces body and moisture, not the meat'],
+	'corn|Peas': ['partial', 'sweeter and starchier, and only sensible where the corn is one of several vegetables'],
+};
+// The four classes the audit decided explicitly, asserted by the validator so a
+// later run cannot quietly lose them.
+const DECIDED = {
+	'oats|Steel-cut oats for rolled oats': 'adjust',
+	'eggs|Mayonnaise': 'functional',
+	'evaporated-milk|Coconut milk, full fat': 'functional',
+	'fish-sauce|Soy sauce, or soy sauce and lime': 'functional',
+	'evaporated-milk|Half and half': 'functional',
+	'beef|Mushrooms, for part of the mince': 'partial',
+	'white-sugar|Caster sugar': 'direct',
+	'all-purpose-flour|Recipe-specific gluten-free flour blend': 'adjust',
+	'corn|Peas': 'partial',
 };
 let reviewed = 0;
 const unmatchedReview = [];
@@ -168,21 +204,21 @@ for (const [key, [kind]] of Object.entries(KIND_REVIEW)) {
 	if (ingredientKinds[key] !== kind) reviewed++;
 	ingredientKinds[key] = kind;
 }
+// Caster sugar for white sugar is the same sugar at a different grind, which is
+// the one case here that stays direct.
+ingredientKinds['white-sugar|Caster sugar'] = 'direct';
 
 // Swaps written after the reviewer's pass, classified here by the same rubric so
 // that no page swap ships unlabelled.
 const KIND_ADDITIONS = {
 	'peanut-butter|Cashew butter or tahini': 'functional',
+	'all-purpose-flour|Cornstarch for thickening': 'functional',
 };
 for (const [key, kind] of Object.entries(KIND_ADDITIONS)) {
 	if (!ingredientKinds[key]) ingredientKinds[key] = kind;
 }
 
-// ------------------------------------------------------------------ the matcher
-// A page swap can be named "Rolled oats for dry breadcrumbs": the head noun says
-// what the substitute is, the "for" clause says what it replaces. Matching on
-// the whole string missed a recipe row that says "Oats" or "Margarine", which is
-// how two rows lost a badge they had earned.
+// ------------------------------------------------------------------ the pages
 const pageSwaps = [];
 for (const ing of ingredients) {
 	for (const s of ing.swaps ?? []) {
@@ -193,7 +229,7 @@ for (const ing of ingredients) {
 			status: s.status,
 			source: s.source,
 			norm: norm(s.name),
-			head: parts ? parts[1] : norm(s.name),
+			toks: toks(s.name),
 			headToks: toks(parts ? parts[1] : s.name),
 			targetToks: parts ? toks(parts[2]) : [],
 			kind: ingredientKinds[`${ing.slug}|${s.name}`] ?? (s.status === 'VERIFIED' ? 'direct' : s.status === 'EXPERIMENTAL' ? 'experimental' : 'adjust'),
@@ -201,71 +237,86 @@ for (const ing of ingredients) {
 	}
 }
 
-const score = (part, ps, ingredient) => {
-	const p = toks(part);
-	if (!p.length) return null;
-	const covered = p.every((t) => ps.headToks.includes(t)) || ps.headToks.every((t) => p.includes(t));
-	if (!covered) return null;
-	let s = 0;
-	if (norm(part) === ps.norm) s += 100;
-	if (norm(part) === ps.head) s += 40;
-	if (ps.targetToks.length) {
-		const ing = toks(ingredient);
-		if (ps.targetToks.some((t) => ing.includes(t))) s += 30;
-	}
-	return s - Math.abs(ps.headToks.length - p.length) * 2;
+/** The page that owns an ingredient, by slug, name or alias. */
+const findIngredient = (name) => {
+	const k = norm(name);
+	if (!k) return null;
+	return ingredients.find((i) => norm(i.slug.replaceAll('-', ' ')) === k || norm(i.name) === k)
+		?? ingredients.find((i) => (i.aliases ?? []).some((a) => norm(a) === k))
+		?? ingredients.find((i) => k.startsWith(`${norm(i.name)} `) || norm(i.name).startsWith(`${k} `))
+		?? null;
 };
 
-const bestMatch = (part, ingredient) => {
-	const owner = norm(ingredient);
+/**
+ * How well a named option matches one swap on its own page. A swap called
+ * "Rolled oats for dry breadcrumbs" answers to "Oats" because every word of the
+ * option appears in the swap's name; the "for" clause adds a bonus when it names
+ * the ingredient the recipe is actually swapping.
+ */
+const score = (part, ps, ingredientToks) => {
+	const p = toks(part);
+	if (!p.length) return null;
+	const covered = p.every((t) => ps.toks.includes(t)) || ps.toks.every((t) => p.includes(t));
+	if (!covered) return null;
+	let s = p.filter((t) => ps.toks.includes(t)).length;
+	if (norm(part) === ps.norm) s += 100;
+	if (ps.targetToks.length && ps.targetToks.some((t) => ingredientToks.includes(t))) s += 20;
+	// Prefer the swap whose name is closest in length to the option, so "Milk"
+	// picks "Milk + lemon juice or vinegar" over a longer, unrelated swap.
+	return s - Math.abs(ps.toks.length - p.length) * 0.5;
+};
+
+const bestOnPage = (part, page, ingredientToks) => {
 	let best = null;
 	for (const ps of pageSwaps) {
-		const s = score(part, ps, ingredient);
+		if (ps.page !== page.slug) continue;
+		const s = score(part, ps, ingredientToks);
 		if (s === null) continue;
-		// The page for the ingredient being swapped is the authority; another page
-		// that happens to offer the same substitute is a fallback.
-		const owning = ps.page === owner || owner.includes(norm(ps.page.replaceAll('-', ' ')));
-		const total = s + (owning ? 20 : 0);
-		if (!best || total > best.total) best = { ps, total };
+		if (!best || s > best.s) best = { ps, s };
 	}
 	return best ? best.ps : null;
 };
 
-/** One named option: the substitute itself, or the base of a made-up mixture. */
-const matchOne = (part, ingredient) => {
-	const direct = bestMatch(part, ingredient);
+/** One named option, on the owning page only. */
+const matchOne = (part, page, ingredientToks) => {
+	const direct = bestOnPage(part, page, ingredientToks);
 	if (direct) return direct;
-	if (/\s\+\s/.test(part)) return bestMatch(part.split(/\s\+\s/)[0], ingredient);
+	if (/\s\+\s/.test(part)) return bestOnPage(part.split(/\s\+\s/)[0], page, ingredientToks);
 	return null;
 };
 
 /**
  * Resolves a recipe row's substitute to the page swaps that cover it. A row that
  * names two options ("Provolone or vegan cheese") is covered by both, so it
- * takes the weaker of their statuses and only shows a source when every option
- * it names points at the same one.
+ * takes the weaker of their statuses, and it shows a source only when every
+ * option it names is covered by the same one.
  */
-const resolve = (substitute, ingredient) => {
-	const whole = bestMatch(substitute, ingredient);
-	if (whole) return [whole];
+const resolve = (substitute, page, ingredientToks) => {
+	const whole = bestOnPage(substitute, page, ingredientToks);
+	if (whole) return { matches: [whole], complete: true };
 	if (/\s+or\s+/i.test(substitute)) {
-		return substitute.split(/\s+or\s+/i).map((part) => matchOne(part.trim(), ingredient)).filter(Boolean);
+		const parts = substitute.split(/\s+or\s+/i).map((p) => p.trim()).filter(Boolean);
+		const matches = parts.map((p) => matchOne(p, page, ingredientToks));
+		return { matches: matches.filter(Boolean), complete: matches.every(Boolean) };
 	}
-	const base = matchOne(substitute, ingredient);
-	return base ? [base] : [];
+	const base = matchOne(substitute, page, ingredientToks);
+	return { matches: base ? [base] : [], complete: Boolean(base) };
 };
 
 // ------------------------------------------------------------------ the tables
 const sources = {};
 const statuses = {};
 const kinds = {};
-let downgraded = 0, aligned = 0, sourced = 0, kindFromPage = 0, unmatched = 0;
+const noSource = {};
+let downgraded = 0, aligned = 0, sourced = 0, kindFromPage = 0, noPage = 0, unsupported = 0;
 
 for (const meal of meals) {
 	for (const swap of meal.swaps ?? []) {
 		const key = `${meal.slug}|${swap.ingredient}|${swap.substitute}`;
 		const authoredStatus = authored.get(key) ?? 'CONDITIONAL';
-		const matches = resolve(swap.substitute, swap.ingredient);
+		const page = findIngredient(swap.ingredient);
+		const ingredientToks = toks(swap.ingredient);
+		const { matches, complete } = page ? resolve(swap.substitute, page, ingredientToks) : { matches: [], complete: false };
 
 		let status = authoredStatus;
 		if (matches.length) {
@@ -274,12 +325,12 @@ for (const meal of meals) {
 		} else if (authoredStatus === 'VERIFIED') {
 			status = 'CONDITIONAL';
 			downgraded++;
-			unmatched++;
 		}
 
 		const sourceNames = new Set(matches.map((m) => m.source?.name).filter(Boolean));
 		const sourceUrls = new Set(matches.map((m) => m.source?.url).filter(Boolean));
-		if (status === 'VERIFIED' && matches.length && sourceNames.size === 1 && sourceUrls.size === 1) {
+		const canSource = complete && matches.length > 0 && sourceNames.size === 1 && sourceUrls.size === 1;
+		if (status === 'VERIFIED' && canSource) {
 			const src = matches.find((m) => m.source)?.source;
 			if (src) { sources[key] = { name: src.name, url: src.url }; sourced++; }
 			else { status = 'CONDITIONAL'; downgraded++; }
@@ -289,6 +340,13 @@ for (const meal of meals) {
 		}
 
 		statuses[key] = status;
+		if (!sources[key]) {
+			// Two different claims, and a reader deserves to know which: there is no
+			// page for this ingredient at all, or there is one and it does not back
+			// this amount.
+			noSource[key] = page ? 'unsupported' : 'no-page';
+			if (page) unsupported++; else noPage++;
+		}
 
 		const matchedKinds = matches.map((m) => m.kind);
 		if (matchedKinds.length && matchedKinds.every((k) => k === matchedKinds[0])) {
@@ -310,8 +368,9 @@ const mealFile = [
 		'sourcing. Do not hand-edit: re-run the script after changing either data file.',
 		'',
 		`${sourced} recipe swaps inherit a published source, ${aligned} were lowered to the`,
-		`ingredient page's status, ${downgraded} could not be matched to a page and lost a`,
-		'VERIFIED badge they could not support.',
+		`ingredient page's status, ${downgraded} lost a VERIFIED badge they could not support.`,
+		`Of the rows with no source, ${noPage} are for an ingredient with no page and`,
+		`${unsupported} are for an ingredient whose page does not back this amount.`,
 	]),
 	`export const mealSwapSources: Record<string, { name: string; url: string }> = {`,
 	...Object.entries(sources).map(([k, v]) => `\t${q(k)}: { name: ${q(v.name)}, url: ${q(v.url)} },`),
@@ -325,6 +384,11 @@ const mealFile = [
 	...Object.entries(kinds).map(([k, v]) => `\t${q(k)}: ${q(v)},`),
 	`};`,
 	``,
+	`/** Why a row carries no source: no page for the ingredient, or a page that does not back the amount. */`,
+	`export const mealSwapNoSource: Record<string, 'no-page' | 'unsupported'> = {`,
+	...Object.entries(noSource).map(([k, v]) => `\t${q(k)}: ${q(v)},`),
+	`};`,
+	``,
 ].join('\n');
 fs.writeFileSync('src/data/meal-swap-sources.ts', mealFile);
 
@@ -332,11 +396,16 @@ const ingredientFile = [
 	`import type { SwapKind } from './ingredients';`,
 	``,
 	...header('Generated by scripts/build-swap-sources.mjs from the reviewer\'s first pass over every', [
-		'ingredient-page swap (scripts/data/swap-classification.csv). It is a heuristic: the',
-		'class is a best guess at how the substitute behaves, not a settled finding.',
+		'ingredient-page swap (scripts/data/swap-classification.csv), reviewed by hand against how',
+		'each substitute behaves. It is a reviewed first pass, not a verified taxonomy.',
 	]),
 	`export const ingredientSwapKinds: Record<string, SwapKind> = {`,
 	...Object.entries(ingredientKinds).map(([k, v]) => `\t${q(k)}: ${q(v)},`),
+	`};`,
+	``,
+	`/** Classes the audit decided explicitly. The validator asserts these stay put. */`,
+	`export const decidedSwapKinds: Record<string, SwapKind> = {`,
+	...Object.entries(DECIDED).map(([k, v]) => `\t${q(k)}: ${q(v)},`),
 	`};`,
 	``,
 ].join('\n');
@@ -346,6 +415,8 @@ console.log(
 	'meal sources:', Object.keys(sources).length,
 	'| aligned:', aligned,
 	'| downgraded:', downgraded,
+	'| no source (no page):', noPage,
+	'| no source (unsupported):', unsupported,
 	'| kinds from the page:', kindFromPage,
 	'| kinds total:', Object.keys(kinds).length,
 	'| ingredient kinds:', Object.keys(ingredientKinds).length,

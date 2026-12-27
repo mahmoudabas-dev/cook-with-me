@@ -1,9 +1,23 @@
-import json, pathlib, re
+"""Merges the photo-metadata exports into the ingredient data.
 
-ING = pathlib.Path('/workspace/cwm/web/src/data/ingredients.ts')
-BATCH = pathlib.Path('/workspace/cwm/web/src/data/ingredients-batch.ts')
-# Batch 1 first (it seeds most entries), then every later batch in the order it arrived.
-sources = ['/downloads/images1-21f3064a.json'] + sorted(str(p) for p in pathlib.Path('/downloads').glob('images[2-9]-*.json'))
+The exports themselves are not kept in the repository: they came out of the
+photo research pass and were consumed once. Point the script at the folder that
+holds them, so it never depends on one machine's layout:
+
+    python3 scripts/photomerge.py <folder with images*.json>
+"""
+import json, pathlib, re, sys
+
+ING = pathlib.Path(__file__).resolve().parent.parent / 'src/data/ingredients.ts'
+BATCH = pathlib.Path(__file__).resolve().parent.parent / 'src/data/ingredients-batch.ts'
+
+if len(sys.argv) < 2:
+    sys.exit('usage: photomerge.py <folder with images*.json exports>')
+export_dir = pathlib.Path(sys.argv[1])
+exports = sorted(export_dir.glob('images*.json'))
+if not exports:
+    sys.exit(f'no images*.json in {export_dir}')
+sources = [str(p) for p in exports]
 
 text = ING.read_text()
 block = re.search(r"const ingredientPhotos: Record<string, IngredientPhoto> = \{\n(.*?)\n\};", text, re.S)

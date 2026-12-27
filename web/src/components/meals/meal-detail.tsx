@@ -53,7 +53,11 @@ function SwapRow({ swap, index }: { swap: MealSwap; index: number }) {
 			<div className="source-line">
 				{swap.source
 					? <a href={swap.source.url} target="_blank" rel="noreferrer">Source: {swap.source.name} ↗</a>
-					: <span>No published source for this amount, so the ratio is a cook's rule of thumb.</span>}
+					: <span>
+						{swap.noSourceReason === 'no-page'
+							? 'There is no ingredient page for this one yet, so there is no published amount to cite: the ratio is a cook’s rule of thumb.'
+							: 'No published source for this amount, so the ratio is a cook’s rule of thumb.'}
+					</span>}
 			</div>
 		</article>
 	);
@@ -89,6 +93,12 @@ function RecipeNotesBlock({ notes }: { notes: RecipeNotes }) {
 					</div>
 				))}
 			</dl>
+			{notes.allergens && (
+				<p className="quiet-note">
+					The allergen line covers the US major allergens: wheat, dairy, egg, fish, shellfish, tree nuts, peanuts, soy and sesame.
+					Mustard, celery and sulphites are not listed, so check the product labels for those.
+				</p>
+			)}
 		</section>
 	);
 }
