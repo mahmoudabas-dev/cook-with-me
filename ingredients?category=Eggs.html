@@ -43,6 +43,11 @@
   });
   var title = document.querySelector('.results-title h2');
   var count = document.querySelector('.results-title span');
+  // The page was pre-rendered without a query, so put the term back in the box
+  // where it can be edited instead of retyped.
+  var box = document.querySelector('form.ingredient-search input');
+  var raw = (params.get('q') || '').trim();
+  if (box && raw) box.value = raw;
   // The A-Z index only makes sense on the full list; a filtered view hides it.
   var index = document.querySelector('.letter-index');
   if (index && (q || category)) index.style.display = 'none';
