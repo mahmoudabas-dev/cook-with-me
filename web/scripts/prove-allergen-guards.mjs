@@ -37,6 +37,8 @@ const FAMILIES = {
 	peanut: { inList: /\bpeanut/i, inLine: /peanut/i },
 	soy: { inList: /\b(soy|soya|tofu|tempeh|miso|edamame)\b/i, inLine: /soy/i },
 	sesame: { inList: /\b(tahini|sesame)\b/i, inLine: /sesame/i },
+	mustard: { inList: /\b(mustard|dijon)\b/i, inLine: /mustard/i },
+	sulphites: { inList: /\b(red wine|white wine|marsala|sherry)\b/i, inLine: /sulphite|sulfite/i },
 };
 
 const runValidator = () => {

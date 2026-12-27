@@ -270,3 +270,21 @@
 /* Second badge next to the status: how well the substitute fits, as opposed to
    how well the amount is sourced. */
 .kind-tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:5px;background:#eef1ea;color:#3d4a3f;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+/* Narrow phones. At 320px the header row was 354px wide and every page scrolled
+   sideways; at 390px the ingredient filter panel was pushed to 397px because a
+   select keeps its intrinsic width. Shrink the header and let the panel's
+   controls shrink with it, rather than letting the page scroll. */
+.detail-layout>*{min-width:0}
+.context-panel select,.context-panel input{max-width:100%}
+@media(max-width:400px){
+	.header-inner{padding:14px 12px;gap:8px}
+	.brand{font-size:16px;gap:5px}
+	.header-actions{gap:6px}
+	.region-picker select{font-size:11px;padding:4px 0}
+	.menu-button{padding:6px}
+	.region-picker svg{width:13px;height:13px}
+}
+/* The class badge sits in the same row as the role and status badges. Its
+   longest labels ("Needs recipe adjustment") pushed the row past a 320px phone,
+   so the row wraps instead of forcing the page to scroll. */
+.swap-top{flex-wrap:wrap;row-gap:6px}

@@ -95,8 +95,8 @@ function RecipeNotesBlock({ notes }: { notes: RecipeNotes }) {
 			</dl>
 			{notes.allergens && (
 				<p className="quiet-note">
-					The allergen line covers the US major allergens: wheat, dairy, egg, fish, shellfish, tree nuts, peanuts, soy and sesame.
-					Mustard, celery and sulphites are not listed, so check the product labels for those.
+					The allergen line covers the allergens the US, Canada and Australia require to be declared: wheat, dairy, egg, fish,
+					shellfish, tree nuts, peanuts, soy, sesame, mustard and added sulphites. Celery is not listed, so check the product labels for it.
 				</p>
 			)}
 		</section>

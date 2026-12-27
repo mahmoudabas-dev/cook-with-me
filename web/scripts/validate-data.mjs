@@ -198,11 +198,36 @@ const ALLERGEN_FAMILIES = [
 		inList: (s) => /\b(tahini|sesame)\b/i.test(s),
 		inLine: (s) => /sesame/i.test(s),
 	},
+	{
+		// Declared in Canada and, above 10 mg/kg, in Australia.
+		name: 'mustard',
+		inList: (s) => /\b(mustard|dijon)\b/i.test(s),
+		inLine: (s) => /mustard/i.test(s),
+	},
+	{
+		// Added sulphites must be declared above 10 mg/kg in Australia, and the
+		// only source in this collection is wine.
+		name: 'sulphites',
+		inList: (s) => /\b(red wine|white wine|marsala|sherry|madeira|port|sulphite|sulfite)\b/i.test(s),
+		inLine: (s) => /sulphite|sulfite/i.test(s),
+	},
 ];
 for (const family of ALLERGEN_FAMILIES) {
 	report(`meal: allergen line omits ${family.name}`, 'HIGH', true,
 		meals.filter(m => family.inList((m.recipeIngredients ?? []).map(r => r.name).join(' | ')))
 			.filter(m => !family.inLine(m.recipeNotes?.allergens ?? ''))
+			.map(m => m.slug));
+}
+
+// The other direction: a line that names an allergen the ingredient list does not
+// contain. Over-claiming is safer than omitting, but it is still wrong, and it is
+// how a scripted edit lands on the wrong recipe.
+for (const family of ALLERGEN_FAMILIES) {
+	report(`meal: allergen line claims ${family.name} the list does not contain`, 'MEDIUM', false,
+		// Only the positive part of the line counts: "No wheat, dairy or egg appears
+		// in the list" is the opposite of a claim.
+		meals.filter(m => family.inLine((m.recipeNotes?.allergens ?? '').split(/\bNo\b/)[0]))
+			.filter(m => !family.inList((m.recipeIngredients ?? []).map(r => r.name).join(' | ')))
 			.map(m => m.slug));
 }
 report('meal: core ingredient slug does not resolve', 'HIGH', true,
@@ -215,6 +240,25 @@ report('meal: recipe swap with no ratio', 'MEDIUM', false,
 	meals.flatMap(m => (m.swaps ?? []).filter(s => !s.ratio).map(s => `${m.slug}: ${s.ingredient} → ${s.substitute}`)));
 report('meal: recipe swap status outside the three labels', 'HIGH', true,
 	meals.flatMap(m => (m.swaps ?? []).filter(s => !['VERIFIED', 'CONDITIONAL', 'EXPERIMENTAL'].includes(s.status)).map(s => `${m.slug}: ${s.status}`)));
+
+// A ratio has to be written from the row's side: what you need of the substitute
+// to replace the ingredient. When the text names the ingredient first and the
+// substitute second, the card tells the cook to do the opposite.
+const backwards = [];
+for (const m of meals) {
+	for (const s of m.swaps ?? []) {
+		if (!s.source || !s.ratio) continue;
+		const ratio = s.ratio.toLowerCase();
+		const ing = s.ingredient.toLowerCase().replace(/\s*\([^)]*\)/g, '').trim();
+		const sub = s.substitute.toLowerCase().replace(/\s*\([^)]*\)/g, '').trim();
+		const ingAt = ratio.indexOf(ing);
+		const subAt = ratio.indexOf(sub);
+		if (ingAt >= 0 && subAt >= 0 && ingAt < subAt) {
+			backwards.push(`${m.slug}: ${s.ingredient} → ${s.substitute} — "${s.ratio}"`);
+		}
+	}
+}
+report('meal: sourced ratio names the ingredient before the substitute', 'HIGH', true, backwards);
 
 // Celsius and Fahrenheit should appear together, and an explicit pair must agree.
 const loneTemps = [];
