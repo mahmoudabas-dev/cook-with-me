@@ -632,11 +632,11 @@
  {
   "dish": "Rice Pudding",
   "slug": "rice-pudding",
-  "image": "https://commons.wikimedia.org/wiki/File:Teurgoule.jpg",
-  "license": "CC BY-SA 2.0 fr",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/",
-  "credit": "Denis Battail, CC BY-SA 2.0 fr, via Wikimedia Commons, resized",
-  "used": "/photos/Teurgoule.webp"
+  "image": "https://commons.wikimedia.org/wiki/File:Baked_Rice_Pudding.jpg",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "credit": "DuncanHarris, CC BY-SA 3.0, via Wikimedia Commons, resized",
+  "used": "/photos/Baked_Rice_Pudding.webp"
  },
  {
   "dish": "Breakfast Burrito",

@@ -1,4 +1,5 @@
-import type { Region } from '@/data/ingredients';
+import { ingredients } from '../data/ingredients';
+import type { Region } from '../data/ingredients';
 
 /**
  * Shared regional preferences: persistence, terminology and measurement
@@ -59,19 +60,58 @@ export function writePersistedRegion(region: Region): void {
 }
 
 /**
- * Region-aware terminology: translate US ingredient names to the user's
- * regional term. UK/Canada and Australia share plain-flour and bicarbonate
- * terminology. Ratios and amounts are never changed — only the words.
+ * Region-aware terminology, derived from the regional maps the ingredient
+ * records already carry rather than a second hand-kept list. Two lists that
+ * say the same thing always drift; this one cannot, because it is built from
+ * the data. The US name is the record's name and the other regions are its
+ * regional values, so a UK reader sees Plain flour and Bicarbonate of soda, a
+ * US reader sees Zucchini where the text says Courgette, and an AU reader sees
+ * Capsicum.
+ *
+ * Ratios and amounts are never changed here — only the words.
  */
+type TermPair = { pattern: RegExp; target: string };
+const termPairs = new Map<Region, TermPair[]>();
+
+const escapeTerm = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function buildTermPairs(region: Region): TermPair[] {
+	const pairs: { from: string; to: string }[] = [];
+	for (const i of ingredients) {
+		const target = i.regional?.[region] ?? i.name;
+		const sources = new Set<string>([i.name, ...Object.values(i.regional ?? {})]);
+		for (const from of sources) {
+			if (!from || from.toLowerCase() === target.toLowerCase()) continue;
+			// A short generic word is left alone in running text: "corn" is also a
+			// grain product name (corn syrup, corn flour), and replacing it blindly
+			// turns "corn syrup" into "sweetcorn syrup". The regional name still
+			// shows in the page title, the alias still matches in search, and the
+			// longer compound terms such as cornstarch are still translated.
+			if (!from.includes(' ') && from.length < 5) continue;
+			pairs.push({ from, to: target });
+		}
+	}
+	// Longest term first, so "baking soda" is not half-replaced by a shorter one.
+	pairs.sort((a, b) => b.from.length - a.from.length);
+	return pairs.map(({ from, to }) => ({ pattern: new RegExp(`\\b${escapeTerm(from)}\\b`, 'gi'), target: to }));
+}
+
 export function localText(text: string, region: Region): string {
-	if (region === 'US') return text;
-	return text
-		.replaceAll('All-purpose flour', 'Plain flour')
-		.replaceAll('all-purpose flour', 'plain flour')
-		.replaceAll('Baking soda', 'Bicarbonate of soda')
-		.replaceAll('baking soda', 'bicarbonate of soda')
-		.replaceAll('cornstarch', 'cornflour')
-		.replaceAll('powdered sugar', 'icing sugar');
+	if (!text) return text;
+	let pairs = termPairs.get(region);
+	if (!pairs) {
+		pairs = buildTermPairs(region);
+		termPairs.set(region, pairs);
+	}
+	let out = text;
+	for (const { pattern, target } of pairs) {
+		out = out.replace(pattern, (match) => {
+			const first = match.charAt(0);
+			const capitalised = first === first.toUpperCase() && first !== first.toLowerCase();
+			return capitalised ? target : target.charAt(0).toLowerCase() + target.slice(1);
+		});
+	}
+	return out;
 }
 
 /** Tablespoon volume in ml for the region (AU = 20 ml, US/UK & Canada = 15 ml). */
