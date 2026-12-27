@@ -57,10 +57,9 @@ app.disable('x-powered-by');
 const CONTENT_SECURITY_POLICY = [
 	"default-src 'self'",
 	"img-src 'self' data:",
-	// Google Fonts is the one third-party request the site still makes.
-	"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+	"style-src 'self' 'unsafe-inline'",
 	"script-src 'self' 'unsafe-inline'",
-	"font-src 'self' data: https://fonts.gstatic.com",
+	"font-src 'self' data:",
 	"connect-src 'self'",
 	"form-action 'self'",
 	"base-uri 'self'",

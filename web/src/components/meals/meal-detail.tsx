@@ -17,6 +17,8 @@ const roleColors: Record<Role, string> = {
 	Leavening: '#5f3f70',
 	'Savory umami': '#4a2f22',
 	Flavor: '#6e3d5c',
+	Structure: '#4a3f2f',
+	Sweetness: '#7a2f4a',
 };
 
 /** A readable label for a source link, derived from the URL it points at. */

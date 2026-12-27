@@ -73,10 +73,10 @@ export function MealsIndex({ items, query: initialQuery, country: initialCountry
 			) : (
 				<>
 					<div className="meals-grid">
-						{visible.map((m) => (
+						{visible.map((m, index) => (
 							<Link to={`/meals/${m.slug}`} key={m.slug} className="meal-card">
 								<div className="meal-image">
-									<img src={img(m.image, 600)} width={600} height={400} loading="lazy" alt={m.name} />
+									<img src={img(m.image, 600)} width={600} height={400} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'} alt={m.name} />
 									<span className="meal-country">{m.country}</span>
 								</div>
 								<div className="meal-copy">

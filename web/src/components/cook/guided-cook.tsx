@@ -23,13 +23,15 @@ import { localText, measureNote } from '@/lib/regional';
 import { img } from '@/lib/images';
 
 const roleColors: Record<Role, string> = {
-	Binding: '#5b7a4a',
-	Moisture: '#3f7a8c',
-	Acidity: '#b07a3a',
-	Fat: '#a8663f',
-	Leavening: '#7a5a8c',
-	'Savory umami': '#6a4a3a',
-	Flavor: '#8c5a7a',
+	Binding: '#3d5a30',
+	Moisture: '#2f5f6e',
+	Acidity: '#8a5a1f',
+	Fat: '#8a4a26',
+	Leavening: '#5f3f70',
+	'Savory umami': '#4a2f22',
+	Flavor: '#6e3d5c',
+	Structure: '#4a3f2f',
+	Sweetness: '#7a2f4a',
 };
 
 const SUGGESTION_SLUGS = [

@@ -233,7 +233,7 @@ for (const family of ALLERGEN_FAMILIES) {
 report('meal: core ingredient slug does not resolve', 'HIGH', true,
 	meals.flatMap(m => (m.coreIngredients ?? []).filter(c => c.slug && !ingredientSlugs.has(c.slug)).map(c => `${m.slug}: ${c.name} → /ingredients/${c.slug}`)));
 report('meal: core ingredient role outside the Role type', 'MEDIUM', false,
-	meals.flatMap(m => (m.coreIngredients ?? []).filter(c => !['Binding', 'Moisture', 'Acidity', 'Fat', 'Leavening', 'Savory umami', 'Flavor'].includes(c.role)).map(c => `${m.slug}: ${c.name} → ${c.role}`)));
+	meals.flatMap(m => (m.coreIngredients ?? []).filter(c => !['Binding', 'Moisture', 'Acidity', 'Fat', 'Leavening', 'Savory umami', 'Flavor', 'Structure', 'Sweetness'].includes(c.role)).map(c => `${m.slug}: ${c.name} → ${c.role}`)));
 report('meal: VERIFIED recipe swap with no source', 'HIGH', true,
 	meals.flatMap(m => (m.swaps ?? []).filter(s => s.status === 'VERIFIED' && !s.source).map(s => `${m.slug}: ${s.ingredient} → ${s.substitute}`)));
 report('meal: recipe swap with no ratio', 'MEDIUM', false,
