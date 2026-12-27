@@ -73,6 +73,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 				<Meta />
 				<Links />
+				{/*
+					Controls that only work with JavaScript (a saved state, a select that
+					filters in place, the cookie banner) are marked js-only and hidden when
+					the browser runs no scripts. The static snapshot has no hydration at all,
+					so this is what keeps it from showing buttons that do nothing.
+				*/}
+				<noscript>
+					<style>{`.js-only{display:none !important}.mobile-nav{display:flex !important}`}</style>
+				</noscript>
 				{gaId && (
 					<>
 						<script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />

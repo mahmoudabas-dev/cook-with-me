@@ -95,7 +95,7 @@ export function MealsIndex({ items, query: initialQuery, country: initialCountry
 					</div>
 
 					{pageCount > 1 && (
-						<nav className="pagination" aria-label="Pages">
+						<nav className="pagination js-only" aria-label="Pages">
 							<button className="button small ghost" type="button" onClick={() => setPage(current - 1)} disabled={current === 1}>
 								<ChevronLeft size={15} /> Previous
 							</button>

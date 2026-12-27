@@ -108,7 +108,7 @@ export function GuidedCook() {
 			<h1>What do you want to cook?</h1>
 			<p>Tell us your dish, what you’re missing, and what’s in your pantry. We’ll build recipe-aware substitution recommendations for exactly your situation.</p>
 
-			<div className="cook-alt-search">
+			<div className="cook-alt-search js-only">
 				<div>
 					<span className="eyebrow">KNOW THE INGREDIENT YOU’RE MISSING?</span>
 					<p>Skip the dish picker and go straight to a substitution guide.</p>
@@ -116,7 +116,7 @@ export function GuidedCook() {
 				<IngredientSearch />
 			</div>
 
-			<ol className="cook-stepper" aria-label="Guided cooking progress">
+			<ol className="cook-stepper js-only" aria-label="Guided cooking progress">
 				<li aria-current={step >= 1 ? 'step' : undefined} className={step >= 1 ? 'active' : ''}><span>1</span> Pick a dish</li>
 				<li aria-current={step >= 2 ? 'step' : undefined} className={step >= 2 ? 'active' : ''}><span>2</span> What are you missing?</li>
 				<li aria-current={step >= 3 ? 'step' : undefined} className={step >= 3 ? 'active' : ''}><span>3</span> What do you have?</li>
@@ -125,7 +125,7 @@ export function GuidedCook() {
 
 			{step === 1 && (
 				<section className="cook-step">
-					<div className="cook-search-wrap">
+					<div className="cook-search-wrap js-only">
 						<Search size={22} />
 						<input
 							type="search"
@@ -136,7 +136,7 @@ export function GuidedCook() {
 						/>
 					</div>
 					{!query && <p className="cook-hint">Search by dish name (pancakes, poutine, pavlova) or by ingredient (chicken, chocolate, eggs). Try one of these:</p>}
-					<div className="cook-meal-grid">
+					<div className="cook-meal-grid js-only">
 						{suggestions.map(m => (
 							<button key={m.slug} className="cook-meal-pick" onClick={() => pickMeal(m)}>
 								<img src={img(m.image, 300)} width={300} height={200} loading="lazy" alt={m.name} />

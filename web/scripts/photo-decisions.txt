@@ -6,3 +6,7 @@ heavy-cream images1
 ricotta images1
 turmeric images1
 coconut-sugar images1
+# Batch 4 offered generic white flour for these two; a stock flour shot is not oat flour
+# or a gluten-free blend, so they keep the icon.
+oat-flour images4
+gluten-free-flour-blend images4

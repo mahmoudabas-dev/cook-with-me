@@ -109,7 +109,7 @@ export function IngredientSearch({ initial = '', compact = false }: { initial?: 
 					aria-label="Search for an ingredient substitution"
 				/>
 				{hasQuery && (
-					<button type="button" className="search-clear" onClick={clear} aria-label="Clear search">
+					<button type="button" className="search-clear js-only" onClick={clear} aria-label="Clear search">
 						<X size={16} />
 					</button>
 				)}

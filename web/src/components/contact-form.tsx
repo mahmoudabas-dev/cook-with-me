@@ -167,7 +167,7 @@ export function ContactForm() {
 				service, where the first message you send triggers one confirmation email; once that link is clicked, every message
 				after it lands normally. If neither works, the page tells you and keeps what you wrote.
 			</p>
-			<form className="contact-form" onSubmit={onSubmit}>
+			<form className="contact-form js-only" onSubmit={onSubmit}>
 				<label>
 					Your name
 					<input name="name" required minLength={2} maxLength={80} autoComplete="name" />

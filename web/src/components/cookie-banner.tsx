@@ -30,7 +30,7 @@ export function CookieBanner() {
 	};
 
 	return (
-		<div className="cookie-banner" role="dialog" aria-label="Cookie choices" aria-modal="false">
+		<div className="cookie-banner js-only" role="dialog" aria-label="Cookie choices" aria-modal="false">
 			<div className="cookie-banner-inner">
 				<span className="cookie-icon"><Cookie size={20} /></span>
 				<div className="cookie-copy">

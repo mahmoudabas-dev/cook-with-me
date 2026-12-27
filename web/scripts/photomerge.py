@@ -2,7 +2,8 @@ import json, pathlib, re
 
 ING = pathlib.Path('/workspace/cwm/web/src/data/ingredients.ts')
 BATCH = pathlib.Path('/workspace/cwm/web/src/data/ingredients-batch.ts')
-sources = ['/downloads/images1-21f3064a.json'] + sorted(str(p) for p in pathlib.Path('/downloads').glob('images2-*.json'))
+# Batch 1 first (it seeds most entries), then every later batch in the order it arrived.
+sources = ['/downloads/images1-21f3064a.json'] + sorted(str(p) for p in pathlib.Path('/downloads').glob('images[2-9]-*.json'))
 
 text = ING.read_text()
 block = re.search(r"const ingredientPhotos: Record<string, IngredientPhoto> = \{\n(.*?)\n\};", text, re.S)

@@ -261,3 +261,8 @@
 .swap-legend .status{font-size:9px;}
 .swap-legend p{flex-basis:100%;margin:2px 0 0;line-height:1.7;}
 @media(max-width:767px){.swap-legend{gap:6px;}.swap-legend p{font-size:10px;}}
+
+/* The mobile navigation is in the HTML for every page so it survives with no
+   JavaScript; the menu button opens it, and the noscript rule in the head
+   shows it outright when scripts are off. */
+.mobile-nav[data-open="false"]{display:none}
