@@ -1,0 +1,388 @@
+ingredient_slug,substitute,status,ratio,contexts,proposed_class_HEURISTIC,limitation_excerpt
+eggs,Commercial egg substitute,VERIFIED,Follow the product label; the chart lists ¼ US cup per whole egg.,"Cake,Cookies,Pancakes",direct,"Some products contain egg whites, so they are not egg-free. Not a universal replacement for whipped eggs, meringues, or custards; follow the label for the correct amount per egg."
+eggs,Mayonnaise,VERIFIED,2 US tablespoons per whole egg,Cake,direct,Only source-supported for cake batter; usually contains egg and is not an egg-free option.
+eggs,Ground flaxseed + water,EXPERIMENTAL,,"Cookies,Pancakes",partial,"Cannot whip into a foam. Do not use for soufflés, meringues, or egg-based dishes. No source-verified ratio in this collection."
+eggs,Mashed banana,EXPERIMENTAL,,"Pancakes,Cake",partial,Does not replace egg leavening or structure. Not suitable for soufflés. No source-verified ratio in this collection.
+eggs,Unsweetened applesauce,EXPERIMENTAL,,"Cake,Cookies",partial,Adds water and sweetness; not a structural or leavening replacement. No source-verified ratio in this collection.
+eggs,Silken tofu (blended),EXPERIMENTAL,,Cake,partial,"Cannot whip into a foam; not for meringues or soufflés. Adds moisture, so reduce other liquid slightly. No source-verified ratio in this collection."
+butter,Regular margarine,VERIFIED,Equal volume: 1 US cup for 1 US cup butter,"Cake,Cookies",functional,Low-fat spreads contain extra water and are not covered by this recommendation.
+butter,Vegetable shortening,VERIFIED,Equal volume: 1 US cup for 1 US cup butter,"Cake,Cookies",direct,Source supports baking only. Check the product ingredients for dietary suitability.
+butter,Neutral cooking oil,CONDITIONAL,¾ US cup oil for 1 US cup butter,"Cake,Pancakes",partial,"Oil is 100% fat while butter is about 80% fat plus water and milk solids, so equal-volume oil adds too much fat. Not suitable for creaming, laminated dough, or a solid-fat pastry method."
+butter,Ghee,EXPERIMENTAL,,"Frying,General cooking",requires adjustment,"Ghee is clarified butter with the water and milk solids removed, so it cannot cream with sugar and changes baked texture. Not dairy-free."
+butter,Coconut oil,EXPERIMENTAL,,"Cake,Cookies",functional,Different melting behavior changes spread and texture. Not a like-for-like swap in laminated dough or buttercream.
+butter,Unsweetened applesauce,EXPERIMENTAL,,"Cake,Cookies",functional,"A fat-reduction technique, not a full butter replacement. Adds water and sweetness; adjust liquid and sugar."
+milk,Evaporated milk + water,VERIFIED,Equal parts evaporated milk and water,"Cake,Pancakes,Sauce,Drinks",direct,"Reconstituted evaporated milk is slightly lower in fat than whole milk if using standard evaporated milk. Not the same as sweetened condensed milk, which contains added sugar."
+milk,Nonfat dry milk + water,VERIFIED,⅓ US cup nonfat dry milk powder + 1 US cup water,"Cake,Pancakes,Sauce,Drinks",functional,"Reconstitutes to approximately skim milk, not whole milk, so baked goods may be slightly less rich. Use full-fat dry milk if available for closer whole-milk results."
+milk,Unsweetened soy or almond milk,VERIFIED,1 cup unsweetened soy or almond milk replaces 1 cup whole milk,"Baking,Drinks,Sauce",functional,"The source lists the swap for milk generally; plant milks vary in protein and fat, so a baked custard or a bread dough can come out lighter."
+milk,"Skim, 2% or reconstituted dry milk",VERIFIED,"1 cup skim, 2% or reconstituted dry milk replaces 1 cup whole milk","Baking,Drinks,Sauce",functional,Lower fat means a slightly drier crumb and a thinner sauce.
+milk,"Water plus butter, in baking",VERIFIED,1 cup water plus 1 1/2 teaspoons butter replaces 1 cup whole milk in baking,Baking,partial,"No protein and no sugar, so it will not brown the same way and it is wrong for custard or a sauce."
+milk,"Fruit juice or potato water, in baking",VERIFIED,1 cup fruit juice or potato water replaces 1 cup whole milk in baking,Baking,requires adjustment,"The acidity can curdle with baking soda, and juice brings sugar, so it is not for a savoury sauce."
+milk,Unsweetened oat milk,EXPERIMENTAL,,"Pancakes,Sauce,Drinks",functional,Oats may be cross-contaminated with gluten. Not suitable for milk-based cheese.
+heavy-cream,Butter and milk,VERIFIED,1/3 cup butter plus 3/4 cup milk replaces 1 cup heavy cream,"Baking,Sauce,Soup",requires adjustment,The source is explicit that this is for baking and will not whip; it also splits if boiled hard.
+heavy-cream,Whipped evaporated milk,VERIFIED,"1 cup chilled evaporated milk plus 1/2 teaspoon lemon juice whips to about 2 cups, standing in for 2 cups whipped cream",Baking,partial,"It cannot be piped firmly, boiled or frozen once whipped, so it is only for a topping."
+heavy-cream,Coconut cream,EXPERIMENTAL,,"Sauce,Soup",direct,Not a neutral flavor match. Whipping performance is not assured.
+sour-cream,Plain yogurt,VERIFIED,1 cup plain yogurt replaces 1 cup sour cream,"Baking,Sauce,Salad",requires adjustment,"Lower fat, so it curdles if boiled, and it will not hold a dollop the way sour cream does."
+sour-cream,Buttermilk or sour milk,VERIFIED,7/8 cup buttermilk or sour milk replaces 1 cup sour cream,"Baking,Sauce",requires adjustment,"It is a liquid, so it cannot be dolloped and it will not thicken a sauce on its own."
+sour-cream,Evaporated milk plus vinegar,VERIFIED,"1 cup evaporated milk plus 1 tablespoon vinegar, left to stand 5 minutes, replaces 1 cup sour cream","Baking,Sauce",functional,It is thinner than sour cream and tastes less cultured.
+sour-cream,"Milk, lemon juice and butter",VERIFIED,7/8 cup milk plus 1 tablespoon lemon juice and 2 tablespoons butter replaces 1 cup sour cream,"Baking,Sauce",partial,Only for cooking and baking; it will not stand in as a topping.
+yogurt,Buttermilk,VERIFIED,1 cup buttermilk replaces 1 cup plain yogurt,"Baking,Sauce,Salad",requires adjustment,It cannot replace yogurt as a thick topping or in a dish where the yogurt should hold its shape.
+yogurt,"Cottage cheese, blended smooth",VERIFIED,1 cup cottage cheese blended until smooth replaces 1 cup plain yogurt,"Sauce,Salad",functional,"Much saltier than yogurt, so season the dish after, not before."
+yogurt,Sour cream,VERIFIED,1 cup sour cream replaces 1 cup plain yogurt,"Baking,Sauce",functional,"Richer and less acidic, so a marinade will tenderise less."
+cream-cheese,Mascarpone or ricotta,CONDITIONAL,1 to 1 by volume,"Baking,General cooking",functional,"The source gives no amount, and neither is tangy like cream cheese, so a cheesecake or a frosting will taste flatter."
+cream-cheese,Mascarpone,EXPERIMENTAL,,Sauce,functional,Not a dependable cheesecake or frosting replacement without an adapted recipe.
+buttermilk,Milk plus lemon juice or vinegar,VERIFIED,"1 cup minus 1 tablespoon milk plus 1 tablespoon lemon juice or vinegar, left 5 minutes, replaces 1 cup buttermilk","Baking,Pancakes",functional,"It is thinner than cultured buttermilk and it must be used straight away, not kept."
+buttermilk,Milk plus cream of tartar,VERIFIED,1 cup sweet milk plus 1 1/4 to 1 3/4 teaspoons cream of tartar replaces 1 cup buttermilk,Baking,functional,"The acidity is less predictable than vinegar, so a bake may rise unevenly."
+buttermilk,Plain yogurt,VERIFIED,1 cup plain yogurt replaces 1 cup buttermilk,"Baking,Marinade",functional,"It is thicker and less sour, so a soda bread will rise a little less."
+egg-whites,Aquafaba,EXPERIMENTAL,,Cake,requires adjustment,No general ratio is published here. Do not assume a stable soufflé or food-allergy safety.
+all-purpose-flour,Recipe-specific gluten-free flour blend,EXPERIMENTAL,,"Cake,Cookies,Pancakes",functional,Single gluten-free flours are not a universal one-for-one replacement. Blends often need a binder such as xanthan gum and a tested recipe for that blend; expect different browning and moisture.
+all-purpose-flour,Bread flour,EXPERIMENTAL,,Bread,direct,Higher protein toughens cakes and tender cookies. Not a match for delicate or low-protein baking.
+bread-flour,All-purpose flour,EXPERIMENTAL,,Bread,functional,Not identical for very wet dough or long fermentation.
+cake-flour,All-purpose flour,VERIFIED,1 US cup minus 2 US tablespoons,Cake,functional,Not a protein-equivalent blend; results vary by cake.
+self-rising-flour,All-purpose flour + baking powder + salt,VERIFIED,1 US cup minus 2 US teaspoons flour + 1½ US teaspoons baking powder + ½ US teaspoon salt,"Cake,Pancakes",direct,"This source formula is for US self-rising flour, not every UK/AU self-raising brand."
+cornstarch,All-purpose flour,VERIFIED,2 US tablespoons flour for 1 US tablespoon cornstarch,"Sauce,Soup",functional,"Contains wheat; not gluten-free. This ratio is for thickening, not baking."
+cornstarch,Arrowroot,EXPERIMENTAL,,Sauce,direct,Prolonged boiling can weaken thickening.
+baking-powder,Baking soda + cream of tartar,VERIFIED,¼ US teaspoon baking soda + ⅝ US teaspoon cream of tartar,"Cake,Cookies,Pancakes",requires adjustment,"This source formula approximates double-acting powder but lacks the second heat-activated release, so bake promptly after mixing. Do not replace with baking soda alone — it needs an acidic ingredient "
+yeast,Active dry yeast for compressed yeast,VERIFIED,2¼ US teaspoons active dry yeast for ⅔ oz compressed yeast,Bread,direct,Only applies to compressed yeast; not a conversion from every yeast type.
+white-sugar,Caster sugar,EXPERIMENTAL,,"Cake,Cookies,Drinks",requires adjustment,Liquid sweeteners and zero-calorie sweeteners do not preserve sugar structure.
+brown-sugar,White sugar + molasses,EXPERIMENTAL,,"Cookies,Cake",direct,No verified ratio in this collection yet. Blackstrap molasses can taste bitter.
+powdered-sugar,Processed granulated sugar + cornstarch,VERIFIED,1 US cup granulated sugar + 1 US tablespoon cornstarch,Cake,direct,Use caution with dust. Very smooth frosting may require commercial icing sugar.
+honey,Maple syrup,EXPERIMENTAL,,"Drinks,Sauce",functional,Not a verified baking conversion; changes water and sweetness.
+maple-syrup,Honey,EXPERIMENTAL,,"Sauce,Drinks",direct,Not vegan; no universal baking ratio.
+vegetable-oil,Mild olive oil,EXPERIMENTAL,,"Salad,Sauce",direct,High-heat frying and baking need recipe-specific guidance.
+olive-oil,Neutral vegetable oil,EXPERIMENTAL,,"Salad,Sauce",direct,Does not replace the flavor of an olive-oil-led dish.
+coconut-oil,Vegetable shortening,EXPERIMENTAL,,Cookies,functional,Not an assured equal-ratio replacement. Check product labels.
+shortening,Butter,EXPERIMENTAL,,Cookies,requires adjustment,Cannot assume identical pastry texture.
+almond-milk,Oat milk,EXPERIMENTAL,,"Drinks,Pancakes",functional,Check for nut cross-contact; not automatically gluten-free.
+oat-milk,Soy milk,EXPERIMENTAL,,"Drinks,Sauce",direct,Contains soy and may curdle.
+soy-milk,Oat milk,EXPERIMENTAL,,Drinks,direct,Not a protein-equivalent substitute in baking.
+coconut-milk,Oat cooking cream,EXPERIMENTAL,,"Soup,Sauce",functional,Not equivalent to canned milk in every curry. Check gluten labeling.
+rice,Another rice variety,VERIFIED,No fixed liquid ratio; adjust to the rice package,"General cooking,Soup",direct,"Not an identical swap in risotto, sushi, or recipes needing a specific starch behavior."
+pasta,Another wheat pasta shape,VERIFIED,8 oz dry common wheat pasta yields about 4 US cups cooked,"Pasta,Soup",functional,This yield does not apply to egg noodles or all gluten-free pasta. Contains wheat.
+beans,Another cooked bean,EXPERIMENTAL,,"Soup,Salad",requires adjustment,Raw dried kidney beans require safe cooking; do not add directly to a finished dish.
+lentils,Cooked beans,EXPERIMENTAL,,Soup,functional,Not a match for red lentils that dissolve to thicken.
+chicken,Firm tofu,EXPERIMENTAL,,"Soup,Salad",requires adjustment,Contains soy. Do not apply chicken cooking instructions to a different protein.
+tofu,Cooked chickpeas,EXPERIMENTAL,,Salad,functional,Not a substitute for silken tofu in desserts or sauces.
+almonds,Sunflower seeds,EXPERIMENTAL,,Salad,functional,Not a replacement for almond flour. Seeds can also cause allergies.
+walnuts,Pumpkin seeds,EXPERIMENTAL,,Salad,functional,No baking ratio provided. Check cross-contact information.
+sesame-seeds,Sunflower seeds,EXPERIMENTAL,,Salad,functional,Does not replace tahini; seeds are not allergy-safe by default.
+flaxseed,Chia seeds,EXPERIMENTAL,,"Cookies,Pancakes",requires adjustment,Whole flax and ground flax do not behave alike; no general ratio published.
+banana,Applesauce,EXPERIMENTAL,,Cake,functional,"Not equal in sugar, moisture, or structure."
+lemon-juice,Lime juice,EXPERIMENTAL,,"Salad,Sauce,Drinks",requires adjustment,Do not alter acid quantities in canning or preservation recipes.
+applesauce,Mashed banana,EXPERIMENTAL,,Cake,functional,No universal equal-volume conversion in baking.
+onion,Instant minced onion,VERIFIED,1 US tablespoon for ¼ US cup chopped onion or 1 small onion,"Soup,Sauce",direct,Not suitable where fresh onion texture is essential.
+garlic,Garlic powder,VERIFIED,⅛ US teaspoon per small clove,"Soup,Sauce",functional,Not a match for roasted whole cloves.
+spinach,Swiss chard,EXPERIMENTAL,,Soup,direct,Not identical as a raw salad ingredient.
+zucchini,Yellow summer squash,EXPERIMENTAL,,"Soup,Frying",direct,Not a verified baking conversion.
+cilantro,Flat-leaf parsley,EXPERIMENTAL,,"Salad,Sauce",functional,Does not reproduce cilantro flavor. Coriander seeds are a different ingredient.
+basil,Dried basil,VERIFIED,1 US teaspoon dried leaf herb for 1 US tablespoon finely cut fresh herb,Sauce,functional,Not a good replacement for fresh pesto or a leafy garnish.
+parsley,Dried parsley,VERIFIED,1 US teaspoon dried leaf herb for 1 US tablespoon finely cut fresh herb,"Soup,Sauce",functional,Not a replacement for a parsley-led fresh salad.
+allspice,Cinnamon + ground cloves,VERIFIED,½ US teaspoon of each,"Cake,Cookies,Sauce",direct,Clove flavor can be assertive; taste where possible.
+cinnamon,Nutmeg,EXPERIMENTAL,,"Cake,Cookies",functional,Not an equivalent spice blend or equal-ratio replacement.
+soy-sauce,Tamari,EXPERIMENTAL,,"Sauce,Soup",functional,Tamari is not always gluten-free; verify the label. Contains soy.
+vinegar,Lemon juice,EXPERIMENTAL,,"Salad,Sauce",requires adjustment,Never change a tested canning or preservation recipe’s acid.
+mayonnaise,Plain yogurt,VERIFIED,Equal volume: 1 US cup yogurt for 1 US cup mayonnaise,Salad,functional,"Source supports salads and dressings, not baking or a heated emulsion."
+mustard-powder,Prepared mustard,VERIFIED,1 US tablespoon for 1 US teaspoon dry mustard,Sauce,direct,Only source-supported for cooked mixtures; brands vary.
+ketchup,Tomato sauce + sugar + vinegar,VERIFIED,1 US cup tomato sauce + ½ US cup sugar + 2 US tablespoons vinegar,Sauce,functional,"Source supports cooking, not an identical bottled condiment or preservation recipe."
+potato,Another potato of the same type,VERIFIED,"Equal parts by weight: red-skinned potatoes swap for Yukon gold, baby size if possible","General cooking,Salad,Frying",requires adjustment,"Only works within a type. A floury potato in a potato salad will break up, and a waxy one will not mash smoothly."
+potato,"Any potato you have, matched by texture",CONDITIONAL,1 to 1 by weight,"General cooking,Frying,Salad",direct,"The source gives no amount and no exact varieties, so the cook has to judge the type; the wrong one ruins the texture of the dish."
+potato,Sweet potato,EXPERIMENTAL,,"General cooking,Soup",functional,"Not a match for chips or crisps, where the sugars brown too fast."
+potato,Cauliflower,EXPERIMENTAL,,"General cooking,Soup",requires adjustment,"No starch, so it will not thicken a soup or hold a rosti together."
+potato,Parsnip,EXPERIMENTAL,,"General cooking,Soup",functional,Too sweet for some dishes and it browns faster than potato.
+potato,Instant mashed potato flakes,EXPERIMENTAL,,"Soup,Sauce",direct,"Brings a processed flavour if used heavily, and does not replace potato as a vegetable."
+sweet-potato,Butternut squash,CONDITIONAL,1 to 1 by weight,"General cooking,Soup,Baking",functional,"The source gives no amount, and butternut is paler and less sweet, so a mash or a pie filling will taste different."
+sweet-potato,Potato,EXPERIMENTAL,,"General cooking,Frying",functional,"Loses the sweetness and the soft, wet mash that sweet potato gives."
+sweet-potato,Pumpkin,EXPERIMENTAL,,"General cooking,Soup",direct,"Not a match for wedges or fries, where it collapses."
+tomato,Canned whole or chopped tomatoes,VERIFIED,"1 16-ounce can, drained, replaces 2 cups chopped fresh tomatoes","Sauce,Soup,General cooking",partial,Only for cooked dishes; canned tomato is already broken down and will not work raw in a salad.
+tomato,Tomato sauce and water,VERIFIED,1/2 cup tomato sauce plus 1/2 cup water replaces 1 cup packed tomatoes,"Sauce,Soup",functional,"No pieces and no fresh acidity, so it is wrong where the tomato should show."
+tomato,Canned whole or diced tomatoes with their juice,VERIFIED,Equal parts by weight: canned whole or diced tomatoes replace canned crushed tomatoes,"Sauce,Soup",direct,"This is the source's swap for crushed tomatoes specifically, so it says nothing about fresh tomatoes in a salad."
+tomato,Canned chopped tomatoes,CONDITIONAL,"1 cup canned to 1¼ cups fresh, chopped and drained","Soup,Sauce,General cooking",partial,Only for cooked dishes; canned tomato is already broken down and will not work raw in a salad.
+tomato,Another tomato of a similar size and firmness,CONDITIONAL,1 to 1 by weight,"Salad,Sauce,General cooking",partial,"The source gives no amounts and no firm rule, and an out-of-season tomato will be watery whatever you swap it for."
+tomato,Tomato passata,EXPERIMENTAL,,"Sauce,Soup",requires adjustment,"Loses all texture, so it will not work where tomato pieces should show."
+tomato,Tomato paste thinned with water,EXPERIMENTAL,,"Sauce,Soup",functional,Lacks the fresh acidity and the body of whole tomato; a last resort rather than a good swap.
+tomato,Roasted red peppers,EXPERIMENTAL,,"Salad,Sauce",direct,"Not a substitute in dishes built on tomato's acidity, such as a long-cooked ragù."
+tomato-paste,Tomato sauce,VERIFIED,3/4 cup tomato paste plus 1 cup water replaces 2 cups tomato sauce,"Sauce,Soup",functional,"It has less of the cooked, rounded flavour of a real sauce."
+tomato-paste,Tomato puree reduced,EXPERIMENTAL,,"Sauce,Soup",functional,Takes 20 minutes and still tastes less concentrated.
+tomato-paste,Sun-dried tomato paste,EXPERIMENTAL,,"Sauce,General cooking",functional,Much more intense and salty; easy to overpower a dish.
+tomato-paste,Ketchup,EXPERIMENTAL,,"General cooking,Sauce",requires adjustment,Brings sugar and spice that most dishes do not want; never for Italian sauces.
+carrot,Parsnips,CONDITIONAL,1 to 1 by weight,"General cooking,Soup",functional,"The source gives no amount, and parsnip is sweeter and stronger, which shows in a puree or a cake."
+carrot,Parsnip,EXPERIMENTAL,,"General cooking,Soup",functional,The aniseed note is noticeable in a delicate soup.
+carrot,Butternut squash,EXPERIMENTAL,,"Soup,General cooking",functional,"Cooks faster than carrot, so add it later."
+carrot,Sweet potato,EXPERIMENTAL,,"Soup,Cake",functional,"Too soft to replace carrot where it should keep a bite, as in a salad."
+bell-pepper,Dried bell pepper,VERIFIED,1 tablespoon dried bell pepper plus 2 tablespoons water replaces 3 tablespoons chopped fresh pepper,"General cooking,Sauce",requires adjustment,"It cannot stand in for raw pepper in a salad, and the colour dulls."
+bell-pepper,"Another sweet pepper, including cubanelle",CONDITIONAL,1 to 1 by weight,"General cooking,Salad,Frying",functional,"The source states they are otherwise identical but gives no amount, and green peppers are noticeably less sweet."
+bell-pepper,Poblano or Romano pepper,EXPERIMENTAL,,"General cooking,Frying",functional,"Thinner walls, so they collapse faster."
+bell-pepper,Courgette,EXPERIMENTAL,,"General cooking,Salad",requires adjustment,Releases water and will not hold a crisp texture.
+bell-pepper,"Carrot, diced",EXPERIMENTAL,,"General cooking,Soup",functional,Wrong texture for a salad and does not blister like a pepper.
+mushroom,Dried mushrooms,VERIFIED,3 ounces dried mushrooms plus 1 1/2 cups water replaces 1 pound fresh mushrooms,"General cooking,Soup,Sauce",functional,"The texture is entirely different, so it is wrong where mushrooms should be a vegetable rather than a flavour."
+mushroom,Canned mushrooms,VERIFIED,"1 8-ounce can, drained, replaces 1 pound fresh mushrooms","General cooking,Soup",requires adjustment,"Much less mushroom per pound and no browning, so they will not caramelise."
+mushroom,"White, cremini or portobello",CONDITIONAL,"1 to 1 by weight, cut to the size the recipe asks for","General cooking,Soup,Frying",functional,The source gives no amount; portobello holds much more water than button mushrooms and can make a dish wet.
+mushroom,"Courgette, aubergine or bell pepper",CONDITIONAL,1 to 1 by weight,"General cooking,Frying",functional,"The source gives no amount, and these have none of the mushroom's savoury depth, so a mushroom-led dish tastes different."
+mushroom,"Dried porcini, rehydrated",EXPERIMENTAL,,"Sauce,Soup,General cooking",functional,Too strong to replace fresh mushrooms one for one in a light dish.
+mushroom,"Aubergine, diced",EXPERIMENTAL,,"General cooking,Sauce",requires adjustment,"Drinks oil and turns soft, so it will not give the same bite."
+mushroom,"Cooked lentils, drained",EXPERIMENTAL,,"Sauce,General cooking",direct,Not a mushroom substitute where mushrooms should show as pieces.
+corn,Frozen sweetcorn,CONDITIONAL,"1 cup frozen to 1 cup canned, drained","General cooking,Salad,Soup",functional,"Needs cooking, unlike canned corn, which is ready to eat."
+corn,"Canned corn, drained",EXPERIMENTAL,,"General cooking,Salad",functional,Soft and salty; not good where fresh crunch matters.
+corn,Peas,EXPERIMENTAL,,"General cooking,Soup",functional,Different flavour entirely; only sensible in mixed vegetable dishes.
+peas,Frozen peas for fresh,EXPERIMENTAL,,"General cooking,Soup",functional,Soggier if overcooked.
+peas,Edamame,EXPERIMENTAL,,"Salad,General cooking",functional,"Bigger and chewier, so the texture of the dish changes."
+peas,Broad beans,EXPERIMENTAL,,"General cooking,Salad",direct,Double-podding takes time and the colour dulls.
+cucumber,"Courgette, thinly sliced",EXPERIMENTAL,,Salad,functional,"Not a match raw in a sandwich, where it stays rigid."
+cucumber,"Celery, thinly sliced",EXPERIMENTAL,,Salad,functional,Strings and a stronger flavour.
+cucumber,"Radish, thinly sliced",EXPERIMENTAL,,Salad,direct,Too hot to replace cucumber in quantity.
+eggplant,Courgette,EXPERIMENTAL,,"General cooking,Sauce",requires adjustment,Releases water and will not give the same meaty body.
+eggplant,Portobello mushrooms,EXPERIMENTAL,,"General cooking,Sauce",functional,Different flavour and a firmer bite.
+eggplant,Butternut squash,EXPERIMENTAL,,"General cooking,Sauce",requires adjustment,Will not melt into a sauce the way aubergine does.
+okra,"Green beans, red peppers or mushrooms",CONDITIONAL,1 to 1 by weight,"General cooking,Frying",direct,"The source gives no amount, and none of them thickens a stew the way okra does."
+okra,Green beans,EXPERIMENTAL,,General cooking,direct,Loses the thickening entirely.
+okra,Courgette,EXPERIMENTAL,,"General cooking,Soup",functional,Thickens far less and turns soft.
+okra,Aubergine,EXPERIMENTAL,,General cooking,functional,"No thickening, and it absorbs much more oil."
+apple,Pear,EXPERIMENTAL,,"General cooking,Cake",functional,Breaks down faster than apple in a tart.
+apple,Quince,EXPERIMENTAL,,"General cooking,Cake",direct,Takes twice as long to soften and is very tart raw.
+apple,"Applesauce, unsweetened",EXPERIMENTAL,,"Cake,General cooking",direct,Makes cakes gummy if it replaces all the fat.
+orange,Orange juice and zest,VERIFIED,"1 medium orange gives 6 to 8 tablespoons of juice, 3/4 cup diced flesh and 2 to 3 tablespoons of grated rind","Baking,Sauce,Salad",direct,"Bottled juice has no zest and no aroma, so a recipe that wants orange flavour needs the rind as well."
+orange,Orange juice where a recipe wants lemon juice,CONDITIONAL,1 to 1 by volume,"Baking,Sauce,Salad dressing",requires adjustment,"The source lists orange juice as a substitute for lemon juice without an amount, and it is much less acidic, so it will not curdle milk or set a dressing the same way."
+orange,Mandarin or clementine,EXPERIMENTAL,,"General cooking,Drinks",functional,"Less acidic, so a dressing may need extra lemon."
+orange,Lemon plus a little sugar,EXPERIMENTAL,,"Sauce,Drinks",functional,Loses the orange aroma entirely; only workable in dressings and marinades.
+orange,Orange juice from a bottle,EXPERIMENTAL,,"Drinks,Sauce",functional,Pasteurised juice tastes dull next to fresh.
+strawberry,Raspberries,EXPERIMENTAL,,"Cake,Drinks",functional,Seeds change the texture; sieve for a smooth sauce.
+strawberry,Frozen strawberries,EXPERIMENTAL,,"Cake,Drinks,General cooking",partial,"Collapse when thawed; only for cooking, sauces or smoothies."
+strawberry,"Cherries, pitted and halved",EXPERIMENTAL,,"Cake,General cooking",functional,Firmer and less acidic; different colour.
+avocado,Hummus,EXPERIMENTAL,,"Salad,General cooking",functional,Not a substitute in salads or where avocado should be in pieces.
+avocado,"Greek yoghurt, thick",EXPERIMENTAL,,"Salad,Cake",requires adjustment,Contains dairy and will not hold slices.
+avocado,"Mayonnaise, for binding",EXPERIMENTAL,,Salad,partial,Very different flavour; only for sandwich fillings.
+lime,Lemon,VERIFIED,2 limes replace 1 lemon,"General cooking,Salad dressing,Baking",functional,"The source states the count, not the volume, so a recipe measured in tablespoons still needs tasting."
+lime,"White wine vinegar, for the juice",VERIFIED,1 to 2 teaspoons white wine vinegar replaces 1 tablespoon lime or lemon juice,"Salad dressing,Sauce",direct,"The source gives a range because vinegars differ in strength, and it loses the fresh citrus flavour entirely."
+lime,Lime juice from a bottle,EXPERIMENTAL,,"Drinks,Sauce",functional,"Tastes cooked and can be harsh; fine in a marinade, poor in a cocktail."
+lime,Rice vinegar plus zest,EXPERIMENTAL,,"Sauce,Salad",functional,Much less acidic and not a match in drinks.
+raisins,Sultanas or currants,EXPERIMENTAL,,"Cake,Cookies,General cooking",functional,Currants are much smaller and will disappear in a coarse dough.
+raisins,Chopped dates,EXPERIMENTAL,,"Cake,Cookies",functional,Much sweeter and heavier; changes the crumb.
+raisins,Dried cranberries,EXPERIMENTAL,,"Cake,Salad",functional,Tarter and tougher; not a match in baking where sweetness matters.
+dates,"Raisins, chopped",EXPERIMENTAL,,"Cake,Cookies",requires adjustment,Much less sweet and will not bind a mixture.
+dates,"Prunes, chopped",EXPERIMENTAL,,"Cake,General cooking",functional,Darker colour and a different flavour.
+dates,Date syrup,EXPERIMENTAL,,"Cake,Drinks",requires adjustment,"No chewy pieces, so it only works where dates were sweetening rather than texturing."
+mango,Peach or nectarine,EXPERIMENTAL,,"General cooking,Drinks",functional,Less aromatic and less acidic; the colour is paler.
+mango,Pineapple,EXPERIMENTAL,,"Drinks,Salad",functional,Much more acidic and fibrous.
+mango,Frozen mango,EXPERIMENTAL,,"Drinks,General cooking",functional,"Watery once thawed, so poor in a salad."
+parmesan,"Pecorino, asiago, grana padano or manchego",VERIFIED,Equal parts by weight: 1 ounce of any of these replaces 1 ounce of parmesan,"Sauce,General cooking,Salad",functional,"Pecorino is much saltier, so a dish seasoned with it needs less salt elsewhere."
+parmesan,Pecorino romano or grana padano,CONDITIONAL,1 to 1 by volume,"Sauce,General cooking",direct,"The source names these as the closest cheeses without giving an amount, and both are saltier than parmesan."
+parmesan,Pecorino Romano,EXPERIMENTAL,,"Pasta,Sauce",functional,Much more assertive; easy to overpower a delicate sauce.
+parmesan,Grana Padano,EXPERIMENTAL,,"Pasta,Soup",functional,"Less savoury depth, so a dish may taste flatter."
+parmesan,Nutritional yeast,EXPERIMENTAL,,"Pasta,Soup",requires adjustment,"No fat or stretch, so it will not work where Parmesan is the body of a dish."
+cheddar-cheese,"Colby, monterey jack or gouda",CONDITIONAL,1 to 1 by volume,"General cooking,Baking",functional,"The source names these as substitutes without giving an amount, and none of them has cheddar's sharpness unless the cheddar was young."
+cheddar-cheese,Gruyère or Comté,EXPERIMENTAL,,"General cooking,Sauce",functional,"Sweeter and less sharp, so a cheese sauce tastes rounder."
+cheddar-cheese,Red Leicester,EXPERIMENTAL,,General cooking,direct,"Paler and milder, so it disappears in a strongly flavoured dish."
+cheddar-cheese,Nutritional yeast with a little oil,EXPERIMENTAL,,Sauce,requires adjustment,"No melt, so it will not work for toasties or gratins."
+mozzarella,"Provolone, queso oaxaca or havarti",CONDITIONAL,1 to 1 by volume,"General cooking,Baking",direct,"The source names the cheeses without an amount, and provolone will read as a stronger cheese on a pizza."
+mozzarella,Provolone or monterey jack,CONDITIONAL,1 to 1 by volume,"General cooking,Baking",direct,"Named without an amount, and monterey jack browns faster than mozzarella under a grill."
+mozzarella,Low-moisture mozzarella for fresh,EXPERIMENTAL,,"Salad,General cooking",functional,Rubbery raw; only good melted.
+mozzarella,Provolone,EXPERIMENTAL,,"General cooking,Pasta",functional,More assertive flavour that can dominate a mild bake.
+mozzarella,Vegan mozzarella-style cheese,EXPERIMENTAL,,"General cooking,Pasta",direct,Texture is the weak point; it turns gluey if overheated.
+feta,"Goat cheese, queso blanco or mozzarella",VERIFIED,Equal parts by weight: 1 ounce replaces 1 ounce of feta,"Salad,Baking,General cooking",requires adjustment,"Feta is saltier than all three, so a dish made with them needs more salt, and mozzarella will not crumble."
+feta,Ricotta salata or queso fresco,CONDITIONAL,"1 to 1 by volume, crumbled","Salad,General cooking",functional,"The source gives no amount, and both are far less salty than feta, which changes the balance of a salad."
+feta,Halloumi,EXPERIMENTAL,,"General cooking,Salad",functional,Does not crumble the same way and softens when hot.
+feta,Ricotta salata,EXPERIMENTAL,,Salad,functional,"Less sharp, so a salad loses its edge."
+feta,"Firm tofu, crumbled and salted",EXPERIMENTAL,,Salad,functional,"No dairy fat or sharpness; a compromise, not a match."
+ricotta,Cottage cheese or mascarpone,CONDITIONAL,1 to 1 by volume,"Baking,General cooking",functional,"The source names them without an amount, and cottage cheese brings salt and whey that ricotta does not."
+ricotta,"Cottage cheese, drained and blended",EXPERIMENTAL,,"Cake,Pasta",direct,"Wetter and saltier, so reduce the salt in the recipe."
+ricotta,"Cream cheese, loosened",EXPERIMENTAL,,"Cake,General cooking",functional,Much higher in fat and it sets firmer.
+ricotta,"Silken tofu, blended",EXPERIMENTAL,,"Cake,Pasta",functional,"Wetter and sets softer; good in a vegan lasagne, poor in a cheesecake."
+evaporated-milk,Half and half,VERIFIED,"1 cup evaporated milk, undiluted, replaces 1 cup half and half","Sauce,Soup,Baking",requires adjustment,"It is about 8% fat against 12-16% in half and half, so a sauce is a little leaner."
+evaporated-milk,Whole milk,VERIFIED,1/2 cup evaporated milk plus 1/2 cup water replaces 1 cup whole milk,"Baking,Sauce,Drinks",functional,It is not a swap for cream: the fat is too low to whip or to enrich a sauce the way cream does.
+evaporated-milk,Light cream,VERIFIED,"1 cup evaporated milk, undiluted, replaces 1 cup light cream","Sauce,Soup",requires adjustment,"Lower in fat than light cream, so a sauce thickened with it is less silky."
+evaporated-milk,"Milk, with the liquid reduced",CONDITIONAL,1 cup evaporated to 1 cup milk plus 2 tbsp milk powder,"General cooking,Soup",functional,"Less of the cooked, caramel note."
+evaporated-milk,"Cream, diluted",EXPERIMENTAL,,"Soup,Cake",functional,Higher in fat and no caramel flavour.
+evaporated-milk,"Coconut milk, full fat",EXPERIMENTAL,,"General cooking,Soup",direct,"Not usable where dairy flavour is the point, such as a custard."
+condensed-milk,"Dry milk, sugar and water",VERIFIED,"1 cup plus 2 tablespoons dry milk, 1/2 cup warm water and 3/4 cup sugar makes 1 cup of sweetened condensed milk","Baking,Drinks",requires adjustment,"It has to be made ahead and used the same day, and it will not caramelise exactly like the canned product."
+condensed-milk,"Evaporated milk, sugar and butter",VERIFIED,"1/3 cup plus 2 tablespoons evaporated milk, 1 cup sugar and 3 tablespoons butter, heated until dissolved, makes 1 can (about 1 1/3 cups)","Baking,Drinks",functional,"It is thinner than the canned product while warm, so a no-bake filling may need longer in the fridge."
+condensed-milk,Evaporated milk plus sugar,EXPERIMENTAL,,"Cake,Drinks",functional,"Thinner, so a no-bake filling may not set."
+condensed-milk,Coconut condensed milk,EXPERIMENTAL,,"Cake,Drinks",requires adjustment,Coconut flavour is unavoidable; it will not work in a key lime pie.
+condensed-milk,Milk powder plus sugar and butter,EXPERIMENTAL,,Cake,functional,Grainy if the powder does not dissolve fully.
+powdered-milk,Skim milk,VERIFIED,1/3 cup instant nonfat dry milk plus 7/8 cup water makes 1 cup skim milk,"Baking,Drinks,Sauce",functional,"It reconstitutes to skim milk, so it is thinner than whole milk in a sauce."
+powdered-milk,"Liquid milk, with less water elsewhere",CONDITIONAL,1 part powder to 4 parts water by weight reconstitutes to milk,"Bread,Cake,Drinks",direct,Clumps if added straight to cold liquid; whisk it into the dry ingredients first.
+powdered-milk,Buttermilk powder,EXPERIMENTAL,,"Bread,Cake",requires adjustment,Adds tang that some recipes do not want.
+powdered-milk,Soy milk powder,EXPERIMENTAL,,"Bread,Drinks",direct,Beany flavour shows in delicate bakes.
+almond-flour,Ground almonds,EXPERIMENTAL,,"Cake,Cookies",direct,Coarser grind gives a heavier texture.
+almond-flour,Hazelnut flour,EXPERIMENTAL,,"Cake,Cookies",functional,The flavour dominates delicate bakes.
+almond-flour,Oat flour,EXPERIMENTAL,,"Cookies,Cake",functional,Absorbs more liquid and is not nut-free-friendly in the same way (check for gluten).
+coconut-flour,Almond flour plus extra liquid,EXPERIMENTAL,,"Cake,Cookies",functional,Ratios are awkward and the crumb changes; expect to test.
+coconut-flour,"Desiccated coconut, ground fine",EXPERIMENTAL,,"Cake,Cookies",functional,Coarser and absorbs less evenly.
+coconut-flour,Oat flour,EXPERIMENTAL,,"Cake,Cookies",partial,Completely different absorption; only for simple bakes.
+whole-wheat-flour,"All-purpose flour, half and half",VERIFIED,½ cup whole wheat plus ½ cup all-purpose flour replaces 1 cup all-purpose flour,"Bread,Cake,Cookies",functional,Bread made this way rises a little less; cakes are noticeably denser than with white flour.
+whole-wheat-flour,"All-purpose flour, all whole wheat",VERIFIED,1 cup minus 1 tablespoon whole wheat flour replaces 1 cup all-purpose flour,"Bread,Cake,Cookies",functional,All whole wheat makes a heavy cake; the source warns that specialty flours in yeast bread give reduced volume.
+whole-wheat-flour,"All-purpose flour, three quarters whole wheat",VERIFIED,3/4 cup whole wheat plus 1/4 cup all-purpose flour replaces 1 cup all-purpose flour,"Bread,Cake,Cookies",functional,Cakes made this way are denser and browner than with white flour.
+whole-wheat-flour,White whole wheat flour,EXPERIMENTAL,,"Bread,Cake",functional,Still absorbs more than white flour.
+whole-wheat-flour,Spelt flour,EXPERIMENTAL,,"Bread,Cake",functional,Weaker gluten; not a straight swap in a high-rising loaf.
+oat-flour,"Rolled oats, ground",EXPERIMENTAL,,"Bread,Cake,Cookies",functional,Coarser than commercial oat flour and absorbs a little more liquid.
+oat-flour,Whole wheat flour,EXPERIMENTAL,,"Bread,Cake",functional,"Contains gluten, so it is not a gluten-free swap."
+oat-flour,Spelt flour,EXPERIMENTAL,,"Bread,Cookies",functional,Contains gluten.
+semolina,"Durum flour, fine",EXPERIMENTAL,,"Pasta,Bread",functional,Finer texture; less of the crisp bite.
+semolina,Polenta or coarse cornmeal,EXPERIMENTAL,,General cooking,partial,"No gluten, so it cannot make pasta or bread."
+semolina,"All-purpose flour, for dusting",EXPERIMENTAL,,Bread,direct,Burns faster at high heat and does not give the same crunch.
+gluten-free-flour-blend,All-purpose flour,EXPERIMENTAL,,"Cake,Cookies,Bread",functional,"Contains gluten, so it defeats the purpose of the blend."
+gluten-free-flour-blend,Oat flour plus xanthan gum,EXPERIMENTAL,,"Cake,Cookies",requires adjustment,Gets gummy quickly; not for bread.
+gluten-free-flour-blend,Almond flour plus starch,EXPERIMENTAL,,"Cake,Cookies",requires adjustment,Very tender and crumbly; will not hold a layer cake.
+cocoa-powder,Unsweetened chocolate plus fat,VERIFIED,"3 tablespoons cocoa plus 1 tablespoon butter, margarine or oil replaces 1 ounce unsweetened chocolate","Cake,Cookies",functional,"Only works for unsweetened chocolate; it does not replace milk or dark chocolate, which contain sugar."
+cocoa-powder,Dutch-process cocoa for natural cocoa,EXPERIMENTAL,,"Cake,Cookies",functional,"Natural cocoa's acidity is what activates baking soda; swapping without adjusting can leave a flat, soapy cake."
+cocoa-powder,Carob powder,EXPERIMENTAL,,"Cake,Cookies",functional,"Tastes of carob, not chocolate; noticeable in a plain cake."
+dark-chocolate,Cocoa powder plus fat and sugar,VERIFIED,1 ounce unsweetened chocolate is replaced by 3 tablespoons cocoa plus 1 tablespoon fat,"Cake,Cookies",functional,"This ratio is written for unsweetened chocolate; using it for 70% chocolate needs the sugar added back, or the bake will be bitter."
+dark-chocolate,Unsweetened chocolate plus sugar,VERIFIED,1 ounce unsweetened chocolate plus 4 teaspoons sugar replaces 1 2/3 ounces semisweet chocolate,Baking,direct,"The sugar has to be counted against the recipe's total, or the bake comes out too sweet."
+dark-chocolate,"Semisweet chocolate chips, melted",VERIFIED,"2 ounces unsweetened chocolate, 2 tablespoons shortening and 1/2 cup sugar, melted, makes 2/3 cup, replacing a 6-ounce package of melted chips",Baking,functional,"The shortening makes it set softer, so it is wrong for a tempered coating."
+dark-chocolate,Milk chocolate,EXPERIMENTAL,,"Cookies,Drinks",requires adjustment,Much sweeter and it will not set as firmly in a ganache.
+dark-chocolate,Chocolate chips,EXPERIMENTAL,,"Cookies,Cake",direct,Stay whole in a melted application.
+vanilla-extract,Vanilla bean,VERIFIED,1/2 a vanilla bean replaces 1 tablespoon vanilla extract,"Baking,Drinks",functional,"A bean is far more expensive, and it needs time in liquid to give up its flavour."
+vanilla-extract,Vanilla bean paste,EXPERIMENTAL,,"Cake,Cookies,Drinks",functional,Costs far more and leaves specks in pale mixtures.
+vanilla-extract,Vanilla powder,EXPERIMENTAL,,"Cake,Cookies",functional,Does not dissolve in cold liquids.
+vanilla-extract,Bourbon or rum,EXPERIMENTAL,,"Cake,Drinks",direct,"Not the same aroma, and not alcohol-free."
+gelatin,Plain gelatin plus fruit juice,VERIFIED,1 tablespoon plain gelatin plus 2 cups fruit juice replaces a 3-ounce package of flavoured gelatin,Baking,requires adjustment,"You control the sugar, so it will not be as sweet as the boxed product, and some fresh fruits (pineapple, kiwi) stop gelatin setting."
+gelatin,Agar agar,EXPERIMENTAL,,General cooking,functional,Sets much firmer and weeps if frozen; the texture is short rather than silky.
+gelatin,Leaf gelatin for powdered,EXPERIMENTAL,,"General cooking,Cake",direct,Leaf strengths vary; check the packet.
+gelatin,"Pectin, for jam",EXPERIMENTAL,,General cooking,partial,Not a general substitute; it needs sugar and acid to set.
+coconut-sugar,Brown sugar,EXPERIMENTAL,,"Cake,Cookies",functional,Brown sugar is sweeter and darker in flavour.
+coconut-sugar,White sugar plus a little molasses,EXPERIMENTAL,,"Cake,Cookies,Drinks",direct,Loses the coconut sugar's faint caramel-sap note.
+coconut-sugar,Maple sugar,EXPERIMENTAL,,"Cake,Cookies",functional,Stronger flavour and more expensive.
+agave-syrup,Honey,EXPERIMENTAL,,"Cake,Drinks,Cookies",functional,Honey is more strongly flavoured and browns faster still.
+agave-syrup,Golden syrup,EXPERIMENTAL,,"Cake,Cookies",functional,Darker flavour and a different colour.
+agave-syrup,Maple syrup,EXPERIMENTAL,,"Cake,Drinks",functional,"Noticeably maple, and thinner so it can slacken a batter."
+corn-syrup,Sugar and water,VERIFIED,"1 cup granulated sugar plus 1/4 cup water replaces 1 cup corn syrup, and the recipe's other liquid is reduced by 1/4 cup","Baking,Sauce",functional,"It has no anti-crystallising agents, so it is wrong for candy and for a glossy pie glaze."
+corn-syrup,Honey,VERIFIED,1 cup honey replaces 1 cup corn syrup,Baking,functional,"Honey tastes of honey and it is sweeter, so it changes a neutral candy or glaze."
+corn-syrup,Golden syrup,EXPERIMENTAL,,"General cooking,Cake",direct,Adds a flavour that plain corn syrup does not.
+corn-syrup,Glucose syrup,EXPERIMENTAL,,General cooking,direct,Harder to find in shops.
+corn-syrup,Honey,EXPERIMENTAL,,"Cake,Cookies",requires adjustment,"Far sweeter and it browns faster, so it will not stop crystallisation the same way."
+jam,Marmalade,EXPERIMENTAL,,"Cake,General cooking",functional,The bitterness is not welcome in every bake.
+jam,Fruit compote,EXPERIMENTAL,,"Cake,General cooking",functional,"Wetter and less sweet, so it can make pastry soggy."
+jam,Fresh fruit plus sugar,EXPERIMENTAL,,Cake,requires adjustment,Will not hold its shape in a bake and adds water.
+sunflower-oil,Melted butter or margarine,VERIFIED,1/4 cup melted butter or margarine replaces 1/4 cup oil for sauteing,"General cooking,Frying",direct,"Butter burns at a lower temperature than refined sunflower oil, so it is wrong for deep frying or a very hot sear."
+sunflower-oil,Melted shortening or lard,VERIFIED,1 cup cooking oil replaces 1 cup melted shortening,"Baking,General cooking",requires adjustment,"Shortening carries air when creamed, so this works for melted fat only, not for creaming with sugar."
+sunflower-oil,Olive oil,CONDITIONAL,1 to 1 by volume,"General cooking,Salad dressing,Baking",direct,"Extra virgin olive oil tastes of itself, which is wrong in a neutral cake or a delicate mayonnaise."
+sunflower-oil,Rapeseed (canola) oil,EXPERIMENTAL,,"General cooking,Frying,Baking",direct,None worth noting beyond the usual difference between refined oils.
+sunflower-oil,Coconut oil,EXPERIMENTAL,,"Baking,Frying",functional,"Tastes of coconut, and it sets hard in the fridge, which changes a chilled dessert."
+sesame-oil,"Peanut oil, or neutral oil plus sesame seeds",VERIFIED,1 tablespoon peanut oil replaces 1 tablespoon toasted sesame oil; or 1 tablespoon neutral oil plus 1/4 teaspoon toasted sesame seeds,"General cooking,Marinade,Salad dressing",direct,"The source writes this for toasted sesame oil, so untoasted sesame oil is not covered, and neither swap gives the full aroma."
+sesame-oil,"Toasted sesame oil, halved",EXPERIMENTAL,,"General cooking,Marinade",functional,"Toasted oil turns bitter if it is heated hard, so keep it for the end of cooking."
+sesame-oil,Neutral oil plus a few drops of sesame oil,EXPERIMENTAL,,"General cooking,Salad dressing",functional,The aroma is thinner than real sesame oil and fades once heated.
+sesame-oil,Tahini thinned with oil,EXPERIMENTAL,,"Salad dressing,Sauce",direct,"Brings body and bitterness that sesame oil does not, so it only works in dressings and sauces."
+ghee,Butter,VERIFIED,7/8 cup oil or 1 cup margarine replaces 1 cup butter; for ghee use butter measure for measure,"General cooking,Baking",requires adjustment,"Butter cannot take the high heat ghee can, and it will not keep unrefrigerated."
+ghee,Clarified butter or samna,CONDITIONAL,1 to 1 by volume,"General cooking,Frying,Baking",functional,"Samna varies in how far it is cooked, so a strongly browned one tastes more of caramel."
+ghee,Neutral cooking oil,EXPERIMENTAL,,"General cooking,Frying",direct,"Loses the butter flavour entirely, which matters in a bake or a rice dish."
+ghee,Coconut oil,EXPERIMENTAL,,"General cooking,Baking",direct,"The flavour is not neutral, so it is wrong for a dish where ghee's nuttiness is the point."
+bread,Dry breadcrumbs made from it,VERIFIED,1/4 to 1/3 cup dry breadcrumbs replaces 1 slice of bread,"Baking,General cooking",partial,"Only for recipes that want crumbs, not for sandwiches or toast."
+bread,Rolled oats as a crumb substitute,VERIFIED,2/3 cup rolled oats replaces 1/4 cup dry breadcrumbs,"Baking,General cooking",direct,"Not a substitute for bread in a sandwich or a panzanella, where the bread itself is eaten."
+bread,Pita or flatbread,EXPERIMENTAL,,"General cooking,Stuffing",functional,Too thin to soak up a wet filling without going to mush.
+breadcrumbs,A slice of bread,VERIFIED,"1/4 to 1/3 cup dry breadcrumbs is replaced by 1 slice of toasted bread, crumbled","Baking,General cooking",functional,Fresh bread that is not toasted will bind wetly instead of coating crisply.
+breadcrumbs,Cracker crumbs,VERIFIED,1/4 cup cracker crumbs replaces 1/4 cup dry breadcrumbs,"Frying,Baking",functional,"Salted crackers can push a dish over on salt, and sweet crackers are wrong for a savoury crust."
+breadcrumbs,Rolled oats,VERIFIED,2/3 cup rolled oats replaces 1/4 cup dry breadcrumbs,"Baking,General cooking",requires adjustment,"Oats do not crisp into a crust the way crumbs do, so they are wrong for a breaded cutlet."
+breadcrumbs,Crushed cornflakes,EXPERIMENTAL,,Frying,direct,"Sweet and brittle, and they burn faster than breadcrumbs."
+oats,Rolled oats for dry breadcrumbs,VERIFIED,2/3 cup rolled oats replaces 1/4 cup dry breadcrumbs,"Baking,General cooking",requires adjustment,Oats will not crisp into a breaded crust.
+oats,"Rolled oats browned, for nuts",VERIFIED,1 cup browned rolled oats replaces 1 cup nuts in baked goods,Baking,partial,Only for baked goods; oats cannot stand in for nuts in a salad or a praline.
+oats,Quick-cooking oats for rolled oats,CONDITIONAL,1 to 1 by volume,"Baking,Breakfast",functional,In a bake they give a slightly finer crumb and less chew.
+oats,Steel-cut oats for rolled oats,EXPERIMENTAL,,Breakfast,direct,"Not a swap for baking, where steel-cut oats stay hard."
+quinoa,Bulgur or farro,CONDITIONAL,"1 to 1 by volume, cooked","General cooking,Salad",direct,"The source gives no amount, and both contain gluten, so neither works for anyone avoiding wheat."
+quinoa,Bulgur wheat,EXPERIMENTAL,,"General cooking,Salad",direct,"Contains gluten, so it is not a swap for anyone avoiding wheat."
+quinoa,Couscous,EXPERIMENTAL,,"General cooking,Salad",functional,"Wheat-based, and it turns stodgy if it is stirred while hot."
+quinoa,Rice,EXPERIMENTAL,,"General cooking,Salad",functional,Lower in protein and it does not clump and bind a patty the way quinoa does.
+quinoa,Cauliflower rice,EXPERIMENTAL,,"General cooking,Salad",requires adjustment,"Not a grain at all: it will not bind, and it goes watery in a salad."
+couscous,Bulgur wheat,EXPERIMENTAL,,"General cooking,Salad",direct,"Needs cooking, so it is not the five-minute swap couscous is."
+couscous,Quinoa,EXPERIMENTAL,,"General cooking,Salad",direct,Higher in protein but it does not absorb dressing the same way.
+couscous,"Rice, or orzo pasta",EXPERIMENTAL,,"General cooking,Salad",functional,"Neither gives the fine, sandy texture that defines a couscous dish."
+noodles,Spaghetti or other pasta,VERIFIED,"4 cups uncooked noodles replace 2 cups uncooked macaroni, or 2 cups spaghetti replaces 2 cups macaroni","General cooking,Soup",functional,"Pasta shapes hold sauce differently from thin noodles, and rice noodles are not covered by this at all."
+noodles,Rice noodles,CONDITIONAL,1 to 1 by dry weight,"Soup,Frying,Salad",functional,"They go mushy in a long simmer, so add them at the end."
+noodles,Courgette or carrot ribbons,EXPERIMENTAL,,"Salad,Frying",requires adjustment,"They release water and cannot be boiled, so they are for raw or quick-cooked dishes only."
+chickpeas,White beans or butter beans,EXPERIMENTAL,,"General cooking,Soup,Salad",functional,"They collapse faster than chickpeas, so a salad turns to mush if it is tossed hard."
+chickpeas,Lentils,EXPERIMENTAL,,"Soup,General cooking",requires adjustment,"They will not hold shape for a salad or roast, and they cannot be turned into hummus or falafel."
+chickpeas,Canned chickpeas for dried,EXPERIMENTAL,,"General cooking,Salad",functional,"Canned chickpeas are already salted and softer, so they need less cooking and less salt."
+chickpeas,Green peas,EXPERIMENTAL,,"General cooking,Salad",requires adjustment,"No bite and no binding power, so they will not hold a patty together."
+peanut-butter,"Cashew butter, tahini or sunflower seed butter",CONDITIONAL,1 to 1 by volume,"Baking,Sauce",functional,"The source names the three without an amount, and none of them tastes of peanut, so a satay or a peanut sauce will read as a different dish."
+peanut-butter,Almond or cashew butter,EXPERIMENTAL,,"Baking,Sauce",functional,"Costs more, and almond butter separates even more than peanut butter."
+peanut-butter,Tahini,EXPERIMENTAL,,"Sauce,General cooking",functional,"Bitter and savoury, so it is wrong in a sweet bake."
+peanut-butter,Sunflower seed butter,EXPERIMENTAL,,"Baking,Sauce",direct,"Can turn green in baking with soda, which looks alarming though it is harmless."
+beef,Beans or lentils for half the meat,VERIFIED,"Halve the beef and replace the other half with beans, lentils or vegetables","General cooking,Soup",partial,"Only for dishes where the meat is loose in a sauce, such as a chilli or a stew; a steak cannot be halved this way."
+beef,Ground turkey,CONDITIONAL,1 to 1 by weight as a leaner swap for ground beef,"General cooking,Frying",functional,"The source lists this as a straight healthier swap without giving an amount, and turkey dries out in a long braise where beef would not."
+beef,Lamb or goat,EXPERIMENTAL,,"General cooking,Soup",functional,"The flavour is much stronger and the fat is harder, so a quick-fried dish changes character."
+beef,"Mushrooms, for part of the mince",EXPERIMENTAL,,"General cooking,Sauce",functional,"No protein to speak of and no binding, so it is a bulking trick, not a substitute."
+chicken-stock,Bouillon cube dissolved in water,VERIFIED,1 bouillon cube dissolved in 1 cup of boiling water replaces 1 cup of stock,"Soup,Sauce",functional,"Cubes are heavily salted, and they carry no body, so a risotto made with them is less silky."
+chicken-stock,Powdered broth base,VERIFIED,1 teaspoon of powdered broth base or instant granules dissolved in 1 cup of water replaces 1 cup of stock,"Soup,Sauce",functional,"Very salty, so hold back on added salt, and it has no body."
+chicken-stock,Vegetable stock,EXPERIMENTAL,,"Soup,Sauce",functional,"Misses the chicken flavour and the gelatin body, so a sauce will be thinner."
+chicken-stock,Water plus a little butter or oil,EXPERIMENTAL,,"Soup,Sauce",functional,Loses all the savoury depth; only works in a dish that is already strongly flavoured.
+fish,"Haddock, striped bass or halibut for cod",VERIFIED,Equal parts by weight: 1 pound of any of these replaces 1 pound of cod,"General cooking,Frying,Baking",functional,"The source gives this for cod specifically, and firmness still varies with the cut, so a thin fillet overcooks quickly."
+fish,"Fluke, flounder or turbot for halibut; fresh tuna for swordfish",CONDITIONAL,1 to 1 by weight,"General cooking,Frying",functional,"The source gives no amount and no cooking times, and flounder will fall apart where halibut would hold."
+fish,Another white fish of similar firmness,EXPERIMENTAL,,"General cooking,Frying,Baking",direct,"Thin fillets cook in half the time of thick ones, so a straight swap can overcook dinner."
+fish,Firm tofu,EXPERIMENTAL,,"General cooking,Frying",functional,"No fish flavour at all, and it needs its own seasoning."
+fish,"Canned tuna or salmon, for a baked dish",EXPERIMENTAL,,"Baking,General cooking",partial,"Only for dishes where the fish is broken up, never for a fillet on a plate."
+tuna,Canned salmon or sardines,EXPERIMENTAL,,"Salad,General cooking",functional,"Much stronger flavour, which overwhelms a mild mayonnaise dressing."
+tuna,"Cooked chicken, shredded",EXPERIMENTAL,,"Salad,Baking",functional,"No fish flavour and no oil, so a tuna salad made with chicken needs more dressing."
+tuna,"Chickpeas, mashed, for texture in a sandwich filling",EXPERIMENTAL,,Salad,functional,"No protein match and a very different flavour; it is a vegetarian stand-in, not a copy."
+tempeh,Firm tofu,CONDITIONAL,"1 to 1 by weight, pressed","General cooking,Frying",requires adjustment,"The source lists tofu and tempeh as interchangeable plant proteins without an amount, and tofu will not hold a slice the way tempeh does."
+tempeh,"Chickpeas or white beans, for a crumble",EXPERIMENTAL,,"General cooking,Baking",requires adjustment,"No structure, so it will not slice or skewer."
+tempeh,Seitan or a firm meat substitute,EXPERIMENTAL,,"General cooking,Frying",direct,"Made of wheat gluten, so it is wrong for anyone avoiding gluten."
+cashews,Browned rolled oats,VERIFIED,1 cup browned rolled oats replaces 1 cup nuts in baked goods,Baking,partial,Only in baked goods: oats cannot make a cashew cream and cannot be eaten as a nut.
+cashews,Almonds,EXPERIMENTAL,,"Baking,General cooking",requires adjustment,Almonds leave a grainy texture in a sauce where cashews go silky.
+cashews,"Sunflower seeds, soaked",EXPERIMENTAL,,Sauce,functional,"Not a nut, but the cream is thinner and tastes faintly of seeds."
+peanuts,Browned rolled oats,VERIFIED,1 cup browned rolled oats replaces 1 cup nuts in baked goods,Baking,partial,"Only for baked goods, and no good where the peanuts are meant to be salted and crunchy on top."
+peanuts,Cashews or almonds,EXPERIMENTAL,,"Baking,General cooking",functional,"Costs several times more, and the flavour is milder than roasted peanut."
+peanuts,Sunflower seeds,EXPERIMENTAL,,"Baking,General cooking",requires adjustment,"No peanut taste, so it will not work in a satay or a peanut sauce."
+chia-seeds,"Ground flaxseed, as an egg replacer",VERIFIED,"1 tablespoon chia seed plus 3 tablespoons water replaces 1 whole egg, for binding",Baking,requires adjustment,"Binds but does not leaven or add richness, so it will not rescue a cake that relies on egg for rise."
+chia-seeds,"Ground flaxseed, as an egg replacer for moisture",VERIFIED,1 tablespoon chia plus 3 tablespoons water replaces 1 egg in a recipe that wants moisture,Baking,direct,"The same limit as above: no lift, no richness."
+chia-seeds,"Ground flaxseed, as a thickener",EXPERIMENTAL,,"General cooking,Breakfast",direct,"Flax goes rancid quickly once ground, so only use it fresh."
+sunflower-seeds,Pumpkin seeds,EXPERIMENTAL,,"Baking,Salad",functional,"Bigger and darker, so they look different on top of a loaf or a salad."
+sunflower-seeds,"Soaked and blended, as a cream",EXPERIMENTAL,,Sauce,functional,It separates on standing and tastes of seeds rather than nuts.
+sunflower-seeds,Chopped nuts,EXPERIMENTAL,,"Baking,Salad",requires adjustment,"Not for anyone avoiding nuts, and the flavour is much stronger."
+desiccated-coconut,"Fresh coconut, grated",VERIFIED,1 1/2 tablespoons fresh grated coconut replaces 1 tablespoon desiccated coconut,"Baking,General cooking",requires adjustment,"Fresh coconut is wet, so it changes the balance of a bake and it spoils in days."
+desiccated-coconut,Shredded coconut,CONDITIONAL,"1 to 1 by weight, blitzed finer",Baking,direct,"Measured by volume the swap goes badly wrong, which is why this one is conditional on weighing."
+desiccated-coconut,Ground almonds,EXPERIMENTAL,,Baking,requires adjustment,"Not for anyone avoiding nuts, and it will not give the chewy coconut texture."
+cumin,Caraway,EXPERIMENTAL,,"General cooking,Baking",functional,"Much more aggressive and slightly bitter, so it dominates a dish cumin would only warm."
+cumin,Ground coriander plus a pinch of chilli,EXPERIMENTAL,,"General cooking,Marinade",functional,"No earthy depth, so a chilli or a koshari will taste thinner."
+cumin,"Whole cumin seeds, toasted and ground",EXPERIMENTAL,,"General cooking,Marinade",direct,"You need a grinder, and the toast has to be watched or the seeds turn bitter."
+paprika,Ground annatto seeds,VERIFIED,1 tablespoon ground annatto seeds replaces 1 tablespoon paprika in a seasoning blend,"General cooking,Marinade",functional,"The source offers the swap inside a seasoning blend, and annatto colours more strongly than paprika, so a light hand is safer."
+paprika,Sweet paprika plus a pinch of cayenne,EXPERIMENTAL,,"General cooking,Marinade",direct,"Easy to overshoot, and cayenne has a raw taste if it is not cooked."
+paprika,"Smoked paprika, halved",EXPERIMENTAL,,"General cooking,Marinade",functional,Smoke is not a neutral flavour; it will read as a different dish.
+oregano,Fresh oregano,VERIFIED,1 teaspoon dried oregano replaces 1 tablespoon fresh oregano,"General cooking,Sauce",functional,"Fresh has a greener edge that dried loses, so it is not a swap for a raw salad or a garnish."
+oregano,Marjoram,EXPERIMENTAL,,"General cooking,Sauce",requires adjustment,"Marjoram is a milder relative of oregano, so it will not carry a dish that leans on oregano's bite."
+oregano,Dried thyme,EXPERIMENTAL,,"General cooking,Sauce",functional,Thyme is more resinous and does not give the pizza-and-tomato note oregano does.
+thyme,Fresh thyme,VERIFIED,1 teaspoon dried thyme replaces 1 tablespoon fresh thyme,"General cooking,Soup",functional,"Dried thyme can taste dusty in a raw dish, so keep it for cooking."
+thyme,Dried oregano,EXPERIMENTAL,,"General cooking,Soup",functional,Oregano's bitterness is wrong in a cream or a delicate stock.
+thyme,Herbes de Provence or a mixed dried herb blend,EXPERIMENTAL,,"General cooking,Marinade",functional,The blend's lavender or marjoram changes the dish's character.
+black-pepper,White pepper,VERIFIED,1 teaspoon white pepper replaces 1 teaspoon black pepper,"General cooking,Sauce",functional,"The flavour is different, and it is easy to overdo white pepper, which turns harsh."
+black-pepper,"Ground peppercorns, any colour",EXPERIMENTAL,,"General cooking,Marinade",direct,Pink peppercorns are not true pepper and can bother people with nut allergies.
+black-pepper,A pinch of cayenne,EXPERIMENTAL,,General cooking,requires adjustment,Heat without flavour: it will not season a dish the way pepper does.
+turmeric,Ground ginger plus a pinch of saffron or annatto,EXPERIMENTAL,,General cooking,functional,"The flavour is not the same at all: this is a colour trick, not a taste swap."
+turmeric,Curry powder,EXPERIMENTAL,,General cooking,functional,"Adds heat and other flavours, so it changes the dish rather than replacing one spice."
+turmeric,Ground annatto,EXPERIMENTAL,,General cooking,direct,Gives the colour but none of turmeric's earthy bitterness.
+mint,Dried mint,VERIFIED,1 tablespoon dried mint leaves replaces 1/4 cup fresh chopped mint,"General cooking,Salad",requires adjustment,Dried mint will not give the fresh bite a salad or a drink needs.
+mint,Dried spearmint or peppermint,VERIFIED,1 tablespoon dried spearmint or peppermint replaces 1/4 cup fresh chopped mint,"General cooking,Baking",functional,"Peppermint reads as toothpaste in a savoury dish, so spearmint is the safer of the two."
+mint,"Fresh basil, marjoram or rosemary",VERIFIED,1 tablespoon chopped fresh basil replaces 1 tablespoon chopped fresh mint; or 1/2 tablespoon of fresh marjoram or rosemary,"Salad,General cooking,Baking",direct,"The source gives these as fresh-for-fresh swaps only, and none of them is cooling, so a mint-led dish will taste of something else."
+mint,Fresh basil or parsley,EXPERIMENTAL,,"Salad,General cooking",functional,"No cooling menthol, so a dish built on mint tastes like a different dish."
+ginger,"Ground ginger, a cautious measure",CONDITIONAL,"Between 1/8 and 1/2 teaspoon of ground ginger replaces 1 tablespoon of fresh or candied ginger, depending on how much you want to taste it","Baking,General cooking",functional,"The two sources disagree by a factor of four: Colorado State University Extension gives 1/8 teaspoon per tablespoon, Cook Smarts gives 1/2 teaspoon. That is the difference between a background note an"
+ginger,"Fresh ginger, grated and squeezed",EXPERIMENTAL,,"Marinade,General cooking",direct,"Fibrous if it is not grated finely, and it browns quickly once cut."
+ginger,Galangal,EXPERIMENTAL,,"General cooking,Marinade",functional,"Much more pungent and it does not soften on cooking, so it is usually fished out."
+tomato-sauce,Tomato paste plus water,VERIFIED,3/4 cup tomato paste plus 1 cup water replaces 2 cups tomato sauce,"Sauce,Soup",functional,"It has less of the cooked, rounded flavour of a real sauce, so season it at the end."
+tomato-sauce,Tomato puree or passata,VERIFIED,1 cup tomato puree replaces 1 cup tomato sauce,"Sauce,Soup",functional,"It is thinner and less cooked, so a sauce that needs body will want longer on the heat."
+tomato-sauce,"Tomato paste plus water, small quantity",VERIFIED,1/2 cup tomato paste plus 1/2 cup water replaces 1 cup tomato sauce,"Sauce,General cooking",functional,Still thinner than the sauce it replaces; add a spoon of oil or a little starch if the dish needs body.
+tomato-sauce,"Canned chopped tomatoes, blended",EXPERIMENTAL,,"Sauce,Soup",functional,"Needs reducing, so it is not a straight swap in a quick dish."
+hot-sauce,Chilli powder or flakes plus vinegar,EXPERIMENTAL,,"General cooking,Sauce",functional,"Chilli powder carries cumin and garlic, so it flavours the dish as well as heating it."
+hot-sauce,"Fresh chilli, finely chopped",EXPERIMENTAL,,"General cooking,Marinade",direct,"No vinegar, so a dish that relied on hot sauce for tang will taste flat."
+hot-sauce,Harissa or chilli paste,EXPERIMENTAL,,"Marinade,Sauce",functional,"Carries cumin, coriander and garlic, so it changes the flavour, and it burns faster in a hot pan."
+worcestershire-sauce,Bottled steak sauce,VERIFIED,1 teaspoon steak sauce replaces 1 teaspoon Worcestershire sauce,"General cooking,Marinade",requires adjustment,"Sweeter and thicker, so it will not do the job in a clear broth or a drink."
+worcestershire-sauce,Soy sauce plus a little vinegar and sugar,EXPERIMENTAL,,"General cooking,Marinade",functional,"Much saltier, and it lacks the tamarind and anchovy depth."
+worcestershire-sauce,Balsamic vinegar,EXPERIMENTAL,,"Marinade,Sauce",functional,"Sweeter and lacks the savoury base, so it is wrong in a cheese sauce or a drink."
+balsamic-vinegar,Red wine vinegar plus a pinch of sugar,EXPERIMENTAL,,"Salad dressing,Marinade",functional,"Lacks the aged sweetness, so a drizzle over tomatoes will taste harsh."
+balsamic-vinegar,Lemon juice or cider vinegar,EXPERIMENTAL,,"Salad dressing,Marinade",requires adjustment,"No dark colour and no sweetness, so a glaze will not caramelise the same way."
+balsamic-vinegar,Pomegranate molasses thinned,EXPERIMENTAL,,"Marinade,Sauce",functional,"Much more sour and fruity, and it darkens a dish quickly."
+apple-cider-vinegar,Lemon juice,VERIFIED,2 teaspoons lemon juice replaces 1 teaspoon vinegar,"Baking,Salad dressing",functional,"Lemon brings its own flavour, so it is wrong where the vinegar should be neutral, and it is more expensive by volume."
+apple-cider-vinegar,White wine vinegar or rice wine vinegar,CONDITIONAL,1 to 1 by volume,"Salad dressing,Marinade,Sauce",direct,"The source lists cider vinegar as the substitute for rice wine vinegar, so the direction is the reverse of this page, and it gives no amount."
+apple-cider-vinegar,White or wine vinegar,EXPERIMENTAL,,"Salad dressing,Marinade,Baking",functional,"Harsher and less round, so a dressing tastes thinner."
+apple-cider-vinegar,Lime juice,EXPERIMENTAL,,"Marinade,Salad dressing",requires adjustment,"The aroma is unmistakably lime, which will not suit a pickle or a chutney."
+tahini,Nut butter plus toasted sesame oil,VERIFIED,"1 cup nut butter (almond, peanut or cashew) plus 1 teaspoon toasted sesame oil replaces 1 cup tahini","Sauce,Salad dressing",functional,"Peanut butter will seize into lumps with water and tastes of peanut, so the sauce reads differently."
+tahini,"Peanut butter, thinned",EXPERIMENTAL,,"Sauce,Salad dressing",functional,"Peanut butter seizes into lumps when water is added, so it needs patient thinning, and the flavour is not sesame."
+tahini,Sunflower seed butter,EXPERIMENTAL,,"Sauce,Salad dressing",functional,"Not bitter enough for hummus, which needs tahini's edge."
+tahini,Ground sesame seeds plus oil,EXPERIMENTAL,,Sauce,requires adjustment,Homemade tahini is never as smooth as the bought kind and it separates faster.
+miso,Tomato paste plus soy sauce,VERIFIED,1 tablespoon tomato paste plus 1 teaspoon soy sauce replaces 1 tablespoon miso,"Soup,Sauce,Marinade",functional,"It is much sweeter and saltier at once, and it darkens a pale soup, so it is not a match for a light miso broth."
+miso,Anchovy paste plus tahini,CONDITIONAL,4 teaspoons anchovy paste plus 2 teaspoons tahini replaces 1 tablespoon miso,"Soup,Sauce",direct,"Not vegetarian, and the fish flavour is unmistakable, so it only suits a dish that already tastes of the sea."
+miso,Soy sauce,EXPERIMENTAL,,"Soup,Marinade,Sauce",functional,No fermented depth and no body; a miso soup made with soy sauce tastes of salt and water.
+miso,Tahini plus soy sauce,EXPERIMENTAL,,"Soup,Sauce",requires adjustment,The sesame flavour is unmistakable and it will not dissolve clear in a broth.
+miso,Fermented bean paste or doenjang,EXPERIMENTAL,,"Soup,Marinade",direct,"Much stronger, so it can overpower a delicate soup."
+pesto,"Green herb paste: basil, parsley, garlic and oil",EXPERIMENTAL,,Sauce,functional,Missing the nuts and cheese means less body and less savoury depth.
+pesto,Tahini and lemon sauce,EXPERIMENTAL,,Sauce,functional,"No basil and no cheese, so it reads as a different sauce entirely."
+pesto,Chopped sun-dried tomatoes and olive oil,EXPERIMENTAL,,"Sauce,General cooking",functional,"Much sweeter and red, with none of the herbal freshness."
+fish-sauce,Worcestershire sauce,VERIFIED,1 tablespoon Worcestershire sauce replaces 1 tablespoon fish sauce,"General cooking,Marinade,Sauce",requires adjustment,"It is sweet and thin, so it will not season a dish the way fish sauce does, and it is not vegetarian."
+fish-sauce,"Soy sauce, or soy sauce and lime",VERIFIED,1 tablespoon soy sauce replaces 1 tablespoon fish sauce; or 2 teaspoons soy sauce plus 1 teaspoon lime juice,"General cooking,Marinade,Sauce",direct,"Soy sauce is saltier than most fish sauce, so hold back on other salt."
+fish-sauce,Soy sauce,EXPERIMENTAL,,"General cooking,Marinade",functional,"No fermented fish depth, so a Thai or Vietnamese dish tastes flatter."
+fish-sauce,Salt plus lime juice,EXPERIMENTAL,,"General cooking,Marinade",direct,Loses all the savoury depth; it seasons but does not build flavour.

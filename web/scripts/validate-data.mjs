@@ -109,6 +109,15 @@ report('swap: diet tag outside the vocabulary', 'MEDIUM', false, dietOutsideVoca
 report('swap: Nut-free on a substitute that contains a nut', 'HIGH', true, nutFreeWithNut);
 report('swap: Gluten-free on a soy-sauce substitute', 'HIGH', true, glutenFreeWithSoySauce);
 report('swap: Nut-free on a sesame or tahini substitute', 'MEDIUM', false, nutFreeWithSesame);
+report('swap: no fit class', 'MEDIUM', true,
+	ingredients.flatMap(i => (i.swaps ?? []).filter(s => !s.kind).map(s => `${i.slug}: ${s.name}`)));
+// A page about a sesame ingredient that carries Nut-free advice has to say that
+// sesame itself is a declared major allergen, or the tag reads as safety advice.
+report('swap: Nut-free on a sesame ingredient without naming the allergen', 'HIGH', true,
+	ingredients.flatMap(i => (i.swaps ?? [])
+		.filter(s => SESAME.test(i.slug) && (s.diets ?? []).includes('Nut-free'))
+		.filter(s => !(/sesame/i.test(s.limitation) && /allergen/i.test(s.limitation)))
+		.map(s => `${i.slug}: ${s.name}`)));
 report('swap: same substitute twice on one page', 'MEDIUM', false, duplicateSwapName);
 report('photo: missing licence URL', 'LOW', false, photoNoLicenseUrl);
 report('photo: placeholder or editorial alt text', 'MEDIUM', false, placeholderAlt);
@@ -129,6 +138,19 @@ report('meal: no difficulty', 'MEDIUM', false, meals.filter(m => !m.difficulty).
 report('meal: difficulty outside Easy/Medium/Hard', 'MEDIUM', false, meals.filter(m => m.difficulty && !['Easy', 'Medium', 'Hard'].includes(m.difficulty)).map(m => `${m.slug}: ${m.difficulty}`));
 report('meal: no allergen note', 'HIGH', true, meals.filter(m => !m.recipeNotes?.allergens).map(m => m.slug));
 report('meal: no storage note', 'MEDIUM', false, meals.filter(m => !m.recipeNotes?.storage).map(m => m.slug));
+// The allergen lines were derived from the ingredient lists, and a derivation
+// that can say "a sandwich has no wheat" is a draft on every row. These two
+// checks catch the dangerous direction: an allergen in the list that the line
+// does not mention at all.
+const FISH_WORDS = /\b(fish|salmon|cod|tuna|prawn|shrimp|anchov|sardine|mackerel|trout|barramundi|snapper|haddock|halibut|oyster|mussel|clam|squid|fish sauce|worcestershire)\b/i;
+const WHEAT_WORDS = /\b(flour|bread|breadcrumb|panko|bun|roll|brioche|challah|pasta|noodle|spaghetti|macaroni|tortilla|pastry|pie crust|puff pastry|filo|phyllo|couscous|cracker|semolina|wheat|barley|rye)\b/i;
+const mentions = (note, pattern) => pattern.test(note ?? '');
+report('meal: allergen line omits a fish or shellfish ingredient', 'HIGH', true,
+	meals.filter(m => FISH_WORDS.test((m.recipeIngredients ?? []).map(r => r.name).join(' ')))
+		.filter(m => !mentions(m.recipeNotes?.allergens, /fish|shellfish/i)).map(m => m.slug));
+report('meal: allergen line omits a wheat ingredient', 'HIGH', true,
+	meals.filter(m => WHEAT_WORDS.test((m.recipeIngredients ?? []).map(r => r.name).join(' ')))
+		.filter(m => !mentions(m.recipeNotes?.allergens, /wheat|gluten/i)).map(m => m.slug));
 report('meal: core ingredient slug does not resolve', 'HIGH', true,
 	meals.flatMap(m => (m.coreIngredients ?? []).filter(c => c.slug && !ingredientSlugs.has(c.slug)).map(c => `${m.slug}: ${c.name} → /ingredients/${c.slug}`)));
 report('meal: core ingredient role outside the Role type', 'MEDIUM', false,
@@ -174,11 +196,17 @@ for (const m of meals) {
 		// Compare with the page for the ingredient being swapped, not every page
 		// that happens to offer the same substitute: those are different claims.
 		const owner = slugOf(s.ingredient);
-		const key = `${owner}|${s.substitute.toLowerCase()}`;
-		const ingSwap = ingredientSwap.get(key);
-		if (!ingSwap) continue;
-		if (rank[s.status] > rank[ingSwap.status]) {
-			contradictions.push(`${m.slug}: ${s.ingredient} → ${s.substitute} is ${s.status} on the recipe, ${ingSwap.status} on /ingredients/${owner}`);
+		// A row that names two options ("Provolone or vegan cheese") makes a claim
+		// about each of them, so each one has to be checked, not the whole string.
+		const options = [s.substitute, ...s.substitute.split(/\s+or\s+/i)];
+		for (const option of options) {
+			for (const candidate of [option, option.split(/\s\+\s/)[0]]) {
+				const ingSwap = ingredientSwap.get(`${owner}|${candidate.toLowerCase().trim()}`);
+				if (!ingSwap) continue;
+				if (rank[s.status] > rank[ingSwap.status]) {
+					contradictions.push(`${m.slug}: ${s.ingredient} → ${candidate.trim()} is ${s.status} on the recipe, ${ingSwap.status} on /ingredients/${owner}`);
+				}
+			}
 		}
 	}
 }

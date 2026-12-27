@@ -1,6 +1,7 @@
 export type Region = 'US' | 'UK' | 'AU';
 import { batchIngredients } from './ingredients-batch';
 import { swapAdditions } from './ingredients-additions';
+import { ingredientSwapKinds } from './ingredient-swap-kinds';
 export const images = {
  hero: 'https://images.hostinger.com/e60e798c-7d07-45e3-8bae-7f8eabab9a69/4c86abf3-6725-432b-b28c-6a352ea59ebb.png',
  eggs: 'https://images.hostinger.com/e60e798c-7d07-45e3-8bae-7f8eabab9a69/e174fb1e-7da4-40a0-b890-5ebfe356c6d7.png',
@@ -32,6 +33,7 @@ const checked = (name: string, ratio: string, portion: string, contexts: string[
 const atk = { name: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/how-tos/5919-evaporated-milk-as-milk-substitution' };
 const usda = { name: 'USDA Food and Nutrition Service', url: 'https://fns-prod.azureedge.us/sites/default/files/resource-files/MilkNonfatDry2020.pdf' };
 const oliveOil = { name: 'North American Olive Oil Association', url: 'https://www.aboutoliveoil.org/butter-to-olive-oil-conversion-chart' };
+const colorado = { name: 'Colorado State University Extension', url: 'https://extension.colostate.edu/resource/ingredient-substitutions/' };
 const verified = (name: string, ratio: string, portion: string, contexts: string[], flavor: string, texture: string, instructions: string, limitation: string, labels: string[] = [], amounts?: Swap['amounts'], src: typeof source = source): Swap => ({ name, status: 'VERIFIED', ratio, portion, contexts, flavor, texture, instructions, limitation, diets: labels, source: src, amounts });
 const conditional = (name: string, ratio: string, portion: string, contexts: string[], flavor: string, texture: string, instructions: string, limitation: string, labels: string[] = [], amounts?: Swap['amounts'], src?: typeof source): Swap => ({ name, status: 'CONDITIONAL', ratio, portion, contexts, flavor, texture, instructions, limitation, diets: labels, source: src, amounts });
 const plant = ['Vegan', 'Vegetarian', 'Dairy-free', 'Egg-free'];
@@ -109,7 +111,7 @@ export const ingredients: Ingredient[] = [
  base('Vinegar','Sauces & Condiments','A sour liquid whose acidity and aroma vary by product.', ['Acidity','Flavor'], ['Salad','Sauce'], [trial('Lemon juice',['Salad','Sauce'],'Citrus rather than fermented notes.','Similar liquid body.','Add gradually to taste in a fresh dressing.','Never change a tested canning or preservation recipe’s acid.',plant)],['white vinegar','apple cider vinegar']),
  base('Mayonnaise','Sauces & Condiments','An emulsified dressing that adds fat and body.', ['Emulsification','Body'], ['Salad'], [checked('Plain yogurt','Equal volume: 1 US cup yogurt for 1 US cup mayonnaise','1 US cup mayonnaise',['Salad'],'Tangier and less rich.','Thinner; may release water.','Use for all or part of mayonnaise in salads or salad dressings.','Source supports salads and dressings, not baking or a heated emulsion.',['Vegetarian'],[{name:'Plain yogurt',value:240,unit:'ml'}])]),
  base('Mustard powder','Sauces & Condiments','A concentrated dry seasoning that gains pungency when hydrated.', ['Flavor'], ['Sauce'], [checked('Prepared mustard','1 US tablespoon for 1 US teaspoon dry mustard','1 US teaspoon mustard powder',['Sauce'],'Adds vinegar and salt from the prepared product.','Adds liquid rather than dry powder.','Stir into a cooked mixture and account for extra liquid.','Only source-supported for cooked mixtures; brands vary.',plant,[{name:'Prepared mustard',value:15,unit:'ml'}])],['dry mustard']),
- base('Ketchup','Sauces & Condiments','A sweet, acidic tomato condiment used for seasoning.', ['Flavor','Sweetness','Acidity'], ['Sauce'], [checked('Tomato sauce + sugar + vinegar','1 US cup tomato sauce + ½ US cup sugar + 2 US tablespoons vinegar','1 US cup ketchup',['Sauce'],'Less seasoned than commercial ketchup.','Consistency may differ.','Mix the ingredients and use in cooked dishes.','Source supports cooking, not an identical bottled condiment or preservation recipe.', ['Vegetarian','Dairy-free','Egg-free'],[{name:'Tomato sauce',value:240,unit:'ml'},{name:'Sugar',value:120,unit:'ml'},{name:'Vinegar',value:30,unit:'ml'}])]),
+ base('Ketchup','Sauces & Condiments','A sweet, acidic tomato condiment used for seasoning.', ['Flavor','Sweetness','Acidity'], ['Sauce'], [verified('Tomato sauce + sugar + vinegar','1 US cup tomato sauce + ½ US cup sugar + 2 US tablespoons vinegar','1 US cup ketchup',['Sauce'],'Less seasoned than commercial ketchup.','Consistency may differ.','Mix the ingredients and use in cooked dishes.','Source supports cooking, not an identical bottled condiment or preservation recipe.', ['Vegetarian','Dairy-free','Egg-free'],[{name:'Tomato sauce',value:240,unit:'ml'},{name:'Sugar',value:120,unit:'ml'},{name:'Vinegar',value:30,unit:'ml'}], colorado)]),
 ];
 export function ingredientName(i: Ingredient, region: Region) { return i.regional?.[region] || i.name; }
 /** Letters and digits only, lower case, so accents and punctuation stop mattering. */
@@ -196,6 +198,15 @@ for (const addition of swapAdditions) {
 		// The instruction has been carried out; it does not belong in the payload.
 		delete swap.replaces;
 		target.swaps.push(swap);
+	}
+}
+
+// The fit class comes from the reviewer's first pass, keyed by page and
+// substitute. A page swap with no class stays unlabelled rather than guessing.
+for (const ingredient of ingredients) {
+	for (const swap of ingredient.swaps) {
+		const kind = ingredientSwapKinds[`${ingredient.slug}|${swap.name}`];
+		if (kind) swap.kind = kind;
 	}
 }
 
