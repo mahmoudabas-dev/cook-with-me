@@ -24,7 +24,7 @@ const server = await createServer({
 const load = async (path) => server.ssrLoadModule(path);
 
 const {
-	ingredients, categories, contexts, diets: dietVocabulary,
+	ingredients, categories, contexts, diets: dietVocabulary, functions: functionVocabulary,
 } = await load('/src/data/ingredients.ts');
 const { meals, mealCategories } = await load('/src/data/meals.ts');
 const { mealSteps } = await load('/src/data/meal-steps.ts');
@@ -55,6 +55,8 @@ report('ingredient: name or alias used twice', 'MEDIUM', false, dup(allNames));
 report('ingredient: missing description', 'MEDIUM', true, ingredients.filter(i => !i.description || i.description.length < 40).map(i => i.slug));
 report('ingredient: missing category', 'HIGH', true, ingredients.filter(i => !categories.includes(i.category)).map(i => `${i.slug}: ${i.category}`));
 report('ingredient: missing functions', 'MEDIUM', false, ingredients.filter(i => !i.functions?.length).map(i => i.slug));
+report('ingredient: function outside the fixed vocabulary', 'MEDIUM', true,
+	ingredients.flatMap(i => (i.functions ?? []).filter(f => !functionVocabulary.includes(f)).map(f => `${i.slug}: ${f}`)));
 report('ingredient: no swaps', 'LOW', false, ingredients.filter(i => !i.swaps?.length).map(i => i.slug));
 
 const badContexts = [];
@@ -109,7 +111,11 @@ report('swap: EXPERIMENTAL that prints a ratio', 'MEDIUM', false, experimentalWi
 report('swap: diet tag outside the vocabulary', 'MEDIUM', false, dietOutsideVocabulary);
 report('swap: Nut-free on a substitute that contains a nut', 'HIGH', true, nutFreeWithNut);
 report('swap: Gluten-free on a soy-sauce substitute', 'HIGH', true, glutenFreeWithSoySauce);
-report('swap: Nut-free on a sesame or tahini substitute', 'MEDIUM', false, nutFreeWithSesame);
+// Decided, not outstanding: sesame is not a tree nut, so Nut-free is literally true on a
+// tahini or sesame substitute, and pulling the tag would hide those rows from someone
+// with a nut allergy who is fine with sesame. The cards name sesame as a declared
+// allergen instead, which is the safety information that matters here.
+report('swap: Nut-free on a sesame or tahini substitute (correct: sesame is not a tree nut, and the card names it as an allergen)', 'INFO', false, nutFreeWithSesame);
 report('swap: no fit class', 'MEDIUM', true,
 	ingredients.flatMap(i => (i.swaps ?? []).filter(s => !s.kind).map(s => `${i.slug}: ${s.name}`)));
 // The classes the audit decided explicitly. A later generator run must not
@@ -153,12 +159,12 @@ const plantFat = (text, word) => new RegExp(`(coconut|almond|soy|soya|oat|rice|c
 const ALLERGEN_FAMILIES = [
 	{
 		name: 'wheat',
-		inList: (s) => /\b(flour|bread|breadcrumb|panko|bun|roll|brioche|challah|pasta|noodle|spaghetti|macaroni|tortilla|pastry|pie crust|puff pastry|filo|phyllo|couscous|cracker|semolina|wheat|barley|rye)\b/i.test(s),
+		inList: (s) => /\b(flour|bread|breadcrumbs?|panko|buns?|rolls?|brioche|challah|pasta|noodles?|spaghetti|macaroni|fettuccine|tagliatelle|tortilla|pastry|pie crust|puff pastry|filo|phyllo|couscous|crackers?|graham|semolina|wheat|barley|rye|muffins?|biscuits?|ladyfingers|savoiardi|soy sauce)\b/i.test(s),
 		inLine: (s) => /wheat|gluten/i.test(s),
 	},
 	{
 		name: 'dairy',
-		inList: (s) => /\b(milk|buttermilk|cheese|cheddar|mozzarella|parmesan|pecorino|gruy[eè]re|feta|ricotta|mascarpone|yogurt|yoghurt|ghee|half and half|sour cream)\b/i.test(s)
+		inList: (s) => /\b(milk|buttermilk|cheese|cheddar|mozzarella|parmesan|parmigiano|pecorino|romano|gruy[eè]re|feta|ricotta|mascarpone|yogurt|yoghurt|ghee|half[- ]and[- ]half|sour cream|cr[eè]me fra[iî]che)\b/i.test(s)
 			|| (/\bcream\b/i.test(s) && !/coconut cream|cream of tartar/i.test(s))
 			|| (/\bbutter\b/i.test(s) && !plantFat(s, 'butter')),
 		inLine: (s) => /dairy|milk|butter|cheese|cream|yog/i.test(s),
@@ -171,7 +177,7 @@ const ALLERGEN_FAMILIES = [
 	{
 		name: 'fish',
 		inList: (s) => /\b(fish|salmon|cod|tuna|anchov\w*|sardine|mackerel|trout|barramundi|snapper|haddock|halibut|sea bass|monkfish|worcestershire|fish sauce|dashi)\b/i.test(s),
-		inLine: (s) => /fish|shellfish|salmon|cod|tuna|anchov|sardine|mackerel|trout|barramundi|snapper|haddock|halibut/i.test(s),
+		inLine: (s) => /\b(fish|salmon|cod|tuna|anchov\w*|sardine|mackerel|trout|barramundi|snapper|haddock|halibut)\b/i.test(s),
 	},
 	{
 		name: 'shellfish',
@@ -180,7 +186,7 @@ const ALLERGEN_FAMILIES = [
 	},
 	{
 		name: 'tree nuts',
-		inList: (s) => /\b(almond|cashew|walnut|pecan|pistachio|hazelnut|macadamia|brazil nut|pine nut|praline|marzipan)\b/i.test(s),
+		inList: (s) => /\b(almonds?|cashews?|walnuts?|pecans?|pistachios?|hazelnuts?|macadamias?|brazil nuts?|pine nuts?|praline|marzipan|nuts)\b/i.test(s),
 		inLine: (s) => /tree nut|almond|cashew|walnut|pecan|pistachio|hazelnut|macadamia|brazil nut|pine nut/i.test(s),
 	},
 	{
@@ -266,14 +272,14 @@ const wrongConversion = [];
 for (const m of meals) {
 	const text = [m.recipeNotes?.storage, m.recipeNotes?.mistakes, ...(mealSteps[m.slug] ?? [])].filter(Boolean).join(' ');
 	const paired = new Set();
-	for (const match of text.matchAll(/(\d{2,3})\s*°?\s*([FC])\s*\(\s*(\d{2,3})\s*°?\s*([FC])\s*\)/g)) {
+	for (const match of text.matchAll(/(\d{2,3}(?:\.\d)?)\s*°?\s*([FC])\s*\(\s*(\d{2,3}(?:\.\d)?)\s*°?\s*([FC])\s*\)/g)) {
 		const [a, aUnit, b, bUnit] = [Number(match[1]), match[2], Number(match[3]), match[4]];
 		paired.add(`${match[1]}${aUnit}`).add(`${match[3]}${bUnit}`);
 		const [f, c] = aUnit === 'F' ? [a, b] : [b, a];
 		if (aUnit === bUnit) wrongConversion.push(`${m.slug}: ${a}${aUnit} paired with ${b}${bUnit}`);
 		else if (Math.abs((f - 32) * 5 / 9 - c) > 6) wrongConversion.push(`${m.slug}: ${f}F paired with ${c}C (should be ${Math.round((f - 32) * 5 / 9)}C)`);
 	}
-	for (const match of text.matchAll(/(\d{2,3})\s*°?\s*([FC])\b/g)) {
+	for (const match of text.matchAll(/(\d{2,3}(?:\.\d)?)\s*°?\s*([FC])\b/g)) {
 		const key = `${match[1]}${match[2]}`;
 		if (!paired.has(key)) loneTemps.push(`${m.slug}: ${key} without the other scale`);
 	}

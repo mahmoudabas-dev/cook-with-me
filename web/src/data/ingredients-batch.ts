@@ -19,7 +19,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Vegetables',
 		description: 'Potatoes are the starchy backbone of a lot of everyday cooking: they thicken, they bulk, and they carry fat and salt. The important split is waxy against floury. Waxy potatoes (new potatoes, red ones) hold their shape for salads and roasting; floury ones (russet, King Edward) break down into mash, chips and thickening.',
-		functions: ['Structure', 'Thickening', 'Moisture'],
+		functions: ['Structure','Thickening','Moisture'],
 		uses: ['General cooking', 'Soup', 'Salad', 'Frying'],
 		swaps: [
 		{ name: 'Sweet potato', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Soup'], flavor: 'Sweeter and faintly earthy.', texture: 'Softer and wetter than a floury potato; holds shape less well when boiled.', instructions: 'Use the same weight, about 1 to 1. Roast or mash rather than boil for a salad, and expect a wetter mash: drain well and add less liquid.', limitation: 'Not a match for chips or crisps, where the sugars brown too fast.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -34,7 +34,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Vegetables',
 		description: 'Sweet potatoes are moist, sweet and rich in beta-carotene, and they behave quite differently from a white potato: they soften faster, caramelise sooner and mash wetter.',
-		functions: ['Structure', 'Sweetness', 'Moisture'],
+		functions: ['Structure','Sweetness','Moisture'],
 		uses: ['General cooking', 'Soup', 'Frying'],
 		swaps: [
 		{ name: 'Butternut squash', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Soup'], flavor: 'Milder and less sweet.', texture: 'Similar when roasted; softer when boiled.', instructions: 'Swap by weight, about 1 to 1, and roast rather than boil to keep the texture.', limitation: 'Less sweet and less orange, so the colour and flavour of the dish change.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -48,7 +48,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Vegetables',
 		description: 'Tomatoes bring acidity, sweetness and glutamates at once, which is why they carry so many dishes. Fresh tomatoes vary hugely in water content, so a recipe written for ripe summer tomatoes will be watery with pale ones.',
-		functions: ['Acidity', 'Umami', 'Moisture', 'Color'],
+		functions: ['Acidity','Savory umami','Moisture','Colour'],
 		uses: ['General cooking', 'Soup', 'Sauce', 'Salad'],
 		swaps: [
 		{ name: 'Canned chopped tomatoes', status: 'CONDITIONAL', ratio: '1 cup canned to 1¼ cups fresh, chopped and drained', portion: '1 cup fresh chopped tomato', contexts: ['Soup', 'Sauce', 'General cooking'], flavor: 'Cooked and slightly more concentrated.', texture: 'Softer, with no fresh bite.', instructions: 'Use about 1 cup of canned for every 1¼ cups of fresh chopped tomato, and simmer a little longer to drive off the extra liquid.', limitation: 'Only for cooked dishes; canned tomato is already broken down and will not work raw in a salad.', diets: [] },
@@ -65,7 +65,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Vegetables',
 		description: 'Tomato paste is tomatoes cooked down to a tenth of their water: dense, sweet, deeply savoury and slightly bitter at the edges. A tablespoon does the work of several tomatoes in a braise.',
-		functions: ['Umami', 'Color', 'Thickening', 'Acidity'],
+		functions: ['Savory umami','Colour','Thickening','Acidity'],
 		uses: ['Sauce', 'Soup', 'General cooking'],
 		swaps: [
 		{ name: 'Tomato puree reduced', status: 'EXPERIMENTAL', contexts: ['Sauce', 'Soup'], flavor: 'Lighter and more acidic.', texture: 'Thinner.', instructions: 'Simmer 1 cup of tomato puree down to about ⅓ cup, stirring, and use that in place of 2 tablespoons of paste.', limitation: 'Takes 20 minutes and still tastes less concentrated.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -80,7 +80,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Vegetables',
 		description: 'Carrots give sweetness, body and colour, and they cook at a steady pace that makes them a reliable base for soups, stews and stocks. Old carrots are woody and sweet; young ones are crisp and mild.',
-		functions: ['Sweetness', 'Structure', 'Color', 'Moisture'],
+		functions: ['Sweetness','Structure','Colour','Moisture'],
 		uses: ['General cooking', 'Soup', 'Salad', 'Cake'],
 		swaps: [
 		{ name: 'Parsnip', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Soup'], flavor: 'Sweeter, with a faint aniseed edge.', texture: 'Similar, slightly drier.', instructions: 'Swap by weight, about 1 to 1, and add them at the same point in cooking.', limitation: 'The aniseed note is noticeable in a delicate soup.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -91,10 +91,11 @@ export const batchIngredients: Ingredient[] = [
 	{
 		slug: 'bell-pepper',
 		name: 'Bell pepper',
-		aliases: [],
+		aliases: ['capsicum'],
+		regional: { AU: 'Capsicum' },
 		category: 'Vegetables',
 		description: 'Bell peppers are sweet, crunchy and watery, and they soften quickly in heat. Red ones are riper and sweeter than green, which are sharper and slightly bitter.',
-		functions: ['Sweetness', 'Color', 'Moisture', 'Flavor'],
+		functions: ['Sweetness','Colour','Moisture','Flavor'],
 		uses: ['General cooking', 'Salad', 'Frying', 'Sauce'],
 		swaps: [
 		{ name: 'Poblano or Romano pepper', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Frying'], flavor: 'Greener and slightly bitter.', texture: 'Firmer skin, similar flesh.', instructions: 'Use the same number or weight, 1 to 1, and cook them a little longer to soften the skin.', limitation: 'Thinner walls, so they collapse faster.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -109,7 +110,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Vegetables',
 		description: 'Mushrooms are savoury and meaty in texture, and they give up a lot of water before they brown. That water is the reason a pan crowded with mushrooms steams instead of searing.',
-		functions: ['Umami', 'Structure', 'Flavor'],
+		functions: ['Savory umami','Structure','Flavor'],
 		uses: ['General cooking', 'Sauce', 'Soup'],
 		swaps: [
 		{ name: 'Dried porcini, rehydrated', status: 'EXPERIMENTAL', contexts: ['Sauce', 'Soup', 'General cooking'], flavor: 'Far more intense, woody and savoury.', texture: 'Firmer and chewier.', instructions: 'Use about 20 g of dried mushrooms, soaked, for every 250 g of fresh, and keep the soaking liquid for the dish.', limitation: 'Too strong to replace fresh mushrooms one for one in a light dish.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -122,10 +123,11 @@ export const batchIngredients: Ingredient[] = [
 	{
 		slug: 'corn',
 		name: 'Corn',
-		aliases: [],
+		aliases: ['sweetcorn'],
+		regional: { UK: 'Sweetcorn', AU: 'Sweetcorn' },
 		category: 'Vegetables',
 		description: 'Sweetcorn is sweet, juicy and starchy. Fresh, frozen and canned all behave differently: canned is already cooked and salty, frozen keeps its crunch, fresh is sweetest but loses sugar within a day of picking.',
-		functions: ['Sweetness', 'Structure', 'Color'],
+		functions: ['Sweetness','Structure','Colour'],
 		uses: ['General cooking', 'Salad', 'Soup'],
 		swaps: [
 		{ name: 'Frozen sweetcorn', status: 'CONDITIONAL', ratio: '1 cup frozen to 1 cup canned, drained', portion: '1 cup canned', contexts: ['General cooking', 'Salad', 'Soup'], flavor: 'Sweeter and fresher.', texture: 'Firmer and less salty.', instructions: 'Use the same volume, cook it 2 minutes in boiling water or straight in the pan, and add salt yourself.', limitation: 'Needs cooking, unlike canned corn, which is ready to eat.', diets: [] },
@@ -139,7 +141,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Vegetables',
 		description: 'Peas are sweet, starchy and quick: frozen peas keep their sugar far better than fresh ones that have sat around, which is why frozen is the better buy most of the year.',
-		functions: ['Sweetness', 'Structure', 'Color'],
+		functions: ['Sweetness','Structure','Colour'],
 		uses: ['General cooking', 'Soup', 'Salad'],
 		swaps: [
 		{ name: 'Frozen peas for fresh', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Soup'], flavor: 'Sweeter and more consistent.', texture: 'Slightly softer.', instructions: 'Use the same volume and cook from frozen, adding 1 minute to the time.', limitation: 'Soggier if overcooked.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -153,7 +155,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Vegetables',
 		description: 'Cucumber is mostly water with a clean, faintly bitter skin. Salting it draws that water out, which is what keeps a salad from turning into a puddle.',
-		functions: ['Moisture', 'Structure'],
+		functions: ['Moisture','Structure'],
 		uses: ['Salad', 'General cooking', 'Drinks'],
 		swaps: [
 		{ name: 'Courgette, thinly sliced', status: 'EXPERIMENTAL', contexts: ['Salad'], flavor: 'Milder and greener.', texture: 'Firmer and less watery.', instructions: 'Slice thinly, salt for 10 minutes and pat dry before dressing.', limitation: 'Not a match raw in a sandwich, where it stays rigid.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free', 'Low-sugar'] },
@@ -164,10 +166,11 @@ export const batchIngredients: Ingredient[] = [
 	{
 		slug: 'eggplant',
 		name: 'Eggplant',
-		aliases: [],
+		aliases: ['aubergine'],
+		regional: { UK: 'Aubergine', AU: 'Aubergine' },
 		category: 'Vegetables',
 		description: 'Aubergine is spongy and absorbs fat greedily until its cells collapse, which is why salting and pre-cooking matter. Cooked properly it turns silky and meaty.',
-		functions: ['Structure', 'Umami', 'Moisture'],
+		functions: ['Structure','Savory umami','Moisture'],
 		uses: ['General cooking', 'Sauce'],
 		swaps: [
 		{ name: 'Courgette', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Sauce'], flavor: 'Milder and greener.', texture: 'Wetter and softer.', instructions: 'Use the same volume, salt and drain first, and roast rather than fry.', limitation: 'Releases water and will not give the same meaty body.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free', 'Low-sugar'] },
@@ -181,7 +184,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Vegetables',
 		description: 'Okra is prized for the mucilage that thickens stews, and disliked for exactly the same reason. Searing it whole keeps it firm; slicing and stewing it releases the thickening.',
-		functions: ['Thickening', 'Structure', 'Flavor'],
+		functions: ['Thickening','Structure','Flavor'],
 		uses: ['General cooking', 'Soup'],
 		swaps: [
 		{ name: 'Green beans', status: 'EXPERIMENTAL', contexts: ['General cooking'], flavor: 'Grassy and mild.', texture: 'Firm, no thickening.', instructions: 'Use the same volume, but add a cornflour slurry if the dish relied on okra to thicken.', limitation: 'Loses the thickening entirely.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -195,7 +198,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Fruits',
 		description: 'Apples bring sweetness, acidity and pectin. Firm, tart apples hold their shape when baked; soft sweet ones collapse into sauce, and that difference matters more than the variety\'s name.',
-		functions: ['Sweetness', 'Acidity', 'Structure', 'Moisture'],
+		functions: ['Sweetness','Acidity','Structure','Moisture'],
 		uses: ['General cooking', 'Cake', 'Salad'],
 		swaps: [
 		{ name: 'Pear', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Cake'], flavor: 'Sweeter and softer, less acidic.', texture: 'Softer and more watery when baked.', instructions: 'Swap by weight, 1 to 1, and use firm pears; add a squeeze of lemon to replace the missing acidity.', limitation: 'Breaks down faster than apple in a tart.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -209,7 +212,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Fruits',
 		description: 'Oranges give sweetness, acidity and aromatic oil from the zest. The zest carries most of the aroma; the juice carries the acid and sugar.',
-		functions: ['Acidity', 'Sweetness', 'Flavor'],
+		functions: ['Acidity','Sweetness','Flavor'],
 		uses: ['General cooking', 'Drinks', 'Cake', 'Sauce'],
 		swaps: [
 		{ name: 'Mandarin or clementine', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Drinks'], flavor: 'Sweeter and more floral.', texture: 'Similar, smaller segments.', instructions: 'Use two mandarins for one orange by weight, and taste before adding sugar.', limitation: 'Less acidic, so a dressing may need extra lemon.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -224,7 +227,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Fruits',
 		description: 'Strawberries are soft, sweet-tart and mostly water. They lose structure the moment they meet sugar, which is why they are macerated rather than cooked for a sauce.',
-		functions: ['Sweetness', 'Acidity', 'Color', 'Moisture'],
+		functions: ['Sweetness','Acidity','Colour','Moisture'],
 		uses: ['General cooking', 'Cake', 'Drinks', 'Salad'],
 		swaps: [
 		{ name: 'Raspberries', status: 'EXPERIMENTAL', contexts: ['Cake', 'Drinks'], flavor: 'Tarter and more aromatic.', texture: 'Softer, with seeds.', instructions: 'Use the same weight and add a little extra sugar, since raspberries are more acidic.', limitation: 'Seeds change the texture; sieve for a smooth sauce.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -238,7 +241,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Fruits',
 		description: 'Avocado is fat and water in a skin: rich, mild and slippery, and it browns quickly once cut. Its fat makes it a substitute for fat as much as for fruit.',
-		functions: ['Fat', 'Moisture', 'Structure'],
+		functions: ['Fat','Moisture','Structure'],
 		uses: ['Salad', 'General cooking', 'Cake'],
 		swaps: [
 		{ name: 'Hummus', status: 'EXPERIMENTAL', contexts: ['Salad', 'General cooking'], flavor: 'Savoury and nutty.', texture: 'Thicker and less silky.', instructions: 'Use the same volume on toast or in a sandwich, loosened with a spoonful of water.', limitation: 'Not a substitute in salads or where avocado should be in pieces.', diets: ['Vegan', 'Vegetarian', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -252,7 +255,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Fruits',
 		description: 'Limes are sharper and more aromatic than lemons, and their zest is the point as much as the juice. They are the acid in a great deal of Latin American, Southeast Asian and Middle Eastern cooking.',
-		functions: ['Acidity', 'Flavor', 'Color'],
+		functions: ['Acidity','Flavor','Colour'],
 		uses: ['General cooking', 'Drinks', 'Sauce', 'Salad'],
 		swaps: [
 		{ name: 'Lemon', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Drinks', 'Sauce'], flavor: 'Rounder and slightly sweeter.', texture: 'Same.', instructions: 'Use the same volume of juice and the same amount of zest; add a pinch of sugar if the dish needs the lime\'s rounder edge.', limitation: 'Different aroma, so a dish built on lime will taste like lemon.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -266,7 +269,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Fruits',
 		description: 'Raisins are grapes dried to a fifth of their weight: concentrated sugar with a chewy bite. They bring sweetness and a little acidity, and they burn quickly in a hot oven.',
-		functions: ['Sweetness', 'Moisture', 'Flavor'],
+		functions: ['Sweetness','Moisture','Flavor'],
 		uses: ['Cake', 'Cookies', 'General cooking'],
 		swaps: [
 		{ name: 'Sultanas or currants', status: 'EXPERIMENTAL', contexts: ['Cake', 'Cookies', 'General cooking'], flavor: 'Sultanas are lighter and sweeter, currants tarter and smaller.', texture: 'Similar, smaller.', instructions: 'Swap by weight, 1 to 1, and reduce the sugar slightly for sultanas.', limitation: 'Currants are much smaller and will disappear in a coarse dough.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -280,7 +283,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Fruits',
 		description: 'Dates are soft, intensely sweet and fibrous, and they carry their own moisture. In baking they sweeten and bind at once, which is why they appear in so many refined-sugar-free recipes.',
-		functions: ['Sweetness', 'Moisture', 'Binding', 'Structure'],
+		functions: ['Sweetness','Moisture','Binding','Structure'],
 		uses: ['Cake', 'Cookies', 'General cooking', 'Drinks'],
 		swaps: [
 		{ name: 'Raisins, chopped', status: 'EXPERIMENTAL', contexts: ['Cake', 'Cookies'], flavor: 'Less sweet, more acidic.', texture: 'Firmer and drier.', instructions: 'Use the same weight, chopped, and add 1 tablespoon of water or juice per 100 g to replace the moisture.', limitation: 'Much less sweet and will not bind a mixture.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -294,7 +297,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Fruits',
 		description: 'Ripe mango is sweet, aromatic and soft, with a faint turpentine note in some varieties. Under-ripe mango is firm, sour and starchy, and behaves like a vegetable.',
-		functions: ['Sweetness', 'Color', 'Moisture', 'Acidity'],
+		functions: ['Sweetness','Colour','Moisture','Acidity'],
 		uses: ['General cooking', 'Drinks', 'Salad'],
 		swaps: [
 		{ name: 'Peach or nectarine', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Drinks'], flavor: 'Milder and less aromatic.', texture: 'Softer, with a stone.', instructions: 'Use the same weight, peeled and stoned.', limitation: 'Less aromatic and less acidic; the colour is paler.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -308,7 +311,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Dairy & Milk',
 		description: 'Parmesan is a hard, aged cheese: salty, savoury and full of glutamates. A little goes a long way, and most of its value is in the aged crumb rather than in melting.',
-		functions: ['Umami', 'Fat', 'Flavor'],
+		functions: ['Savory umami','Fat','Flavor'],
 		uses: ['Pasta', 'Sauce', 'Soup'],
 		swaps: [
 		{ name: 'Pecorino Romano', status: 'EXPERIMENTAL', contexts: ['Pasta', 'Sauce'], flavor: 'Sharper and saltier.', texture: 'Drier and grainier.', instructions: 'Use about three-quarters of the amount and taste before adding salt, because pecorino is saltier.', limitation: 'Much more assertive; easy to overpower a delicate sauce.', diets: ['Vegetarian', 'Gluten-free', 'Nut-free', 'Egg-free'] },
@@ -322,7 +325,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Dairy & Milk',
 		description: 'Cheddar is a firm, melting cheese that ranges from mild and rubbery to sharp and crumbly with age. Its job is usually fat, salt and melt, and the sharper it is the less you need.',
-		functions: ['Fat', 'Umami', 'Structure'],
+		functions: ['Fat','Savory umami','Structure'],
 		uses: ['General cooking', 'Sauce', 'Salad'],
 		swaps: [
 		{ name: 'Gruyère or Comté', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Sauce'], flavor: 'Nutty and sweeter.', texture: 'Melts a little more evenly.', instructions: 'Swap by weight, 1 to 1; both melt more smoothly than a young cheddar.', limitation: 'Sweeter and less sharp, so a cheese sauce tastes rounder.', diets: ['Vegetarian', 'Gluten-free', 'Nut-free', 'Egg-free'] },
@@ -336,7 +339,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Dairy & Milk',
 		description: 'Mozzarella is a stretched-curd cheese built for melting: mild, milky and elastic when hot. Fresh mozzarella is wet and milky; the low-moisture block is the one for pizza and baking.',
-		functions: ['Fat', 'Structure', 'Moisture'],
+		functions: ['Fat','Structure','Moisture'],
 		uses: ['General cooking', 'Pasta', 'Salad'],
 		swaps: [
 		{ name: 'Low-moisture mozzarella for fresh', status: 'EXPERIMENTAL', contexts: ['Salad', 'General cooking'], flavor: 'Milder and saltier.', texture: 'Firmer and less milky.', instructions: 'Use the same weight, torn or grated, and add a little olive oil to replace the milkiness.', limitation: 'Rubbery raw; only good melted.', diets: ['Vegetarian', 'Gluten-free', 'Nut-free', 'Egg-free'] },
@@ -350,7 +353,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Dairy & Milk',
 		description: 'Feta is brined sheep\'s or goat\'s cheese: salty, crumbly and sharp, and it does not melt. It is used as much for salt and acidity as for dairy.',
-		functions: ['Fat', 'Acidity', 'Umami'],
+		functions: ['Fat','Acidity','Savory umami'],
 		uses: ['Salad', 'General cooking'],
 		swaps: [
 		{ name: 'Halloumi', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Salad'], flavor: 'Milder and saltier when grilled.', texture: 'Firmer and squeaky, melts slightly.', instructions: 'Use the same weight, crumbled or grated, and reduce the salt in the dish.', limitation: 'Does not crumble the same way and softens when hot.', diets: ['Vegetarian', 'Gluten-free', 'Nut-free', 'Egg-free'] },
@@ -364,7 +367,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Dairy & Milk',
 		description: 'Ricotta is a soft, grainy whey cheese: mild, milky and slightly sweet, with less fat than cream cheese and a looser set. It bakes into a light, grainy filling rather than a smooth one.',
-		functions: ['Moisture', 'Fat', 'Structure'],
+		functions: ['Moisture','Fat','Structure'],
 		uses: ['Cake', 'Pasta', 'General cooking'],
 		swaps: [
 		{ name: 'Cottage cheese, drained and blended', status: 'EXPERIMENTAL', contexts: ['Cake', 'Pasta'], flavor: 'Slightly tangier and saltier.', texture: 'Smoother once blended, still grainy.', instructions: 'Drain 500 g of cottage cheese for 30 minutes and blend smooth, then use in the same weight as ricotta.', limitation: 'Wetter and saltier, so reduce the salt in the recipe.', diets: ['Vegetarian', 'Gluten-free', 'Nut-free', 'Egg-free'] },
@@ -378,7 +381,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Dairy & Milk',
 		description: 'Evaporated milk is milk with about 60% of its water removed and then sterilised. It is slightly caramelised and richer than fresh milk, and it keeps for months.',
-		functions: ['Fat', 'Moisture', 'Structure'],
+		functions: ['Fat','Moisture','Structure'],
 		uses: ['General cooking', 'Soup', 'Cake'],
 		swaps: [
 		{ name: 'Milk, with the liquid reduced', status: 'CONDITIONAL', ratio: '1 cup evaporated to 1 cup milk plus 2 tbsp milk powder', portion: '1 cup evaporated milk', contexts: ['General cooking', 'Soup'], flavor: 'Sweeter and slightly cooked.', texture: 'Thinner unless thickened.', instructions: 'Whisk 2 tablespoons of milk powder into 1 cup of whole milk and use in the same volume.', limitation: 'Less of the cooked, caramel note.', diets: [] },
@@ -395,7 +398,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Dairy & Milk',
 		description: 'Sweetened condensed milk is milk reduced with a large amount of sugar, which is what preserves it. It is thick, sweet and slightly caramel, and it is the body of many no-bake desserts.',
-		functions: ['Sweetness', 'Moisture', 'Fat', 'Structure'],
+		functions: ['Sweetness','Moisture','Fat','Structure'],
 		uses: ['Cake', 'Drinks', 'General cooking'],
 		swaps: [
 		{ name: 'Evaporated milk plus sugar', status: 'EXPERIMENTAL', contexts: ['Cake', 'Drinks'], flavor: 'Less caramel, equally sweet once sugared.', texture: 'Thinner.', instructions: 'For each 397 g tin, whisk 300 ml of evaporated milk with 150 g of sugar until dissolved and use in the same way.', limitation: 'Thinner, so a no-bake filling may not set.', diets: ['Vegetarian', 'Gluten-free', 'Nut-free', 'Egg-free'] },
@@ -411,7 +414,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Dairy & Milk',
 		description: 'Milk powder is milk with the water driven off, so it keeps for years and adds milk solids without adding liquid. That makes it useful for bread, where extra liquid would slacken the dough.',
-		functions: ['Structure', 'Fat', 'Flavor'],
+		functions: ['Structure','Fat','Flavor'],
 		uses: ['Bread', 'Cake', 'Drinks'],
 		swaps: [
 		{ name: 'Liquid milk, with less water elsewhere', status: 'CONDITIONAL', ratio: '1 part powder to 4 parts water by weight reconstitutes to milk', portion: '1 cup liquid milk needs 25 g powder in 240 ml water', contexts: ['Bread', 'Cake', 'Drinks'], flavor: 'Milder and slightly cooked.', texture: 'Same once reconstituted.', instructions: 'To reconstitute, whisk 25 g of milk powder into 240 ml of water. In bread, add the powder dry and increase the water by the same weight.', limitation: 'Clumps if added straight to cold liquid; whisk it into the dry ingredients first.', diets: [] },
@@ -426,7 +429,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Flour & Baking',
 		description: 'Almond flour is ground blanched almonds: high in fat, no gluten, and it holds moisture far better than wheat flour. It cannot be swapped for wheat flour one for one in a yeast bread.',
-		functions: ['Fat', 'Moisture', 'Structure'],
+		functions: ['Fat','Moisture','Structure'],
 		uses: ['Cake', 'Cookies', 'Bread'],
 		swaps: [
 		{ name: 'Ground almonds', status: 'EXPERIMENTAL', contexts: ['Cake', 'Cookies'], flavor: 'Identical.', texture: 'Slightly coarser.', instructions: 'Swap by weight, 1 to 1; grind a little finer in a food processor if the recipe needs a smooth crumb.', limitation: 'Coarser grind gives a heavier texture.', diets: ['Vegetarian', 'Gluten-free', 'Dairy-free', 'Paleo'] },
@@ -440,7 +443,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Flour & Baking',
 		description: 'Coconut flour is dried, defatted coconut ground fine. It drinks liquid: it absorbs several times its weight in water, so it is used in small amounts and never one for one with wheat flour.',
-		functions: ['Moisture', 'Structure', 'Sweetness'],
+		functions: ['Moisture','Structure','Sweetness'],
 		uses: ['Cake', 'Cookies'],
 		swaps: [
 		{ name: 'Almond flour plus extra liquid', status: 'EXPERIMENTAL', contexts: ['Cake', 'Cookies'], flavor: 'Less coconutty.', texture: 'Lighter.', instructions: 'Replace 1 cup of coconut flour with 3 cups of almond flour and reduce the eggs, since coconut flour takes far more liquid and egg than almond flour.', limitation: 'Ratios are awkward and the crumb changes; expect to test.', diets: ['Vegetarian', 'Gluten-free', 'Dairy-free'] },
@@ -454,7 +457,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Flour & Baking',
 		description: 'Whole wheat flour keeps the bran and germ, so it absorbs more water, rises less and tastes nuttier than white flour. It also goes rancid faster, which is why it is worth keeping in the fridge.',
-		functions: ['Structure', 'Flavor', 'Moisture'],
+		functions: ['Structure','Flavor','Moisture'],
 		uses: ['Bread', 'Cake', 'Cookies'],
 		swaps: [
 		{ name: 'All-purpose flour, half and half', status: 'VERIFIED', ratio: '½ cup whole wheat plus ½ cup all-purpose flour replaces 1 cup all-purpose flour', portion: '1 cup all-purpose flour', contexts: ['Bread', 'Cake', 'Cookies'], flavor: 'Milder, less nutty.', texture: 'Lighter and higher-rising than all whole wheat.', instructions: 'For each cup of all-purpose flour, use ½ cup of whole wheat and ½ cup of all-purpose, and add 1 to 2 teaspoons of extra liquid.', limitation: 'Bread made this way rises a little less; cakes are noticeably denser than with white flour.', diets: ['Vegan', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'University of Nebraska–Lincoln Extension', url: 'https://food.unl.edu/article/ingredient-substitutions/' } },
@@ -470,7 +473,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Flour & Baking',
 		description: 'Oat flour is ground oats: mild, slightly sweet and gluten-free only if the oats were milled in a gluten-free facility. It adds moisture and a soft crumb but no gluten strength.',
-		functions: ['Structure', 'Moisture', 'Sweetness'],
+		functions: ['Structure','Moisture','Sweetness'],
 		uses: ['Bread', 'Cake', 'Cookies'],
 		swaps: [
 		{ name: 'Rolled oats, ground', status: 'EXPERIMENTAL', contexts: ['Bread', 'Cake', 'Cookies'], flavor: 'Identical.', texture: 'Slightly coarser.', instructions: 'Blitz rolled oats in a food processor until they resemble flour, about 1 cup of oats to ¾ cup of flour by volume.', limitation: 'Coarser than commercial oat flour and absorbs a little more liquid.', diets: ['Vegan', 'Vegetarian', 'Dairy-free', 'Nut-free'] },
@@ -484,7 +487,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Flour & Baking',
 		description: 'Semolina is coarsely milled durum wheat: golden, granular and high in gluten. It makes pasta and bread chewy and gives a crisp dusting that does not go soggy.',
-		functions: ['Structure', 'Color', 'Thickening'],
+		functions: ['Structure','Colour','Thickening'],
 		uses: ['Pasta', 'Bread', 'General cooking'],
 		swaps: [
 		{ name: 'Durum flour, fine', status: 'EXPERIMENTAL', contexts: ['Pasta', 'Bread'], flavor: 'Same flavour.', texture: 'Finer, absorbs faster.', instructions: 'Swap by weight, 1 to 1, and add the liquid more slowly because fine flour hydrates faster.', limitation: 'Finer texture; less of the crisp bite.', diets: ['Vegan', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -498,7 +501,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Flour & Baking',
 		description: 'A gluten-free blend is a mixture of flours, starches and a binder such as xanthan gum, designed to behave a little like wheat flour. Blends differ, so the packet instructions matter more than any general rule.',
-		functions: ['Structure', 'Binding', 'Moisture'],
+		functions: ['Structure','Binding','Moisture'],
 		uses: ['Bread', 'Cake', 'Cookies'],
 		swaps: [
 		{ name: 'All-purpose flour', status: 'EXPERIMENTAL', contexts: ['Cake', 'Cookies', 'Bread'], flavor: 'Neutral, slightly wheaty.', texture: 'Firmer and more elastic.', instructions: 'Swap by weight, 1 to 1, in recipes that do not need to be gluten-free, and expect a tighter crumb.', limitation: 'Contains gluten, so it defeats the purpose of the blend.', diets: ['Vegan', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -512,7 +515,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Flour & Baking',
 		description: 'Cocoa powder is chocolate with most of the fat pressed out: bitter, intensely coloured and slightly acidic unless it has been alkalised (Dutch-process). The two kinds behave differently with baking soda.',
-		functions: ['Flavor', 'Color', 'Structure'],
+		functions: ['Flavor','Colour','Structure'],
 		uses: ['Cake', 'Cookies', 'Drinks'],
 		swaps: [
 		{ name: 'Unsweetened chocolate plus fat', status: 'VERIFIED', ratio: '3 tablespoons cocoa plus 1 tablespoon butter, margarine or oil replaces 1 ounce unsweetened chocolate', portion: '1 ounce unsweetened chocolate', contexts: ['Cake', 'Cookies'], flavor: 'Slightly more bitter.', texture: 'Similar, a little leaner.', instructions: 'Melt 3 tablespoons of cocoa with 1 tablespoon of fat for each ounce of unsweetened chocolate the recipe needs.', limitation: 'Only works for unsweetened chocolate; it does not replace milk or dark chocolate, which contain sugar.', diets: ['Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'University of Nebraska–Lincoln Extension', url: 'https://food.unl.edu/article/ingredient-substitutions/' } },
@@ -526,7 +529,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Flour & Baking',
 		description: 'Dark chocolate is cocoa solids, cocoa butter and sugar. The percentage tells you how much is cocoa: 70% is bittersweet and firm, 85% is barely sweet and snaps hard.',
-		functions: ['Fat', 'Sweetness', 'Flavor', 'Structure'],
+		functions: ['Fat','Sweetness','Flavor','Structure'],
 		uses: ['Cake', 'Cookies', 'Drinks'],
 		swaps: [
 		{ name: 'Cocoa powder plus fat and sugar', status: 'VERIFIED', ratio: '1 ounce unsweetened chocolate is replaced by 3 tablespoons cocoa plus 1 tablespoon fat', portion: '1 ounce dark chocolate', contexts: ['Cake', 'Cookies'], flavor: 'More bitter unless sugar is added.', texture: 'Leaner and less snappy.', instructions: 'For each ounce of dark chocolate, use 3 tablespoons of cocoa, 1 tablespoon of fat and 1 tablespoon of sugar, and reduce the recipe\'s sugar by the same amount.', limitation: 'This ratio is written for unsweetened chocolate; using it for 70% chocolate needs the sugar added back, or the bake will be bitter.', diets: ['Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'University of Nebraska–Lincoln Extension', url: 'https://food.unl.edu/article/ingredient-substitutions/' } },
@@ -557,10 +560,10 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Flour & Baking',
 		description: 'Gelatin is protein from animal collagen that sets liquids as they cool. Leaf and powdered gelatin are the same thing in different forms, and both need blooming before they set anything.',
-		functions: ['Structure', 'Thickening'],
+		functions: ['Structure','Thickening'],
 		uses: ['General cooking', 'Cake'],
 		swaps: [
-		{ name: 'Agar agar', status: 'EXPERIMENTAL', contexts: ['General cooking'], flavor: 'Neutral.', texture: 'Firmer and brittle; sets hot rather than cold.', instructions: 'Use 1 teaspoon of agar powder for every 2 teaspoons of powdered gelatin, and boil the liquid for 1 to 2 minutes to activate it.', limitation: 'Sets much firmer and weeps if frozen; the texture is short rather than silky.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
+		{ name: 'Agar agar', status: 'EXPERIMENTAL', contexts: ['General cooking'], flavor: 'Neutral.', texture: 'Firmer and brittle; sets hot rather than cold.', instructions: 'Use 1 teaspoon of agar powder for every 2 teaspoons of powdered gelatin. It has to be boiled: whisk it into cold liquid, bring the lot to a boil and hold it there for 1 to 2 minutes so the agar hydrates, or it will not set at all. It starts to set at about 40°C, so pour it while it is still hot and do not wait for it to cool. If you have not used it before, start with half the stated amount and check the set once it is cold.', limitation: 'Sets much firmer than gelatin, sets as it cools rather than only on chilling, and weeps if frozen; the texture is short rather than silky, and once set it cannot be loosened by stirring.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
 		{ name: 'Leaf gelatin for powdered', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Cake'], flavor: 'Identical.', texture: 'Identical.', instructions: 'Use one leaf of gold-strength gelatin for every teaspoon of powdered, bloomed in cold water and squeezed out.', limitation: 'Leaf strengths vary; check the packet.', diets: ['Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
 		{ name: 'Pectin, for jam', status: 'EXPERIMENTAL', contexts: ['General cooking'], flavor: 'Fruity.', texture: 'Sets softer.', instructions: 'Use pectin only where gelatin was setting fruit; follow the pectin packet ratios rather than converting.', limitation: 'Not a general substitute; it needs sugar and acid to set.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
 		{ name: 'Plain gelatin plus fruit juice', status: 'VERIFIED', ratio: '1 tablespoon plain gelatin plus 2 cups fruit juice replaces a 3-ounce package of flavoured gelatin', portion: '1 3-ounce package flavoured gelatin', contexts: ['Baking'], flavor: 'Fruitier, less sweet.', texture: 'Sets a little softer.', instructions: 'Soften the gelatin in a little of the juice, heat the rest, dissolve it, then chill until set, sweetening to taste.', limitation: 'You control the sugar, so it will not be as sweet as the boxed product, and some fresh fruits (pineapple, kiwi) stop gelatin setting.', diets: ['Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'Colorado State University Extension', url: 'https://extension.colostate.edu/resource/ingredient-substitutions/' } },
@@ -572,7 +575,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sugar & Sweeteners',
 		description: 'Coconut sugar is boiled-down coconut palm sap: brown, faintly caramel and slightly less sweet than white sugar. It behaves like a brown sugar in baking and does not taste of coconut.',
-		functions: ['Sweetness', 'Color', 'Moisture'],
+		functions: ['Sweetness','Colour','Moisture'],
 		uses: ['Cake', 'Cookies', 'Drinks'],
 		swaps: [
 		{ name: 'Brown sugar', status: 'EXPERIMENTAL', contexts: ['Cake', 'Cookies'], flavor: 'Similar caramel note.', texture: 'Wetter and clumpier.', instructions: 'Swap by weight, 1 to 1, and expect a slightly softer crumb because brown sugar holds more moisture.', limitation: 'Brown sugar is sweeter and darker in flavour.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -586,7 +589,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sugar & Sweeteners',
 		description: 'Agave syrup is a light, mild liquid sweetener, sweeter than sugar and thinner than honey. It browns faster than sugar in a hot oven and does not crystallise.',
-		functions: ['Sweetness', 'Moisture'],
+		functions: ['Sweetness','Moisture'],
 		uses: ['Cake', 'Drinks', 'Cookies'],
 		swaps: [
 		{ name: 'Honey', status: 'EXPERIMENTAL', contexts: ['Cake', 'Drinks', 'Cookies'], flavor: 'Floral and stronger.', texture: 'Thicker.', instructions: 'Swap by volume, 1 to 1, and reduce another liquid in the recipe by about a quarter of the honey\'s volume, since honey is wetter than sugar.', limitation: 'Honey is more strongly flavoured and browns faster still.', diets: ['Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -600,7 +603,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sugar & Sweeteners',
 		description: 'Corn syrup is glucose syrup from maize: thick, mild and far less sweet than sugar. Its job is usually to stop crystallisation and keep ice cream and candy smooth.',
-		functions: ['Sweetness', 'Moisture', 'Structure'],
+		functions: ['Sweetness','Moisture','Structure'],
 		uses: ['General cooking', 'Cake', 'Cookies'],
 		swaps: [
 		{ name: 'Golden syrup', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Cake'], flavor: 'Buttery and stronger.', texture: 'Similar thickness.', instructions: 'Swap by weight, 1 to 1, and expect a darker colour and a stronger flavour.', limitation: 'Adds a flavour that plain corn syrup does not.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -615,7 +618,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sugar & Sweeteners',
 		description: 'Jam is fruit set with sugar and pectin: sweet, acidic and thick. In baking it is used as a filling, a glaze and a way to keep a cake moist.',
-		functions: ['Sweetness', 'Moisture', 'Acidity', 'Color'],
+		functions: ['Sweetness','Moisture','Acidity','Colour'],
 		uses: ['Cake', 'Cookies', 'General cooking'],
 		swaps: [
 		{ name: 'Marmalade', status: 'EXPERIMENTAL', contexts: ['Cake', 'General cooking'], flavor: 'Bitter and citrusy.', texture: 'Firmer set.', instructions: 'Swap by weight, 1 to 1, and expect a bitter edge that cuts through sweetness.', limitation: 'The bitterness is not welcome in every bake.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -629,7 +632,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Oils & Fats',
 		description: 'A light, near-neutral cooking oil pressed from sunflower seeds. It has a high smoke point and almost no flavour of its own, so it is the oil to reach for when you want fat without a taste. Refined sunflower oil is the standard all-purpose frying oil in most kitchens.',
-		functions: ['Fat', 'Moisture'],
+		functions: ['Fat','Moisture'],
 		uses: ['General cooking', 'Frying', 'Baking', 'Salad dressing'],
 		swaps: [
 		{ name: 'Melted butter or margarine', status: 'VERIFIED', ratio: '1/4 cup melted butter or margarine replaces 1/4 cup oil for sauteing', portion: '1/4 cup oil', contexts: ['General cooking', 'Frying'], flavor: 'Buttery and richer.', texture: 'Same in the pan; butter browns where oil does not.', instructions: 'Melt the butter and use the same measure, and keep the heat moderate so the milk solids do not burn.', limitation: 'Butter burns at a lower temperature than refined sunflower oil, so it is wrong for deep frying or a very hot sear.', diets: ['Vegetarian', 'Gluten-free', 'Nut-free', 'Egg-free'], source: { name: 'Colorado State University Extension', url: 'https://extension.colostate.edu/resource/ingredient-substitutions/' } },
@@ -645,7 +648,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Oils & Fats',
 		description: 'A strongly flavoured oil pressed from sesame seeds. Toasted sesame oil is a finishing oil, added at the end for its aroma, not a frying oil; untoasted sesame oil is milder and can be cooked with.',
-		functions: ['Flavor', 'Fat'],
+		functions: ['Flavor','Fat'],
 		uses: ['General cooking', 'Salad dressing', 'Marinade'],
 		swaps: [
 		{ name: 'Toasted sesame oil, halved', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Marinade'], flavor: 'The same flavour, more concentrated when toasted.', texture: 'Unchanged.', instructions: 'If you only have toasted sesame oil where a recipe wants untoasted, use half the amount and top up with a neutral oil.', limitation: 'Toasted oil turns bitter if it is heated hard, so keep it for the end of cooking. Sesame is a declared major allergen in the US, the EU and the UK, and this is sesame oil, so Nut-free on this card covers tree nuts only.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -659,7 +662,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Oils & Fats',
 		description: 'Butter that has been melted and simmered until the water boils off and the milk solids brown and are strained out. What is left is a clear golden fat that keeps for months without refrigeration and takes a much higher heat than butter. It is the cooking fat of Egyptian and South Asian kitchens alike.',
-		functions: ['Fat', 'Flavor'],
+		functions: ['Fat','Flavor'],
 		uses: ['General cooking', 'Frying', 'Baking'],
 		swaps: [
 		{ name: 'Butter', status: 'VERIFIED', ratio: '7/8 cup oil or 1 cup margarine replaces 1 cup butter; for ghee use butter measure for measure', portion: '1 cup ghee', contexts: ['General cooking', 'Baking'], flavor: 'Milky and slightly sweeter.', texture: 'Softer flavour; browns and burns sooner.', instructions: 'Use the same volume of butter as the ghee the recipe calls for, and lower the heat, because butter\'s milk solids scorch before ghee would.', limitation: 'Butter cannot take the high heat ghee can, and it will not keep unrefrigerated.', diets: ['Vegetarian', 'Gluten-free', 'Nut-free', 'Egg-free'], source: { name: 'Utah State University Extension', url: 'https://extension.usu.edu/archive/list-of-ingredient-substitutions-for-cooking-and-baking' } },
@@ -674,7 +677,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Grains & Pasta',
 		description: 'Baked wheat dough, and the base of toast, sandwiches and stuffings. For substitution purposes what matters is its two jobs: a soft crumb that soaks and binds, and a dry crumb that bulks. Stale bread is more useful than fresh in most cooked dishes.',
-		functions: ['Structure', 'Binding', 'Moisture'],
+		functions: ['Structure','Binding','Moisture'],
 		uses: ['General cooking', 'Baking', 'Stuffing'],
 		swaps: [
 		{ name: 'Dry breadcrumbs made from it', status: 'VERIFIED', ratio: '1/4 to 1/3 cup dry breadcrumbs replaces 1 slice of bread', portion: '1 slice bread', contexts: ['Baking', 'General cooking'], flavor: 'The same.', texture: 'Drier and finer.', instructions: 'Toast the slice, then crumble or blitz it: one slice gives about 1/4 to 1/3 cup of dry crumbs.', limitation: 'Only for recipes that want crumbs, not for sandwiches or toast.', diets: ['Vegan', 'Vegetarian', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'Colorado State University Extension', url: 'https://extension.colostate.edu/resource/ingredient-substitutions/' } },
@@ -688,7 +691,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Grains & Pasta',
 		description: 'Dried, ground bread used to bind, coat and top. Dry crumbs (the fine, pale sort in a tub) and fresh soft crumbs do different jobs: dry crumbs coat and crisp, soft crumbs bind a filling. Panko is a coarse Japanese crumb that stays crisp longer than fine crumbs.',
-		functions: ['Binding', 'Structure', 'Thickening'],
+		functions: ['Binding','Structure','Thickening'],
 		uses: ['Baking', 'General cooking', 'Frying'],
 		swaps: [
 		{ name: 'A slice of bread', status: 'VERIFIED', ratio: '1/4 to 1/3 cup dry breadcrumbs is replaced by 1 slice of toasted bread, crumbled', portion: '1/4 cup dry breadcrumbs', contexts: ['Baking', 'General cooking'], flavor: 'The same.', texture: 'Slightly coarser unless you blitz it.', instructions: 'Toast one slice until dry and crisp, then crumble or pulse it to the texture the recipe needs.', limitation: 'Fresh bread that is not toasted will bind wetly instead of coating crisply.', diets: ['Vegan', 'Vegetarian', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'Colorado State University Extension', url: 'https://extension.colostate.edu/resource/ingredient-substitutions/' } },
@@ -703,7 +706,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Grains & Pasta',
 		description: 'Whole oat groats, rolled flat and steamed (rolled oats) or cut small (steel-cut). Rolled oats absorb liquid and turn soft in minutes, which makes them a porridge grain, a binder and a crumb substitute. They are not gluten-free in practice, because oats are usually grown and milled alongside wheat.',
-		functions: ['Structure', 'Binding', 'Thickening'],
+		functions: ['Structure','Binding','Thickening'],
 		uses: ['Baking', 'Breakfast', 'General cooking'],
 		swaps: [
 		{ name: 'Rolled oats for dry breadcrumbs', status: 'VERIFIED', ratio: '2/3 cup rolled oats replaces 1/4 cup dry breadcrumbs', portion: '1/4 cup dry breadcrumbs', contexts: ['Baking', 'General cooking'], flavor: 'Oaty and faintly sweet.', texture: 'Coarser and chewier.', instructions: 'Use 2/3 cup of rolled oats where the recipe wants 1/4 cup of dry breadcrumbs, and pulse them finer if the topping should be tight.', limitation: 'Oats will not crisp into a breaded crust.', diets: ['Vegan', 'Vegetarian', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'Colorado State University Extension', url: 'https://extension.colostate.edu/resource/ingredient-substitutions/' } },
@@ -718,7 +721,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Grains & Pasta',
 		description: 'A small South American seed cooked like a grain. It is higher in protein than rice and cooks in about 15 minutes, with a faintly bitter coating (saponin) that most sold quinoa has already had rinsed off. It works as a base, in salads and as a bulking filler.',
-		functions: ['Structure', 'Binding'],
+		functions: ['Structure','Binding'],
 		uses: ['General cooking', 'Salad', 'Baking'],
 		swaps: [
 		{ name: 'Bulgur wheat', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Salad'], flavor: 'Wheaty, slightly nutty.', texture: 'Chewier and larger grains.', instructions: 'Cook bulgur as you would quinoa, using the same volume, but expect it to need a little less water and to stay firmer.', limitation: 'Contains gluten, so it is not a swap for anyone avoiding wheat.', diets: ['Vegan', 'Vegetarian', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -761,7 +764,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Meat & Protein',
 		description: 'Round beige pulses, sold dried or canned, and the base of hummus, falafel and koshari. Canned chickpeas are already cooked and need only draining; dried ones need an overnight soak and about an hour of simmering, or a pressure cooker.',
-		functions: ['Structure', 'Binding', 'Umami'],
+		functions: ['Structure','Binding','Savory umami'],
 		uses: ['General cooking', 'Salad', 'Soup', 'Baking'],
 		swaps: [
 		{ name: 'White beans or butter beans', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Soup', 'Salad'], flavor: 'Creamier, less nutty.', texture: 'Softer; they break down more in a stew.', instructions: 'Swap cooked for cooked, 1 to 1, and stir them in later so they keep their shape.', limitation: 'They collapse faster than chickpeas, so a salad turns to mush if it is tossed hard.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -776,7 +779,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Nuts & Seeds',
 		description: 'Ground roasted peanuts, salted and sometimes sweetened, sold smooth or crunchy. In cooking it thickens sauces, enriches baking and holds a sandwich. Natural peanut butter separates and needs stirring; the stabilised kind stays spreadable but carries added sugar and palm oil.',
-		functions: ['Fat', 'Flavor', 'Binding', 'Umami'],
+		functions: ['Fat','Flavor','Binding','Savory umami'],
 		uses: ['Baking', 'Sauce', 'General cooking'],
 		swaps: [
 		{ name: 'Almond or cashew butter', status: 'EXPERIMENTAL', contexts: ['Baking', 'Sauce'], flavor: 'Milder, sweeter.', texture: 'Smoother and slightly thinner.', instructions: 'Swap by weight, 1 to 1, and taste for salt, since nut butters vary a lot.', limitation: 'Costs more, and almond butter separates even more than peanut butter.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Egg-free'] },
@@ -790,7 +793,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Meat & Protein',
 		description: 'The meat of cattle, sold as steaks and roasting cuts from the leaner muscles, and as stewing cuts, mince and shin from the harder-working ones. The tough cuts carry the most collagen, which is why they turn silky after a long braise and stay tough when cooked fast.',
-		functions: ['Umami', 'Structure', 'Fat'],
+		functions: ['Savory umami','Structure','Fat'],
 		uses: ['General cooking', 'Soup', 'Frying'],
 		swaps: [
 		{ name: 'Beans or lentils for half the meat', status: 'VERIFIED', ratio: 'Halve the beef and replace the other half with beans, lentils or vegetables', portion: 'half the beef in a recipe', contexts: ['General cooking', 'Soup'], flavor: 'Earthier, less meaty.', texture: 'Softer; the dish thickens more.', instructions: 'Cook half the beef the recipe calls for and make up the rest of the volume with cooked beans, lentils or vegetables, adjusting salt at the end.', limitation: 'Only for dishes where the meat is loose in a sauce, such as a chilli or a stew; a steak cannot be halved this way.', diets: ['Vegetarian', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'University of Illinois Extension', url: 'https://extension.illinois.edu/food/recipe-substitutions' } },
@@ -805,7 +808,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sauces & Condiments',
 		description: 'A savoury liquid made by simmering chicken bones, vegetables and aromatics. It is the backbone of soups, risottos and pan sauces: it brings body, salt and glutamates. Shop stock in a carton, a cube or a powder differs hugely in salt, so taste before seasoning.',
-		functions: ['Umami', 'Moisture', 'Flavor'],
+		functions: ['Savory umami','Moisture','Flavor'],
 		uses: ['Soup', 'Sauce', 'General cooking'],
 		swaps: [
 		{ name: 'Bouillon cube dissolved in water', status: 'VERIFIED', ratio: '1 bouillon cube dissolved in 1 cup of boiling water replaces 1 cup of stock', portion: '1 cup stock', contexts: ['Soup', 'Sauce'], flavor: 'Saltier and more one-dimensional.', texture: 'Thinner, with no gelatin body.', instructions: 'Dissolve one cube in a cup of boiling water, then taste before adding any salt to the dish.', limitation: 'Cubes are heavily salted, and they carry no body, so a risotto made with them is less silky.', diets: ['Vegetarian', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'New Mexico State University Extension', url: 'https://pubs.nmsu.edu/_e/E131/index.html' } },
@@ -820,7 +823,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Meat & Protein',
 		description: 'Fillets and whole fish, split for cooking into firm white fish (cod, hake, tilapia) that flakes, and oily fish (salmon, mackerel, sardines) that holds together and tastes stronger. Both cook in minutes, which is why they are the wrong thing to leave in a pan while you do something else.',
-		functions: ['Umami', 'Structure', 'Fat'],
+		functions: ['Savory umami','Structure','Fat'],
 		uses: ['General cooking', 'Frying', 'Baking'],
 		swaps: [
 		{ name: 'Another white fish of similar firmness', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Frying', 'Baking'], flavor: 'Milder or stronger depending on the fish.', texture: 'Firm fish hold shape; soft fish fall apart.', instructions: 'Swap by weight, 1 to 1, and cook for the same time, testing at the thickest point: cod and hake interchange, as do tilapia and pangasius.', limitation: 'Thin fillets cook in half the time of thick ones, so a straight swap can overcook dinner.', diets: ['Dairy-free', 'Nut-free', 'Egg-free', 'Gluten-free'] },
@@ -834,7 +837,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Meat & Protein',
 		description: 'Canned or fresh tuna. Canned is cooked in the can and sold in water, brine or oil; it is dense, salty and savoury, and it is a storecupboard protein rather than something to cook. Fresh tuna steaks are a different ingredient altogether and behave like meat.',
-		functions: ['Umami', 'Structure', 'Fat'],
+		functions: ['Savory umami','Structure','Fat'],
 		uses: ['General cooking', 'Salad', 'Baking'],
 		swaps: [
 		{ name: 'Canned salmon or sardines', status: 'EXPERIMENTAL', contexts: ['Salad', 'General cooking'], flavor: 'Stronger, oilier.', texture: 'Softer, with bones if not boned.', instructions: 'Drain and use by the same weight in a salad, a patty or a pasta bake, breaking it up the same way.', limitation: 'Much stronger flavour, which overwhelms a mild mayonnaise dressing.', diets: ['Dairy-free', 'Nut-free', 'Egg-free', 'Gluten-free'] },
@@ -848,7 +851,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Meat & Protein',
 		description: 'Whole soybeans fermented and pressed into a firm cake, with a nutty, faintly mushroomy taste and a dense, chewy texture. It holds shape far better than tofu and takes a marinade well, which is why it is used where meat would be sliced or crumbled.',
-		functions: ['Umami', 'Structure', 'Binding'],
+		functions: ['Savory umami','Structure','Binding'],
 		uses: ['General cooking', 'Frying', 'Baking'],
 		swaps: [
 		{ name: 'Firm tofu', status: 'CONDITIONAL', ratio: '1 to 1 by weight, pressed', portion: '1 cup cubed tempeh', contexts: ['General cooking', 'Frying'], flavor: 'Milder, less fermented.', texture: 'Softer; it breaks up where tempeh holds.', instructions: 'Press the tofu, then swap by weight and cook it a little longer to drive off water, since tofu releases much more.', limitation: 'The source lists tofu and tempeh as interchangeable plant proteins without an amount, and tofu will not hold a slice the way tempeh does.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'University of Illinois Extension', url: 'https://extension.illinois.edu/food/recipe-substitutions' } },
@@ -862,7 +865,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Nuts & Seeds',
 		description: 'Sweet, soft nuts that turn creamy when blended, which is why they are the base of most dairy-free creams and sauces. Raw cashews need soaking to blend smooth; roasted and salted ones are for eating and for crunch.',
-		functions: ['Fat', 'Structure', 'Binding'],
+		functions: ['Fat','Structure','Binding'],
 		uses: ['Baking', 'Sauce', 'General cooking'],
 		swaps: [
 		{ name: 'Browned rolled oats', status: 'VERIFIED', ratio: '1 cup browned rolled oats replaces 1 cup nuts in baked goods', portion: '1 cup nuts', contexts: ['Baking'], flavor: 'Nutty once browned.', texture: 'Lighter and softer than nuts.', instructions: 'Toast the oats in a dry pan until they smell nutty and use them in the same volume as the nuts in a crumble, a cookie or a granola.', limitation: 'Only in baked goods: oats cannot make a cashew cream and cannot be eaten as a nut.', diets: ['Vegan', 'Vegetarian', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'Colorado State University Extension', url: 'https://extension.colostate.edu/resource/ingredient-substitutions/' } },
@@ -876,7 +879,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Nuts & Seeds',
 		description: 'Not a nut but a legume, and one of the cheapest sources of protein and fat in the shop. Roasted and salted for eating, ground into butter, or used whole in stews and noodles. Peanuts go stale and rancid faster than most nuts because of their high oil content.',
-		functions: ['Fat', 'Flavor', 'Structure'],
+		functions: ['Fat','Flavor','Structure'],
 		uses: ['Baking', 'General cooking', 'Sauce'],
 		swaps: [
 		{ name: 'Browned rolled oats', status: 'VERIFIED', ratio: '1 cup browned rolled oats replaces 1 cup nuts in baked goods', portion: '1 cup nuts', contexts: ['Baking'], flavor: 'Nutty once browned.', texture: 'Lighter and softer.', instructions: 'Toast the oats dry until nutty and use the same volume as the peanuts in a cookie, a flapjack or a granola.', limitation: 'Only for baked goods, and no good where the peanuts are meant to be salted and crunchy on top.', diets: ['Vegan', 'Vegetarian', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'Colorado State University Extension', url: 'https://extension.colostate.edu/resource/ingredient-substitutions/' } },
@@ -890,7 +893,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Nuts & Seeds',
 		description: 'Small grey seeds that absorb many times their weight in liquid and form a gel. That gel is the point: it binds, it thickens, and it stands in for egg in some bakes. They have almost no flavour of their own.',
-		functions: ['Binding', 'Thickening', 'Structure'],
+		functions: ['Binding','Thickening','Structure'],
 		uses: ['Baking', 'Breakfast', 'General cooking'],
 		swaps: [
 		{ name: 'Ground flaxseed, as an egg replacer', status: 'VERIFIED', ratio: '1 tablespoon chia seed plus 3 tablespoons water replaces 1 whole egg, for binding', portion: '1 egg', contexts: ['Baking'], flavor: 'Neutral.', texture: 'Slightly denser and gummier than egg.', instructions: 'Stir 1 tablespoon of chia into 3 tablespoons of water and leave it 5 minutes until gel-like, then use it in place of one egg to bind a bake.', limitation: 'Binds but does not leaven or add richness, so it will not rescue a cake that relies on egg for rise.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'University of Illinois Extension', url: 'https://extension.illinois.edu/food/recipe-substitutions' } },
@@ -904,7 +907,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Nuts & Seeds',
 		description: 'The hulled seed of the sunflower, pale grey and mild, sold raw or roasted. They are the cheapest seed in most shops and the usual nut-free stand-in for crunch, in granola, on bread and scattered over a salad.',
-		functions: ['Fat', 'Structure', 'Flavor'],
+		functions: ['Fat','Structure','Flavor'],
 		uses: ['Baking', 'Salad', 'General cooking'],
 		swaps: [
 		{ name: 'Pumpkin seeds', status: 'EXPERIMENTAL', contexts: ['Baking', 'Salad'], flavor: 'Sweeter, greener.', texture: 'Larger and crunchier.', instructions: 'Swap by weight, 1 to 1, and toast them the same way.', limitation: 'Bigger and darker, so they look different on top of a loaf or a salad.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -918,7 +921,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Nuts & Seeds',
 		description: 'Dried, finely grated coconut, sold unsweetened or sweetened. It soaks up liquid and gives a dry, chewy texture in cakes, biscuits and curries. Desiccated is drier and finer than shredded coconut, and the two are not interchangeable by volume.',
-		functions: ['Structure', 'Flavor', 'Fat'],
+		functions: ['Structure','Flavor','Fat'],
 		uses: ['Baking', 'General cooking'],
 		swaps: [
 		{ name: 'Fresh coconut, grated', status: 'VERIFIED', ratio: '1 1/2 tablespoons fresh grated coconut replaces 1 tablespoon desiccated coconut', portion: '1 tablespoon desiccated coconut', contexts: ['Baking', 'General cooking'], flavor: 'Fresher, less sweet.', texture: 'Wetter and coarser; it will not dry a mixture.', instructions: 'Grate fresh coconut and use 1 1/2 tablespoons for each tablespoon of desiccated, cutting back any other liquid in the recipe.', limitation: 'Fresh coconut is wet, so it changes the balance of a bake and it spoils in days.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'New Mexico State University Extension', url: 'https://pubs.nmsu.edu/_e/E131/index.html' } },
@@ -946,7 +949,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Herbs & Spices',
 		description: 'Ground dried red peppers, sweet, hot or smoked. Supermarket paprika is usually the sweet kind: mild, red and mostly for colour. Smoked paprika is a different ingredient in practice, and hot paprika is a different heat level, so check which one a recipe means.',
-		functions: ['Flavor', 'Color'],
+		functions: ['Flavor','Colour'],
 		uses: ['General cooking', 'Marinade'],
 		swaps: [
 		{ name: 'Ground annatto seeds', status: 'VERIFIED', ratio: '1 tablespoon ground annatto seeds replaces 1 tablespoon paprika in a seasoning blend', portion: '1 tablespoon paprika', contexts: ['General cooking', 'Marinade'], flavor: 'Earthier, faintly peppery, less sweet.', texture: 'The same.', instructions: 'Use the same measure of ground annatto in a seasoning mix, as in the Penn State Sazon blend, where the two are listed as alternatives.', limitation: 'The source offers the swap inside a seasoning blend, and annatto colours more strongly than paprika, so a light hand is safer.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'Penn State Extension', url: 'https://extension.psu.edu/ingredient-substitutions-in-a-pinch' } },
@@ -1002,7 +1005,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Herbs & Spices',
 		description: 'A bright yellow root, sold ground, with a warm, earthy, faintly bitter taste and a strong staining colour. It is used for colour and earthiness more than for heat. The colour bleeds into everything, including plastic and hands.',
-		functions: ['Color', 'Flavor'],
+		functions: ['Colour','Flavor'],
 		uses: ['General cooking', 'Marinade'],
 		swaps: [
 		{ name: 'Ground ginger plus a pinch of saffron or annatto', status: 'EXPERIMENTAL', contexts: ['General cooking'], flavor: 'Warmer, less earthy.', texture: 'The same, with colour from the saffron.', instructions: 'Use the same volume of ground ginger and a small pinch of saffron soaked in a spoon of hot water for the yellow.', limitation: 'The flavour is not the same at all: this is a colour trick, not a taste swap.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -1044,7 +1047,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sauces & Condiments',
 		description: 'A smooth, cooked tomato sauce, sold in cartons, jars and cans. Plain tomato sauce is just cooked tomato; jarred pasta sauce is tomato sauce with oil, garlic, herbs and often sugar. Read the label, because a jarred sauce will already be seasoned.',
-		functions: ['Acidity', 'Umami', 'Moisture', 'Color'],
+		functions: ['Acidity','Savory umami','Moisture','Colour'],
 		uses: ['Sauce', 'Soup', 'General cooking'],
 		swaps: [
 		{ name: 'Tomato paste plus water', status: 'VERIFIED', ratio: '3/4 cup tomato paste plus 1 cup water replaces 2 cups tomato sauce', portion: '2 cups tomato sauce', contexts: ['Sauce', 'Soup'], flavor: 'Sweeter and more concentrated.', texture: 'Thinner body once diluted.', instructions: 'Mix 3/4 cup of tomato paste with 1 cup of water for each 2 cups of tomato sauce, and simmer a few minutes to bring it together.', limitation: 'It has less of the cooked, rounded flavour of a real sauce, so season it at the end.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'Colorado State University Extension', url: 'https://extension.colostate.edu/resource/ingredient-substitutions/' } },
@@ -1059,7 +1062,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sauces & Condiments',
 		description: 'A thin, vinegary chilli sauce, from the everyday red kind to the fermented ones. Its job is heat and acidity at once, so a substitute has to bring both. The salt and vinegar vary a lot between brands, which is why a spoonful can change a whole dish.',
-		functions: ['Flavor', 'Acidity'],
+		functions: ['Flavor','Acidity'],
 		uses: ['General cooking', 'Marinade', 'Sauce'],
 		swaps: [
 		{ name: 'Chilli powder or flakes plus vinegar', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Sauce'], flavor: 'Hotter, drier.', texture: 'Thin once the vinegar goes in.', instructions: 'Mix 1/4 teaspoon of chilli powder or crushed flakes with 1 teaspoon of vinegar for each teaspoon of hot sauce, and taste before adding more.', limitation: 'Chilli powder carries cumin and garlic, so it flavours the dish as well as heating it.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -1073,7 +1076,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sauces & Condiments',
 		description: 'A thin, dark, fermented sauce of vinegar, molasses, anchovies, tamarind and spices. It is used in small amounts for savoury depth, in marinades, cheese on toast, Bloody Marys and Egyptian rice dishes. The anchovy is what makes it unsuitable for vegetarians.',
-		functions: ['Umami', 'Acidity', 'Flavor'],
+		functions: ['Savory umami','Acidity','Flavor'],
 		uses: ['General cooking', 'Marinade', 'Sauce'],
 		swaps: [
 		{ name: 'Bottled steak sauce', status: 'VERIFIED', ratio: '1 teaspoon steak sauce replaces 1 teaspoon Worcestershire sauce', portion: '1 teaspoon Worcestershire sauce', contexts: ['General cooking', 'Marinade'], flavor: 'Sweeter and fruitier, less sharp.', texture: 'Thicker.', instructions: 'Use the same measure of steak sauce in a marinade or a sauce, and cut back on any sugar the recipe adds.', limitation: 'Sweeter and thicker, so it will not do the job in a clear broth or a drink.', diets: ['Vegetarian', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'Colorado State University Extension', url: 'https://extension.colostate.edu/resource/ingredient-substitutions/' } },
@@ -1087,7 +1090,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sauces & Condiments',
 		description: 'Grape must cooked down and aged in wood, dark, sweet-sour and thick. Cheap balsamic is wine vinegar with colouring and sugar; the real thing is syrupy and expensive. It is used to cut through fat and to sweeten a dressing without sugar.',
-		functions: ['Acidity', 'Sweetness', 'Flavor'],
+		functions: ['Acidity','Sweetness','Flavor'],
 		uses: ['Salad dressing', 'Marinade', 'Sauce'],
 		swaps: [
 		{ name: 'Red wine vinegar plus a pinch of sugar', status: 'EXPERIMENTAL', contexts: ['Salad dressing', 'Marinade'], flavor: 'Sharper, less sweet.', texture: 'Thinner.', instructions: 'Use the same volume of red wine vinegar and stir in a pinch of sugar or a drop of honey per tablespoon.', limitation: 'Lacks the aged sweetness, so a drizzle over tomatoes will taste harsh.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -1101,7 +1104,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sauces & Condiments',
 		description: 'Vinegar made from fermented apple juice, amber and slightly fruity. It is the everyday vinegar of pickles, dressings and marinades, and the one most often used to sour milk for buttermilk. Its acidity is what does the work, not its flavour.',
-		functions: ['Acidity', 'Flavor'],
+		functions: ['Acidity','Flavor'],
 		uses: ['Salad dressing', 'Marinade', 'Baking'],
 		swaps: [
 		{ name: 'Lemon juice', status: 'VERIFIED', ratio: '2 teaspoons lemon juice replaces 1 teaspoon vinegar', portion: '1 teaspoon vinegar', contexts: ['Baking', 'Salad dressing'], flavor: 'Fruitier and fresher.', texture: 'The same.', instructions: 'Use twice the volume of lemon juice for the vinegar, as in souring milk for buttermilk or dressing a salad.', limitation: 'Lemon brings its own flavour, so it is wrong where the vinegar should be neutral, and it is more expensive by volume.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free'], source: { name: 'Colorado State University Extension', url: 'https://extension.colostate.edu/resource/ingredient-substitutions/' } },
@@ -1115,7 +1118,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sauces & Condiments',
 		description: 'Ground sesame paste, thin and pourable when stirred, stiff and bitter when it separates. It is the base of hummus, baba ganoush and halva, and it thickens a sauce while adding a bitter, nutty depth. Stir the whole jar before measuring.',
-		functions: ['Fat', 'Flavor', 'Thickening', 'Umami'],
+		functions: ['Fat','Flavor','Thickening','Savory umami'],
 		uses: ['Sauce', 'Salad dressing', 'Baking'],
 		swaps: [
 		{ name: 'Peanut butter, thinned', status: 'EXPERIMENTAL', contexts: ['Sauce', 'Salad dressing'], flavor: 'Sweeter, roasted peanut.', texture: 'Thicker; it seizes when liquid is added.', instructions: 'Thin the peanut butter with water a spoon at a time until it pours like tahini, then use the same volume and cut back on any sugar.', limitation: 'Peanut butter seizes into lumps when water is added, so it needs patient thinning, and the flavour is not sesame.', diets: ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Egg-free'] },
@@ -1129,7 +1132,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sauces & Condiments',
 		description: 'Fermented soybean paste, salty, savoury and alive with glutamates. White (shiro) miso is mild and sweet, red (aka) is darker and saltier. A spoonful deepens a soup, a marinade or a dressing, and it should never be boiled hard or it loses its aroma.',
-		functions: ['Umami', 'Flavor'],
+		functions: ['Savory umami','Flavor'],
 		uses: ['Soup', 'Marinade', 'Sauce'],
 		swaps: [
 		{ name: 'Soy sauce', status: 'EXPERIMENTAL', contexts: ['Soup', 'Marinade', 'Sauce'], flavor: 'Salty, thinner, less sweet.', texture: 'A liquid, no body.', instructions: 'Use about half the volume of soy sauce for the miso, and add a pinch of sugar to make up for the sweetness of white miso.', limitation: 'No fermented depth and no body; a miso soup made with soy sauce tastes of salt and water.', diets: ['Vegan', 'Vegetarian', 'Dairy-free', 'Nut-free', 'Egg-free'] },
@@ -1143,7 +1146,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sauces & Condiments',
 		description: 'A raw sauce of basil, pine nuts, garlic, parmesan and olive oil, pounded or blended. It is used on pasta, in sandwiches and as a spoonful of flavour in soups. Jarred pesto is far saltier and sweeter than the fresh kind, and it is usually made with cashews rather than pine nuts.',
-		functions: ['Flavor', 'Fat', 'Umami'],
+		functions: ['Flavor','Fat','Savory umami'],
 		uses: ['Sauce', 'General cooking'],
 		swaps: [
 		{ name: 'Green herb paste: basil, parsley, garlic and oil', status: 'EXPERIMENTAL', contexts: ['Sauce'], flavor: 'Herby and fresh, less cheesy.', texture: 'Loose and green.', instructions: 'Blend a big handful of basil or parsley with a clove of garlic, a pinch of salt and enough olive oil to make a loose paste, then add grated cheese if the dish allows.', limitation: 'Missing the nuts and cheese means less body and less savoury depth.', diets: ['Vegetarian', 'Gluten-free', 'Nut-free'] },
@@ -1157,7 +1160,7 @@ export const batchIngredients: Ingredient[] = [
 		aliases: [],
 		category: 'Sauces & Condiments',
 		description: 'Fermented fish, salt and water, and the saltiest, most savoury thing in most kitchens. A spoonful goes into curries, dressings and stir-fries across Southeast Asia; it is used instead of salt, not as well as it. The smell is strong and the flavour mellows completely once cooked.',
-		functions: ['Umami', 'Flavor'],
+		functions: ['Savory umami','Flavor'],
 		uses: ['General cooking', 'Marinade', 'Sauce'],
 		swaps: [
 		{ name: 'Soy sauce', status: 'EXPERIMENTAL', contexts: ['General cooking', 'Marinade'], flavor: 'Salty, less funky.', texture: 'Thin, like fish sauce.', instructions: 'Use the same volume of soy sauce and add a squeeze of lime, since soy lacks fish sauce\'s sour edge.', limitation: 'No fermented fish depth, so a Thai or Vietnamese dish tastes flatter.', diets: ['Vegan', 'Vegetarian', 'Dairy-free', 'Nut-free', 'Egg-free'] },

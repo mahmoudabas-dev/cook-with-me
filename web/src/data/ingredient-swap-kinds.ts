@@ -55,6 +55,8 @@ export const ingredientSwapKinds: Record<string, SwapKind> = {
 	'brown-sugar|White sugar + molasses': 'direct',
 	'powdered-sugar|Processed granulated sugar + cornstarch': 'direct',
 	'honey|Maple syrup': 'functional',
+	'honey|Granulated sugar plus extra liquid': 'adjust',
+	'baking-soda|Baking powder plus an acid': 'adjust',
 	'maple-syrup|Honey': 'functional',
 	'vegetable-oil|Mild olive oil': 'direct',
 	'olive-oil|Neutral vegetable oil': 'direct',
