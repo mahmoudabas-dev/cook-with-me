@@ -163,9 +163,9 @@ export function ContactForm() {
 				<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> directly.
 			</p>
 			<p className="quiet-note">
-				The form sends through FormSubmit, a free forwarding service. The first message you send triggers one confirmation
-				email to this address; once that link is clicked, every message after it lands in the inbox normally. Until then, use
-				the email address above.
+				The form delivers straight from this site. If that is unavailable, it falls back to FormSubmit, a free forwarding
+				service, where the first message you send triggers one confirmation email; once that link is clicked, every message
+				after it lands normally. If neither works, the page tells you and keeps what you wrote.
 			</p>
 			<form className="contact-form" onSubmit={onSubmit}>
 				<label>
