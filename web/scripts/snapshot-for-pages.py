@@ -63,6 +63,9 @@ FILTER = """<script>
   });
   var title = document.querySelector('.results-title h2');
   var count = document.querySelector('.results-title span');
+  // The A-Z index only makes sense on the full list; a filtered view hides it.
+  var index = document.querySelector('.letter-index');
+  if (index && (q || category)) index.style.display = 'none';
   if (q && title) title.textContent = 'Results for \u201c' + q + '\u201d';
   if (count) count.textContent = shown + (shown === 1 ? ' ingredient' : ' ingredients');
   if (shown === 0) {
