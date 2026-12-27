@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, Bookmark, CheckCircle2, AlertTriangle, Clock, Users, UtensilsCrossed, ChefHat, ExternalLink, Info } from 'lucide-react';
-import { ingredients } from '@/data/ingredients';
+import { ArrowRight, Bookmark, CheckCircle2, AlertTriangle, FlaskConical, Clock, Users, UtensilsCrossed, ChefHat, ExternalLink, Info } from 'lucide-react';
+import { ingredients, swapKindLabel } from '@/data/ingredients';
 import { meals, countryLabels, type Meal, type MealSwap, type Role, type RecipeIngredient, type RecipeNotes } from '@/data/meals';
 import { mealSteps } from '@/data/meal-steps';
 import { useSavedItems } from '@/hooks/use-saved-items';
@@ -25,10 +25,20 @@ function SwapRow({ swap, index }: { swap: MealSwap; index: number }) {
 		<article className="meal-swap-card">
 			<div className="swap-top">
 				<span className="role-tag" style={{ background: roleColors[swap.role] + '22', color: roleColors[swap.role] }}>{swap.role}</span>
-				<span className={`status ${swap.status === 'VERIFIED' ? 'verified' : 'conditional'}`}>
-					{swap.status === 'VERIFIED' ? <CheckCircle2 size={14} /> : <AlertTriangle size={14} />}
-					{swap.status === 'VERIFIED' ? 'VERIFIED' : 'CONDITIONAL'}
+				<span
+					className={`status ${swap.status.toLowerCase()}`}
+					title={
+						swap.status === 'VERIFIED'
+							? 'A published source gives this amount for this substitution. It does not mean the swap works in every recipe.'
+							: swap.status === 'CONDITIONAL'
+								? 'The substitution is sound, but the amount depends on the recipe, so adjust and taste as you go.'
+								: 'Editorial guidance: no published source backs this swap here, so no exact amount is claimed.'
+					}
+				>
+					{swap.status === 'VERIFIED' ? <CheckCircle2 size={14} /> : swap.status === 'CONDITIONAL' ? <AlertTriangle size={14} /> : <FlaskConical size={14} />}
+					{swap.status}
 				</span>
+				{swap.kind && <span className="kind-tag">{swapKindLabel[swap.kind]}</span>}
 				<span className="swap-index">OPTION {String(index + 1).padStart(2, '0')}</span>
 			</div>
 			<h3>{localText(swap.ingredient, region)} → {localText(swap.substitute, region)}</h3>
@@ -39,6 +49,11 @@ function SwapRow({ swap, index }: { swap: MealSwap; index: number }) {
 			<div className="swap-facts">
 				<div><h4>When it works</h4><p>{swap.works}</p></div>
 				<div><h4>When it fails</h4><p>{swap.fails}</p></div>
+			</div>
+			<div className="source-line">
+				{swap.source
+					? <a href={swap.source.url} target="_blank" rel="noreferrer">Source: {swap.source.name} ↗</a>
+					: <span>No published source for this amount, so the ratio is a cook's rule of thumb.</span>}
 			</div>
 		</article>
 	);

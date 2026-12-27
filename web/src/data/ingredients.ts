@@ -13,7 +13,17 @@ export const categories = ['Dairy & Milk', 'Eggs', 'Flour & Baking', 'Oils & Fat
 export const contexts = ['General cooking', 'Cake', 'Cookies', 'Bread', 'Baking', 'Breakfast', 'Pancakes', 'Pasta', 'Soup', 'Sauce', 'Salad', 'Salad dressing', 'Marinade', 'Stuffing', 'Frying', 'Drinks', 'Soufflé'];
 export const diets = ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free', 'Low-sugar'];
 export const source = { name: 'University of Nebraska–Lincoln Extension', url: 'https://food.unl.edu/article/ingredient-substitutions/' };
-export type Swap = { name: string; status: 'VERIFIED' | 'EXPERIMENTAL' | 'CONDITIONAL'; ratio?: string; portion?: string; replaces?: string[]; contexts: string[]; flavor: string; texture: string; instructions: string; limitation: string; diets: string[]; source?: typeof source; amounts?: {name: string; value: number; unit: string}[] };
+export type SwapKind = 'direct' | 'functional' | 'partial' | 'adjust' | 'experimental' | 'unsuitable';
+/** How well the substitute fits, which is a different question from how well it is sourced. */
+export const swapKindLabel: Record<SwapKind, string> = {
+	direct: 'Direct substitute',
+	functional: 'Functional substitute',
+	partial: 'Partial substitute',
+	adjust: 'Needs recipe adjustment',
+	experimental: 'Experimental',
+	unsuitable: 'Not suitable for this recipe',
+};
+export type Swap = { name: string; status: 'VERIFIED' | 'EXPERIMENTAL' | 'CONDITIONAL'; kind?: SwapKind; ratio?: string; portion?: string; replaces?: string[]; contexts: string[]; flavor: string; texture: string; instructions: string; limitation: string; diets: string[]; source?: typeof source; amounts?: {name: string; value: number; unit: string}[] };
 export type IngredientPhoto = { url: string; page: string; license: string; licenseUrl: string; credit: string; alt: string };
 
 export type Ingredient = { slug: string; name: string; aliases: string[]; regional?: Partial<Record<Region, string>>; category: string; description: string; functions: string[]; uses: string[]; image?: string; swaps: Swap[]; photo?: IngredientPhoto };

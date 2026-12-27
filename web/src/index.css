@@ -266,3 +266,7 @@
    JavaScript; the menu button opens it, and the noscript rule in the head
    shows it outright when scripts are off. */
 .mobile-nav[data-open="false"]{display:none}
+
+/* Second badge next to the status: how well the substitute fits, as opposed to
+   how well the amount is sourced. */
+.kind-tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:5px;background:#eef1ea;color:#3d4a3f;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}

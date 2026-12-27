@@ -133,10 +133,12 @@ report('meal: core ingredient slug does not resolve', 'HIGH', true,
 	meals.flatMap(m => (m.coreIngredients ?? []).filter(c => c.slug && !ingredientSlugs.has(c.slug)).map(c => `${m.slug}: ${c.name} → /ingredients/${c.slug}`)));
 report('meal: core ingredient role outside the Role type', 'MEDIUM', false,
 	meals.flatMap(m => (m.coreIngredients ?? []).filter(c => !['Binding', 'Moisture', 'Acidity', 'Fat', 'Leavening', 'Savory umami', 'Flavor'].includes(c.role)).map(c => `${m.slug}: ${c.name} → ${c.role}`)));
+report('meal: VERIFIED recipe swap with no source', 'HIGH', true,
+	meals.flatMap(m => (m.swaps ?? []).filter(s => s.status === 'VERIFIED' && !s.source).map(s => `${m.slug}: ${s.ingredient} → ${s.substitute}`)));
 report('meal: recipe swap with no ratio', 'MEDIUM', false,
 	meals.flatMap(m => (m.swaps ?? []).filter(s => !s.ratio).map(s => `${m.slug}: ${s.ingredient} → ${s.substitute}`)));
-report('meal: recipe swap status outside VERIFIED/CONDITIONAL', 'HIGH', true,
-	meals.flatMap(m => (m.swaps ?? []).filter(s => !['VERIFIED', 'CONDITIONAL'].includes(s.status)).map(s => `${m.slug}: ${s.status}`)));
+report('meal: recipe swap status outside the three labels', 'HIGH', true,
+	meals.flatMap(m => (m.swaps ?? []).filter(s => !['VERIFIED', 'CONDITIONAL', 'EXPERIMENTAL'].includes(s.status)).map(s => `${m.slug}: ${s.status}`)));
 
 // Celsius and Fahrenheit should appear together, and an explicit pair must agree.
 const loneTemps = [];
@@ -165,14 +167,18 @@ for (const ing of ingredients) for (const s of ing.swaps ?? []) {
 	ingredientSwap.set(`${ing.slug}|${s.name.toLowerCase()}`, s);
 }
 const rank = { EXPERIMENTAL: 0, CONDITIONAL: 1, VERIFIED: 2 };
+const slugOf = (name) => name.toLowerCase().replace(/\([^)]*\)/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const contradictions = [];
 for (const m of meals) {
 	for (const s of m.swaps ?? []) {
-		for (const [key, ingSwap] of ingredientSwap) {
-			if (!key.endsWith(`|${s.substitute.toLowerCase()}`)) continue;
-			if (rank[s.status] > rank[ingSwap.status]) {
-				contradictions.push(`${m.slug}: ${s.ingredient} → ${s.substitute} is ${s.status} on the recipe, ${ingSwap.status} on /ingredients/${key.split('|')[0]}`);
-			}
+		// Compare with the page for the ingredient being swapped, not every page
+		// that happens to offer the same substitute: those are different claims.
+		const owner = slugOf(s.ingredient);
+		const key = `${owner}|${s.substitute.toLowerCase()}`;
+		const ingSwap = ingredientSwap.get(key);
+		if (!ingSwap) continue;
+		if (rank[s.status] > rank[ingSwap.status]) {
+			contradictions.push(`${m.slug}: ${s.ingredient} → ${s.substitute} is ${s.status} on the recipe, ${ingSwap.status} on /ingredients/${owner}`);
 		}
 	}
 }
