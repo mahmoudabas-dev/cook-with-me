@@ -109,6 +109,66 @@ for (const [key, kind] of Object.entries(KIND_OVERRIDES)) {
 	if (ingredientKinds[key] && ingredientKinds[key] !== kind) { ingredientKinds[key] = kind; reclassified++; }
 }
 
+// Reviewed by hand after the reviewer's pass, using one test: does the
+// substitute behave the same way in the pot? A like-for-like replacement keeps
+// "direct"; one that thickens differently, holds air differently, melts
+// differently, brings water or holds none, or needs different heat or time does
+// not. Every line below says which, so the change is auditable rather than a
+// wholesale re-run of a rule.
+const KIND_REVIEW = {
+	// behaves differently in the pot
+	'eggs|Mayonnaise': ['functional', 'brings fat and acid, not the protein that sets or lifts'],
+	'cornstarch|Arrowroot': ['functional', 'thickens at a lower temperature and breaks down with dairy or long heat'],
+	'mustard-powder|Prepared mustard': ['functional', 'already a liquid with vinegar, salt and turmeric, so the dish gains water and acid'],
+	'potato|Instant mashed potato flakes': ['functional', 'absorb liquid differently and carry no structure'],
+	'sweet-potato|Pumpkin': ['functional', 'wetter and less sweet, so the mash or the bake changes'],
+	'tomato|Roasted red peppers': ['functional', 'different water, sugar and texture'],
+	'mushroom|Cooked lentils, drained': ['functional', 'add starch and body where mushrooms add water and browning'],
+	'okra|Green beans': ['functional', 'no mucilage, so a gumbo will not thicken'],
+	'apple|Applesauce, unsweetened': ['functional', 'already cooked and wet, so it sets a bake differently'],
+	'lime|White wine vinegar, for the juice': ['functional', 'a different acid at a different strength'],
+	'mozzarella|Vegan mozzarella-style cheese': ['functional', 'melts and stretches differently'],
+	'ricotta|Cottage cheese, drained and blended': ['functional', 'wetter and saltier, so it slackens a filling'],
+	'powdered-milk|Soy milk powder': ['functional', 'carries soy protein and a beany note, and it does not dissolve the same'],
+	'dark-chocolate|Chocolate chips': ['functional', 'chips carry stabilisers, so they hold their shape instead of melting into the batter'],
+	'corn-syrup|Golden syrup': ['functional', 'less effective at stopping sugar crystallising'],
+	'sunflower-oil|Melted butter or margarine': ['functional', 'butter carries water and milk solids, so it browns and steams where oil does not'],
+	'sesame-oil|Peanut oil, or neutral oil plus sesame seeds': ['functional', 'seeds do not give the aroma the pressed oil gives'],
+	'sesame-oil|Tahini thinned with oil': ['functional', 'thicker, and it clouds a dressing'],
+	'ghee|Neutral cooking oil': ['functional', 'oil has no milk solids, so nothing browns the same way'],
+	'ghee|Coconut oil': ['functional', 'tastes of coconut and sets harder when cold'],
+	'bread|Rolled oats as a crumb substitute': ['functional', 'oats do not crisp into a crust'],
+	'breadcrumbs|Crushed cornflakes': ['functional', 'crisp, but they do not bind'],
+	'quinoa|Bulgur or farro': ['functional', 'different water uptake and cooking time'],
+	'quinoa|Bulgur wheat': ['functional', 'different water uptake and cooking time'],
+	'couscous|Bulgur wheat': ['functional', 'bulgur simmers where couscous steams'],
+	'couscous|Quinoa': ['functional', 'quinoa needs its own water ratio'],
+	'peanut-butter|Sunflower seed butter': ['functional', 'thinner and less sweet, so a sauce or a bake reads differently'],
+	'tempeh|Seitan or a firm meat substitute': ['functional', 'seitan is gluten and it chews differently'],
+	'chia-seeds|Ground flaxseed, as an egg replacer for moisture': ['functional', 'flax gels where chia suspends'],
+	'chia-seeds|Ground flaxseed, as a thickener': ['functional', 'flax gels where chia suspends'],
+	'turmeric|Ground annatto': ['functional', 'colours, but it does not carry the same bitterness'],
+	'mint|Fresh basil, marjoram or rosemary': ['functional', 'a different herb, not the same note'],
+	'hot-sauce|Fresh chilli, finely chopped': ['functional', 'fresh chilli brings no vinegar and no salt'],
+	'miso|Anchovy paste plus tahini': ['functional', 'fish and sesame where the dish expected fermented soy'],
+	'fish-sauce|Soy sauce, or soy sauce and lime': ['functional', 'no fish in it, and less salt per spoon'],
+	'fish-sauce|Salt plus lime juice': ['functional', 'salt and acid, without the fermented fish'],
+	// behaves the same, but needs a different time or amount
+	'oats|Steel-cut oats for rolled oats': ['adjust', '20 to 30 minutes more cooking'],
+	'rice|Another rice variety': ['adjust', 'water and time change with the grain'],
+	'apple|Quince': ['adjust', 'quince needs a long cook before it softens'],
+	'onion|Instant minced onion': ['adjust', 'rehydrate first, and the texture stays different'],
+	'spinach|Swiss chard': ['adjust', 'stems need longer and the leaves are more bitter'],
+	'cucumber|Radish, thinly sliced': ['adjust', 'sharper and wetter, so dress it at the last minute'],
+};
+let reviewed = 0;
+const unmatchedReview = [];
+for (const [key, [kind]] of Object.entries(KIND_REVIEW)) {
+	if (!ingredientKinds[key]) { unmatchedReview.push(key); continue; }
+	if (ingredientKinds[key] !== kind) reviewed++;
+	ingredientKinds[key] = kind;
+}
+
 // Swaps written after the reviewer's pass, classified here by the same rubric so
 // that no page swap ships unlabelled.
 const KIND_ADDITIONS = {
@@ -290,4 +350,6 @@ console.log(
 	'| kinds total:', Object.keys(kinds).length,
 	'| ingredient kinds:', Object.keys(ingredientKinds).length,
 	'| reclassified:', reclassified,
+	'| reviewed:', reviewed,
+	unmatchedReview.length ? `| review keys that matched no swap: ${unmatchedReview.join(', ')}` : '',
 );

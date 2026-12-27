@@ -194,7 +194,7 @@ export function MealDetail({ meal }: { meal: Meal }) {
 
 			<section className="meal-swaps">
 				<div className="results-title"><h2>Role-tailored substitutions</h2><span>{meal.swaps.length} options</span></div>
-				<p className="quiet-note">Each swap is matched to the job the ingredient does in this dish. Read when it works and when it fails before you use it. The class says how the substitute behaves; the badge says how well the amount is sourced. A row that names two options takes the weaker of the two.</p>
+				<p className="quiet-note">Each swap is matched to the job the ingredient does in this dish. Read when it works and when it fails before you use it. The class badge says how the substitute behaves. The VERIFIED, CONDITIONAL or EXPERIMENTAL badge says only how well the amount is sourced, not whether the swap works, so EXPERIMENTAL means no published amount backs the ratio, not that the substitution fails. A row that names two options takes the weaker of the two.</p>
 				<p className="quiet-note">{measureNote(region)}</p>
 				<div className="meal-swap-grid">
 					{meal.swaps.map((s, i) => <SwapRow swap={s} index={i} key={s.ingredient + i} />)}
