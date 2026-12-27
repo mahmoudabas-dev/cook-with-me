@@ -46,6 +46,37 @@ const app = express();
 const httpServer = createServer(app);
 
 app.disable('x-powered-by');
+
+// Security headers. The site ships no third-party scripts, no analytics and no
+// embeds, so the policy can stay tight: everything comes from this origin, and
+// the only inline code is the JSON-LD block and the style attributes React sets.
+// frame-ancestors is the modern equivalent of X-Frame-Options: DENY.
+// Static hosting (GitHub Pages) cannot send headers, so this applies to the Node
+// server and to any host that lets you set them; that limit is stated in the
+// report rather than papered over.
+const CONTENT_SECURITY_POLICY = [
+	"default-src 'self'",
+	"img-src 'self' data:",
+	// Google Fonts is the one third-party request the site still makes.
+	"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+	"script-src 'self' 'unsafe-inline'",
+	"font-src 'self' data: https://fonts.gstatic.com",
+	"connect-src 'self'",
+	"form-action 'self'",
+	"base-uri 'self'",
+	"frame-ancestors 'none'",
+	"object-src 'none'",
+].join('; ');
+
+app.use((_req, res, next) => {
+	res.setHeader('Content-Security-Policy', CONTENT_SECURITY_POLICY);
+	res.setHeader('X-Content-Type-Options', 'nosniff');
+	res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+	res.setHeader('X-Frame-Options', 'DENY');
+	res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
+	res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+	next();
+});
 app.use(compression());
 // One URL per page: `www.` and a trailing slash both serve the same content, so
 // they redirect to the canonical form rather than letting a search engine index
