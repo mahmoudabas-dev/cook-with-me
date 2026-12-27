@@ -1,0 +1,6 @@
+# Slugs the next batch may replace even though a photo already exists.
+# Each one currently shows something that misleads about the ingredient.
+heavy-cream
+ricotta
+turmeric
+coconut-sugar

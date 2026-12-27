@@ -1,0 +1,8 @@
+# <slug> <part of the file name it is refused from>
+# Batch 1 photos the reviewer rejected as misleading: a plated dessert for cream,
+# unlabelled tubs for ricotta, fresh root for turmeric, palm sugar for coconut sugar.
+# A later batch may still supply these slugs.
+heavy-cream images1
+ricotta images1
+turmeric images1
+coconut-sugar images1
