@@ -10,14 +10,30 @@ import { localText, measureNote } from '@/lib/regional';
 import { img } from '@/lib/images';
 
 const roleColors: Record<Role, string> = {
-	Binding: '#5b7a4a',
-	Moisture: '#3f7a8c',
-	Acidity: '#b07a3a',
-	Fat: '#a8663f',
-	Leavening: '#7a5a8c',
-	'Savory umami': '#6a4a3a',
-	Flavor: '#8c5a7a',
+	Binding: '#3d5a30',
+	Moisture: '#2f5f6e',
+	Acidity: '#8a5a1f',
+	Fat: '#8a4a26',
+	Leavening: '#5f3f70',
+	'Savory umami': '#4a2f22',
+	Flavor: '#6e3d5c',
 };
+
+/** A readable label for a source link, derived from the URL it points at. */
+function sourceLabel(url: string): string {
+	try {
+		const parsed = new URL(url);
+		const site = parsed.hostname.replace(/^www\./, '').split('.').slice(0, -1).join(' ');
+		const siteName = site.replace(/[^a-z0-9 ]/gi, ' ').split(' ').filter(Boolean)
+			.map((w) => (w.length > 2 ? w[0].toUpperCase() + w.slice(1) : w)).join(' ');
+		const last = parsed.pathname.split('/').filter(Boolean).pop() ?? '';
+		const words = last.replace(/\.(html?|php)$/i, '').split(/[-_]/).filter(Boolean)
+			.map((w) => (w.length > 2 ? w[0].toUpperCase() + w.slice(1) : w)).join(' ');
+		return words ? `${siteName}: ${words}` : siteName || url;
+	} catch {
+		return url;
+	}
+}
 
 function SwapRow({ swap, index }: { swap: MealSwap; index: number }) {
 	const { region } = useRegion();
@@ -154,7 +170,7 @@ export function MealDetail({ meal }: { meal: Meal }) {
 					{meal.photo && (
 						<figcaption className="photo-credit">
 							Photo: {meal.photo.credit} ·{' '}
-							<a href={meal.photo.page} target="_blank" rel="noopener noreferrer">{meal.photo.license}</a>
+							<a href={meal.photo.page} target="_blank" rel="noopener noreferrer" aria-label={`Photo licence: ${meal.photo.license} on Wikimedia Commons`}>{meal.photo.license}</a>
 						</figcaption>
 					)}
 				</figure>
@@ -220,7 +236,7 @@ export function MealDetail({ meal }: { meal: Meal }) {
 					<p className="quiet-note">Quantities and methods are checked against these references. Descriptions and instructions are original to Cook With Me.</p>
 					<ul className="source-list">
 						{meal.recipeSources.map((src, i) => (
-							<li key={i}><a href={src} target="_blank" rel="noopener noreferrer">{src} <ExternalLink size={13} /></a></li>
+							<li key={i}><a href={src} target="_blank" rel="noopener noreferrer" title={src}>{sourceLabel(src)} <ExternalLink size={13} /></a></li>
 						))}
 					</ul>
 				</section>
