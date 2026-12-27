@@ -12,7 +12,7 @@ export const images = {
 };
 export const categories = ['Dairy & Milk', 'Eggs', 'Flour & Baking', 'Oils & Fats', 'Sugar & Sweeteners', 'Fruits', 'Vegetables', 'Meat & Protein', 'Grains & Pasta', 'Herbs & Spices', 'Sauces & Condiments', 'Nuts & Seeds'];
 export const contexts = ['General cooking', 'Cake', 'Cookies', 'Bread', 'Baking', 'Breakfast', 'Pancakes', 'Pasta', 'Soup', 'Sauce', 'Salad', 'Salad dressing', 'Marinade', 'Stuffing', 'Frying', 'Drinks', 'Soufflé'];
-export const diets = ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free', 'Low-sugar'];
+export const diets = ['Vegan', 'Vegetarian', 'Gluten-free', 'Dairy-free', 'Nut-free', 'Egg-free', 'Low-sugar', 'Paleo'];
 export const source = { name: 'University of Nebraska–Lincoln Extension', url: 'https://food.unl.edu/article/ingredient-substitutions/' };
 export type SwapKind = 'direct' | 'functional' | 'partial' | 'adjust' | 'experimental' | 'unsuitable';
 /** How well the substitute fits, which is a different question from how well it is sourced. */
