@@ -1,0 +1,75 @@
+import json, pathlib, re
+
+ING = pathlib.Path('/workspace/cwm/web/src/data/ingredients.ts')
+BATCH = pathlib.Path('/workspace/cwm/web/src/data/ingredients-batch.ts')
+sources = ['/downloads/images1-21f3064a.json'] + sorted(str(p) for p in pathlib.Path('/downloads').glob('images2-*.json'))
+
+text = ING.read_text()
+block = re.search(r"const ingredientPhotos: Record<string, IngredientPhoto> = \{\n(.*?)\n\};", text, re.S)
+body = block.group(1)
+
+FIELD = re.compile(r"(\w+): '((?:[^'\\]|\\.)*)'")
+entries = {}
+for line in body.splitlines():
+    line = line.strip()
+    if not line.startswith("'"):
+        continue
+    key = line.split("'")[1]
+    fields = {k: v.replace("\\'", "'").replace('\\\\', '\\') for k, v in FIELD.findall(line)}
+    entries[key] = fields
+
+print('photos before:', len(entries))
+
+def license_url(license_name):
+    name = license_name.strip()
+    if name.lower() in ('cc0', 'cc0 1.0', 'public domain'):
+        return 'https://creativecommons.org/publicdomain/zero/1.0/' if name.lower() != 'public domain' else ''
+    m = re.match(r'CC (BY(?:-SA)?) ([\d.]+)$', name)
+    if m:
+        return f"https://creativecommons.org/licenses/{m.group(1).lower()}/{m.group(2)}/"
+    return ''
+
+def display_name(slug):
+    words = slug.replace('-', ' ')
+    return words[:1].upper() + words[1:]
+
+added, replaced, kept = [], [], []
+for path in sources:
+    data = json.load(open(path))
+    for item in data['images']:
+        slug = item['slug']
+        if slug in entries:
+            kept.append(slug)
+            continue
+        alt = item.get('note') or f"{display_name(slug)} photo"
+        alt = alt[:1].upper() + alt[1:]
+        entries[slug] = {
+            'url': item['image'],
+            'page': item['sourcePage'],
+            'license': item['license'],
+            'licenseUrl': license_url(item['license']),
+            'credit': item['credit'],
+            'alt': alt,
+        }
+        added.append(slug)
+
+lines = []
+for slug in sorted(entries):
+    e = entries[slug]
+    lines.append(
+        f"\t'{slug}': {{ url: '{e['url']}', page: '{e['page']}', license: '{e['license']}', "
+        f"licenseUrl: '{e.get('licenseUrl', '')}', credit: '{e['credit']}', alt: '{e['alt']}' }},"
+    )
+
+new_block = "const ingredientPhotos: Record<string, IngredientPhoto> = {\n" + '\n'.join(lines) + "\n};"
+ING.write_text(text[:block.start()] + new_block + text[block.end():])
+
+# validate slugs against the ingredient data
+known = set(re.findall(r"slug: '([a-z0-9-]+)'", BATCH.read_text()))
+known |= {n.lower().replace(' ', '-') for n in re.findall(r"base\('([^']+)'", ING.read_text())}
+missing = [k for k in entries if k not in known]
+print('photos after:', len(entries), '| added:', len(added), '| already had one:', len(kept))
+print('slugs with no ingredient page:', missing)
+print('licences:', sorted({e['license'] for e in entries.values()}))
+json.dump({'added': added, 'kept': kept, 'missing': missing, 'total': len(entries)},
+          open('/tmp/photo-merge.json', 'w'), indent=1)
