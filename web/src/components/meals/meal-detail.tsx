@@ -172,7 +172,7 @@ export function MealDetail({ meal }: { meal: Meal }) {
 					{meal.photo && (
 						<figcaption className="photo-credit">
 							Photo: {meal.photo.credit} ·{' '}
-							<a href={meal.photo.page} target="_blank" rel="noopener noreferrer" aria-label={`Photo licence: ${meal.photo.license} on Wikimedia Commons`}>{meal.photo.license}</a>
+							<a href={meal.photo.page} target="_blank" rel="noopener noreferrer" aria-label={`Photo licence: ${meal.photo.license}`}>{meal.photo.license}</a>
 						</figcaption>
 					)}
 				</figure>
