@@ -308,11 +308,11 @@
  {
   "dish": "Baked Ziti",
   "slug": "baked-ziti",
-  "image": "https://commons.wikimedia.org/wiki/File:Baked_Ziti_(cropped).jpg",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-  "credit": "Lili, CC BY 2.0, via Wikimedia Commons, resized",
-  "used": "/photos/Baked_Ziti__cropped_.webp"
+  "image": "https://commons.wikimedia.org/wiki/File:BakedZiti_2025-12-04.jpg",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit": "SpencerWMartin, CC0, via Wikimedia Commons, resized",
+  "used": "/photos/Baked_Ziti_2025.webp"
  },
  {
   "dish": "Chicken Alfredo",
